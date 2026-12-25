@@ -112,7 +112,7 @@
 
       <!-- Pure Customer-Facing Tabs (B2B Ads/Plans kept out of buyer UI) -->
       <nav class="flex items-center gap-1.5 py-2 border-t border-[#F1F5F9] overflow-x-auto no-scrollbar" role="tablist">
-        <button data-nav="new" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">New phones</button>
+        <button data-nav="new" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">New phones (133)</button>
         <button data-nav="used" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Used phones</button>
         <button data-nav="sell" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Sell phone</button>
         <button data-nav="accessories" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Accessories</button>
@@ -174,8 +174,17 @@
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button data-open-ad-model="n9" type="button" class="px-4 py-2 rounded-xl bg-white text-[#0F172A] text-xs font-extrabold cursor-pointer hover:bg-slate-100">View Specs &amp; Shops</button>
+            <button data-open-ad-model="m128" type="button" class="px-4 py-2 rounded-xl bg-white text-[#0F172A] text-xs font-extrabold cursor-pointer hover:bg-slate-100">View Specs &amp; Shops</button>
           </div>
+        </div>
+
+        <!-- Phone Type Toggle: All / Smartphones / Feature Phones -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 bg-white border border-[#E2E8F0] rounded-2xl px-4 py-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-extrabold text-[#0F172A] mr-1">Catalogue:</span>
+            <div id="typePills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <span class="text-[11px] font-semibold text-[#64748B]">133 unique models • 19 brands • National ref. 25-Dec-2026</span>
         </div>
 
         <!-- Discovery Blocks: Segment / Brand / Need -->
@@ -185,8 +194,8 @@
             <div id="segmentPills" class="flex flex-wrap gap-1.5 text-xs"></div>
           </div>
           <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 space-y-2.5">
-            <div class="text-xs font-extrabold text-[#0F172A]">Shop by Brand</div>
-            <div id="brandPills" class="flex flex-wrap gap-1.5 text-xs"></div>
+            <div class="text-xs font-extrabold text-[#0F172A]">Shop by Brand (19)</div>
+            <div id="brandPills" class="flex flex-wrap gap-1.5 text-xs max-h-28 overflow-y-auto"></div>
           </div>
           <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 space-y-2.5">
             <div class="text-xs font-extrabold text-[#0F172A]">Shop by Need</div>
@@ -197,16 +206,22 @@
         <!-- Filter Row -->
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex flex-wrap items-center gap-2 text-xs">
+            <select id="ddType" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer">
+              <option value="all">All types (133)</option>
+              <option value="Smartphone">Smartphones (100)</option>
+              <option value="Feature phone">Feature phones (33)</option>
+            </select>
             <select id="ddBrand" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer">
               <option value="all">All brands</option>
-              <option value="Apple">Apple</option><option value="Samsung">Samsung</option><option value="iQOO">iQOO</option><option value="OnePlus">OnePlus</option><option value="vivo">vivo</option><option value="Xiaomi">Xiaomi</option><option value="Motorola">Motorola</option><option value="Realme">Realme</option><option value="Google">Google</option>
             </select>
             <select id="ddSegment" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer">
               <option value="all">All price segments</option>
-              <option value="10-15k">₹10,000 – ₹15,000</option>
+              <option value="under-5k">Under ₹5,000</option>
+              <option value="5-15k">₹5,000 – ₹15,000</option>
               <option value="15-25k">₹15,000 – ₹25,000</option>
               <option value="25-50k">₹25,000 – ₹50,000</option>
               <option value="50k+">₹50,000+ Flagships</option>
+              <option value="tba">Price on Request</option>
             </select>
             <select id="ddSort" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer">
               <option value="fair">Featured (Fair Match)</option>
@@ -224,12 +239,18 @@
 
         <!-- Results Header -->
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="newCountLabel" class="text-lg font-extrabold text-[#0F172A]">12 new phones</h2>
-          <span class="text-xs text-[#64748B]">Click any phone for full specifications &amp; matched Vapi shops • Max 3 comparisons</span>
+          <h2 id="newCountLabel" class="text-lg font-extrabold text-[#0F172A]">133 phones</h2>
+          <span class="text-xs text-[#64748B]">Click any phone for specs &amp; matched Vapi shops • Max 3 comparisons • Ref. photo links for unmatched models</span>
         </div>
 
-        <!-- 4-Column Product Grid (Real Photos!) -->
+        <!-- 4-Column Product Grid -->
         <div id="newGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <!-- Fast Pagination -->
+        <div id="newLoadMoreWrap" class="hidden flex flex-wrap items-center justify-center gap-2.5 pt-1">
+          <button id="newLoadMoreBtn" type="button" class="px-5 py-2.5 rounded-xl btn-blue text-xs font-bold cursor-pointer">Load more phones</button>
+          <button id="newShowAllBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F172A] text-xs font-bold text-[#0F172A] cursor-pointer">Show all matching</button>
+        </div>
 
         <!-- CUSTOMER-FACING LOCAL PROMO BANNER -->
         <div class="rounded-2xl bg-gradient-to-r from-[#FFF7ED] via-white to-[#EFF6FF] border border-[#FED7AA] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -317,6 +338,7 @@
                   <div class="text-[9px] font-semibold uppercase tracking-wide opacity-90">Spec Score</div>
                 </div>
                 <img id="detailImg" referrerpolicy="no-referrer" src="" alt="Phone photo" class="max-h-full max-w-full object-contain drop-shadow-md transition-transform duration-500" />
+                <div id="detailImgFallback" class="hidden flex-col items-center justify-center text-center gap-2 p-4"></div>
                 <!-- Cashify Video-2 Inspired "Dekho Aur Khareedo" Banner (Shown on Used Phones!) -->
                 <button id="dekhoReelBanner" type="button" class="hidden absolute bottom-0 left-0 right-0 bg-[#0F766E]/95 hover:bg-[#0D9488] text-white px-3.5 py-2.5 flex items-center justify-between gap-2 text-left cursor-pointer transition-colors">
                   <div class="flex items-center gap-2.5 min-w-0">
@@ -330,8 +352,9 @@
                 </button>
               </div>
 
-              <div class="text-center">
-                <button id="viewAllPhotosBtn" type="button" class="px-4 py-1.5 rounded-lg bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] text-xs font-bold cursor-pointer hover:bg-[#FFEDD5]">View All Angles (6)</button>
+              <div class="text-center flex flex-wrap items-center justify-center gap-2">
+                <button id="viewAllPhotosBtn" type="button" class="px-4 py-1.5 rounded-lg bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] text-xs font-bold cursor-pointer hover:bg-[#FFEDD5]">View All Angles</button>
+                <a id="detailSearchPhotoLink" href="#" target="_blank" rel="noopener" class="hidden px-3.5 py-1.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-bold hover:bg-[#DBEAFE]">Search Photo ↗</a>
               </div>
 
               <!-- Price + Stock + Orange/Blue CTA Box -->
@@ -723,10 +746,12 @@
   </div>
 
   <script src="./shops-data.js"></script>
+  <script src="./phones-data.js"></script>
   <script>
     // ==================== VERIFIED DATA ====================
     const zoneLabels = { gunjan: 'Gunjan, Vapi', chala: 'Chala, Vapi', gidc: 'GIDC, Vapi' };
-    const segLabels = { all: 'All Segments', '10-15k': '₹10k – ₹15k', '15-25k': '₹15k – ₹25k', '25-50k': '₹25k – ₹50k', '50k+': '₹50k+' };
+    const segLabels = { all: 'All Segments', 'under-5k': 'Under ₹5k', '5-15k': '₹5k – ₹15k', '15-25k': '₹15k – ₹25k', '25-50k': '₹25k – ₹50k', '50k+': '₹50k+', tba: 'Price on Request' };
+    const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
     const shops = [
       { id: 's1', name: 'Gunjan Mobile Hub', zone: 'gunjan', pin: '396195', dist: { gunjan: '0.7 km', chala: '2.9 km', gidc: '3.6 km' }, rating: 4.8, reviews: 312, confirmed: '5m ago', accuracy: '98%', listings: '10/10 active', sameDay: true, emi: true, perks: ['Free Glass & Cover', '0% Bajaj EMI', 'Festival Exchange Bonus'], addr: 'Gunjan Chokdi, Vapi', hours: '10 AM – 9:30 PM' },
@@ -737,32 +762,43 @@
       { id: 's6', name: 'National Mobile Care', zone: 'gidc', pin: '396195', dist: { gunjan: '4.1 km', chala: '4.5 km', gidc: '1.4 km' }, rating: 4.6, reviews: 132, confirmed: '12m ago', accuracy: '94%', listings: '6/10 active', sameDay: true, emi: false, perks: ['Free Original Case', 'Same-Day Drop', 'Setup Included'], addr: 'Near GIDC Bus Stop', hours: '10 AM – 9 PM' }
     ];
 
-    const newPhones = [
-      { id: 'n1', brand: 'Xiaomi', name: 'Redmi 14C', spec: '6GB RAM, 128GB', price: 11999, seg: '10-15k', needs: ['5G Budget', 'Long Battery'], badge: 'Retail listing', img: 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-14c.jpg', shops: ['s1', 's2', 's4', 's6'],
-        full: { Display: '6.88" IPS LCD, 120Hz, 600 nits', Processor: 'MediaTek Helio G81 Ultra (12nm)', 'RAM & Storage': '6GB / 128GB (microSD slot)', 'Rear Camera': '50MP Main + Auxiliary Lens', 'Front Camera': '13MP Selfie', Battery: '5160 mAh, 18W wired', OS: 'HyperOS (Android 14)', Build: 'Glass front, 8.2mm, 3.5mm jack', Connectivity: 'Dual SIM, Wi-Fi ac, BT 5.4, USB-C', 'In the Box': 'Phone, Cable, SIM Tool, Guide' } },
-      { id: 'n2', brand: 'Realme', name: 'Realme P1 5G', spec: '6GB RAM, 128GB', price: 14499, seg: '10-15k', needs: ['5G Budget', 'Gaming & Power'], badge: 'Retail listing', img: 'https://fdn2.gsmarena.com/vv/bigpic/realme-p1.jpg', shops: ['s2', 's3', 's5'],
-        full: { Display: '6.67" AMOLED, 120Hz, FHD+, 2000 nits', Processor: 'MediaTek Dimensity 7050 (6nm)', 'RAM & Storage': '6GB / 128GB (UFS 3.1)', 'Rear Camera': '50MP Main + 2MP Depth', 'Front Camera': '16MP Selfie', Battery: '5000 mAh, 45W SuperVOOC', OS: 'Realme UI 5.0 (Android 14)', Build: 'IP54 Dust & Splash, In-display FP', Connectivity: '5G Dual SIM, Wi-Fi 6, BT 5.2', 'In the Box': 'Phone, 45W Charger, Case, Cable' } },
-      { id: 'n3', brand: 'Samsung', name: 'Samsung Galaxy A16 5G', spec: '6GB RAM, 128GB', price: 18499, seg: '15-25k', needs: ['5G Budget', 'Long Battery'], badge: 'Official model', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a16-5g.jpg', shops: ['s1', 's3', 's4', 's6'],
-        full: { Display: '6.7" Super AMOLED, 90Hz, FHD+', Processor: 'Exynos 1330 / Dimensity 6300', 'RAM & Storage': '6GB / 128GB (Expandable)', 'Rear Camera': '50MP + 5MP Ultrawide + 2MP Macro', 'Front Camera': '13MP Selfie', Battery: '5000 mAh, 25W wired', OS: 'One UI 6.1 (6 OS Updates)', Build: 'IP54 Rating, 7.9mm slim profile', Connectivity: '5G, NFC, Wi-Fi ac, BT 5.3', 'In the Box': 'Phone, USB-C Cable, SIM Pin' } },
-      { id: 'n4', brand: 'Motorola', name: 'Motorola Edge 50 Fusion', spec: '8GB RAM, 128GB', price: 21999, seg: '15-25k', needs: ['Clean UI', 'Best Camera'], badge: 'Official model', img: 'https://fdn2.gsmarena.com/vv/bigpic/motorola-edge-50-fusion-.jpg', shops: ['s1', 's3', 's5'],
-        full: { Display: '6.7" pOLED Curved, 144Hz, 1600 nits', Processor: 'Snapdragon 7s Gen 2 (4nm)', 'RAM & Storage': '8GB / 128GB (UFS 2.2)', 'Rear Camera': '50MP Sony LYT-700C OIS + 13MP UW', 'Front Camera': '32MP 4K Selfie', Battery: '5000 mAh, 68W TurboPower', OS: 'Hello UI (Clean Android 14)', Build: 'IP68 Waterproof, Gorilla Glass 5', Connectivity: '5G, Wi-Fi 6, NFC, Stereo Dolby', 'In the Box': 'Phone, 68W Charger, Cable, Case' } },
-      { id: 'n5', brand: 'Xiaomi', name: 'Redmi Note 14 Pro 5G', spec: '8GB RAM, 256GB', price: 24999, seg: '15-25k', needs: ['Best Camera', 'Long Battery'], badge: 'Retail listing', img: 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-14-pro-5g.jpg', shops: ['s1', 's2', 's4', 's6'],
-        full: { Display: '6.67" 1.5K AMOLED, 120Hz, 3000 nits', Processor: 'MediaTek Dimensity 7300 Ultra', 'RAM & Storage': '8GB / 256GB (UFS 2.2)', 'Rear Camera': '50MP OIS + 8MP UW + 2MP Macro', 'Front Camera': '20MP Selfie', Battery: '5500 mAh, 45W Fast Charge', OS: 'HyperOS (Android 14)', Build: 'IP68, Gorilla Glass Victus 2', Connectivity: '5G, IR Blaster, Wi-Fi 6, BT 5.4', 'In the Box': 'Phone, 45W Charger, Case, Cable' } },
-      { id: 'n6', brand: 'Samsung', name: 'Samsung Galaxy A56 5G', spec: '8GB RAM, 256GB', price: 38999, seg: '25-50k', needs: ['Best Camera', 'Clean UI'], badge: 'Official model', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a56-.jpg', shops: ['s2', 's3', 's5'],
-        full: { Display: '6.7" Super AMOLED, 120Hz, HDR10+', Processor: 'Exynos 1580 (4nm)', 'RAM & Storage': '8GB / 256GB', 'Rear Camera': '50MP OIS + 12MP UW + 5MP Macro', 'Front Camera': '12MP 4K Selfie', Battery: '5000 mAh, 45W Super Fast Charge', OS: 'One UI 7 (Android 15, 6 Yrs)', Build: 'Aluminum frame, IP67, Victus+', Connectivity: '5G, Wi-Fi 6, NFC, eSIM', 'In the Box': 'Phone, USB-C Cable, SIM Tool' } },
-      { id: 'n7', brand: 'OnePlus', name: 'OnePlus 13R 5G', spec: '12GB RAM, 256GB', price: 42999, seg: '25-50k', needs: ['Gaming & Power', 'Long Battery'], badge: 'Official model', img: 'https://fdn2.gsmarena.com/vv/bigpic/oneplus-13r.jpg', shops: ['s1', 's2', 's4', 's5'],
-        full: { Display: '6.78" LTPO 4.1 AMOLED, 120Hz, 4500 nits', Processor: 'Snapdragon 8 Gen 3 (4nm)', 'RAM & Storage': '12GB / 256GB (UFS 4.0)', 'Rear Camera': '50MP OIS + 50MP 2x Tele + 8MP UW', 'Front Camera': '16MP Selfie', Battery: '6000 mAh, 80W SuperVOOC', OS: 'OxygenOS 15 (Android 15)', Build: 'IP65, Gorilla Glass 7i, Alert Slider', Connectivity: '5G, Wi-Fi 7, NFC, IR Blaster', 'In the Box': 'Phone, 80W Charger, Case, Cable' } },
-      { id: 'n8', brand: 'vivo', name: 'vivo V50 5G', spec: '8GB RAM, 256GB', price: 36999, seg: '25-50k', needs: ['Best Camera', 'Long Battery'], badge: 'Retail listing', img: 'https://fdn2.gsmarena.com/vv/bigpic/vivo-v50.jpg', shops: ['s3', 's5', 's6'],
-        full: { Display: '6.77" Quad-Curved AMOLED, 120Hz', Processor: 'Snapdragon 7 Gen 3 (4nm)', 'RAM & Storage': '8GB / 256GB', 'Rear Camera': '50MP ZEISS OIS + 50MP UW', 'Front Camera': '50MP ZEISS AF Selfie', Battery: '6000 mAh, 90W FlashCharge', OS: 'Funtouch OS 15 (Android 15)', Build: 'IP68 / IP69, Ultra-slim design', Connectivity: '5G, Wi-Fi 6, BT 5.4, USB-C', 'In the Box': 'Phone, 90W Charger, Case, Cable' } },
-      { id: 'n9', brand: 'iQOO', name: 'iQOO 15', spec: '12GB RAM, 256GB', price: 68990, seg: '50k+', needs: ['Gaming & Power'], badge: 'Official model', img: 'https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo-15.jpg', shops: ['s1', 's2', 's3', 's5'],
-        full: { Display: '6.85" 2K LTPO AMOLED, 144Hz', Processor: 'Flagship Snapdragon Elite Class', 'RAM & Storage': '12GB / 256GB (UFS 4.0)', 'Rear Camera': '50MP OIS + 50MP UW + 50MP Tele', 'Front Camera': '32MP Selfie', Battery: 'High-capacity Si-C, 100W FlashCharge', OS: 'Android (OriginOS / Funtouch)', Build: 'IP68 / IP69, Ultrasonic FP, Metal frame', Connectivity: '5G, Wi-Fi 7, NFC, Stereo Speakers', 'In the Box': 'Phone, Fast Charger, Case, Cable' } },
-      { id: 'n10', brand: 'Apple', name: 'Apple iPhone 16', spec: '128GB, Ultramarine / Teal', price: 74900, seg: '50k+', needs: ['Best Camera', 'Clean UI'], badge: 'Official model', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16.jpg', shops: ['s1', 's3', 's4', 's5', 's6'],
-        full: { Display: '6.1" Super Retina XDR OLED, 2000 nits', Processor: 'Apple A18 (3nm)', 'RAM & Storage': '8GB / 128GB NVMe', 'Rear Camera': '48MP Fusion OIS + 12MP Ultrawide', 'Front Camera': '12MP TrueDepth 4K', Battery: '3561 mAh, 25W MagSafe / USB-C', OS: 'iOS 18 (Apple Intelligence)', Build: 'IP68, Ceramic Shield, Action Button', Connectivity: '5G, Wi-Fi 7, USB-C, eSIM', 'In the Box': 'iPhone, Braided USB-C Cable' } },
-      { id: 'n11', brand: 'Samsung', name: 'Samsung Galaxy S25 5G', spec: '12GB RAM, 256GB', price: 74999, seg: '50k+', needs: ['Best Camera', 'Clean UI'], badge: 'Official model', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-sm-s931.jpg', shops: ['s2', 's3', 's4', 's6'],
-        full: { Display: '6.2" LTPO Dynamic AMOLED 2X, 120Hz', Processor: 'Snapdragon 8 Elite for Galaxy (3nm)', 'RAM & Storage': '12GB / 256GB (UFS 4.0)', 'Rear Camera': '50MP OIS + 10MP 3x Tele + 12MP UW', 'Front Camera': '12MP AF 4K', Battery: '4000 mAh, 25W wired, 15W wireless', OS: 'One UI 7 (7 Yrs Updates)', Build: 'Armor Aluminum 2, IP68, 162g', Connectivity: '5G, Wi-Fi 7, NFC, USB-C 3.2', 'In the Box': 'Phone, USB-C Cable, SIM Pin' } },
-      { id: 'n12', brand: 'Google', name: 'Google Pixel 9 Pro', spec: '16GB RAM, 256GB', price: 99999, seg: '50k+', needs: ['Best Camera', 'Clean UI'], badge: 'Request only', img: 'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9-pro-.jpg', shops: [],
-        full: { Display: '6.3" Super Actua LTPO OLED, 120Hz', Processor: 'Google Tensor G4 (4nm)', 'RAM & Storage': '16GB / 256GB', 'Rear Camera': '50MP OIS + 48MP 5x Tele + 48MP UW', 'Front Camera': '42MP AF Ultrawide', Battery: '4700 mAh, 27W wired, wireless', OS: 'Android 14 (7 Yrs Pixel Drops)', Build: 'IP68, Gorilla Glass Victus 2', Connectivity: '5G, Wi-Fi 7, UWB, NFC', 'In the Box': 'Phone, USB-C Cable, Quick Guide' } }
-    ];
+    const newPhones = (window.PHONE_CATALOG || []).slice();
+    const allBrands = Array.from(new Set(newPhones.map(p => p.brand))).sort((a, b) => a.localeCompare(b));
+
+    function fmtPrice(p) {
+      if (!p || !p.price || p.price <= 0) return 'Price on request';
+      if (p.priceHigh && p.priceHigh > p.price) return `${fmtINR(p.price)} – ${fmtINR(p.priceHigh)}`;
+      return fmtINR(p.price);
+    }
+
+    function monogram(brand) {
+      const b = String(brand || 'P').replace(/[^a-zA-Z0-9]/g, '');
+      return (b.slice(0, 2) || 'PH').toUpperCase();
+    }
+
+    function fallbackBoxHtml(brand, type, large) {
+      const label = type === 'Feature phone' ? 'Feature Phone' : 'Smartphone';
+      return `<div class="w-full h-full flex flex-col items-center justify-center text-center gap-1.5 select-none">
+        <div class="${large ? 'w-16 h-16 text-xl rounded-2xl' : 'w-12 h-12 text-base rounded-xl'} bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] font-extrabold flex items-center justify-center">${esc(monogram(brand))}</div>
+        <div class="${large ? 'text-sm' : 'text-xs'} font-extrabold text-[#0F172A]">${esc(brand)}</div>
+        <div class="text-[10px] font-semibold text-[#64748B]">${esc(label)} • Photo pending</div>
+      </div>`;
+    }
+
+    function handleImgFail(imgEl) {
+      const fb = imgEl.nextElementSibling;
+      imgEl.classList.add('hidden');
+      if (fb) {
+        fb.classList.remove('hidden');
+        fb.classList.add('flex');
+      }
+    }
+
+    function phoneThumbHtml(p, imgClass, large) {
+      if (!p.img) return fallbackBoxHtml(p.brand, p.type, large);
+      return `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}" class="${imgClass}" onerror="handleImgFail(this)" />
+        <div class="hidden w-full h-full flex-col items-center justify-center">${fallbackBoxHtml(p.brand, p.type, large)}</div>`;
+    }
 
     const usedPhones = [
       { id: 'u1', brand: 'Apple', name: 'Apple iPhone 14', spec: '128GB • Battery 89% • With Bill', price: 34500, shop: 'Chala Tech Gallery', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14.jpg', cond: 'Original screen, clean body, GST bill included. Inspect live at Chala Tech Gallery.', shops: ['s3'],
@@ -790,24 +826,17 @@
       { id: 'a8', cat: 'Cases', name: 'Clear Anti-Yellow Cover', shop: 'Gunjan Mobile Hub', zone: 'gunjan', price: 299, desc: 'Samsung, vivo, iQOO models' }
     ];
 
-    const adsData = [
-      { kind: 'Brand Ads', tag: 'Sponsored Brand', title: 'iQOO 15 Launch Week in Vapi', sponsor: 'iQOO Authorized Partners', zone: 'gunjan', desc: 'Experience the flagship live demo & reserve sealed stock across Gunjan & Chala.', valid: '7-Day Takeover', accent: 'from-[#EFF6FF] to-white border-[#93C5FD]' },
-      { tag: 'Diwali Exclusive', kind: 'Shop Festival', title: 'Extra ₹3,000 Exchange Bonus', sponsor: 'Gunjan Mobile Hub', zone: 'gunjan', desc: 'Bring any old 4G phone for Galaxy S25 or iQOO 15 + get free tempered glass & cover.', valid: 'Festival Tie-Up', accent: 'from-[#FEF3C7] to-white border-[#FCD34D]' },
-      { tag: 'Weekend Promo', kind: 'Shop Festival', title: 'Zero Down-Payment EMI Days', sponsor: 'Chala Tech Gallery', zone: 'chala', desc: 'Instant Bajaj & HDFC approvals on iPhone 16 & vivo V50 5G. Same-day pickup.', valid: 'Fri–Sun Only', accent: 'from-[#ECFDF5] to-white border-[#6EE7B7]' },
-      { tag: 'Bundle Ad', kind: 'Partner / Bundle', title: '25% Off Charger + Case + Glass', sponsor: 'GIDC Gadget Square', zone: 'gidc', desc: 'Accessory combo discount with every new or shop-listed used smartphone purchase.', valid: 'In-Store Exclusive', accent: 'from-[#F3E8FF] to-white border-[#D8B4FE]' },
-      { kind: 'Brand Ads', tag: 'Sponsored Brand', title: 'Samsung Galaxy AI Demo Fest', sponsor: 'Samsung Local Stores', zone: 'chala', desc: 'Try Galaxy S25 & A56 AI features in person before you reserve.', valid: 'Brand Spotlight', accent: 'from-[#EFF6FF] to-white border-[#93C5FD]' },
-      { kind: 'Partner / Bundle', tag: 'Finance Partner', title: 'Instant Paperless EMI Pre-Check', sponsor: 'Local Finance Desk (Demo)', zone: 'gidc', desc: 'Verify eligibility in 2 minutes right inside partner mobile shops across Vapi.', valid: 'Sample Partner Slot', accent: 'from-[#FFF7ED] to-white border-[#FED7AA]' }
-    ];
-
     // ==================== STATE ====================
     const state = {
       nav: 'new',
       zone: 'gunjan',
       search: '',
+      phoneType: 'all',
       brand: 'all',
       seg: 'all',
       need: 'all',
       sort: 'fair',
+      newLimit: 24,
       detailKind: 'new',
       selectedId: null,
       rotationOffset: 0,
@@ -816,7 +845,6 @@
       usedBrand: 'all',
       usedPrice: 'all',
       accCat: 'All',
-      adFilter: 'All',
       dirFilter: 'all',
       orders: [],
       wallet: 0,
@@ -853,62 +881,91 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== TAB 1: NEW PHONES ====================
+    // ==================== TAB 1: NEW PHONES (133 MODELS) ====================
+    function populateBrandDropdown() {
+      const dd = document.getElementById('ddBrand');
+      dd.innerHTML = `<option value="all">All brands (${allBrands.length})</option>` +
+        allBrands.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
+      dd.value = state.brand;
+    }
+
     function renderNewDiscovery() {
-      const segs = ['all', '10-15k', '15-25k', '25-50k', '50k+'];
-      document.getElementById('segmentPills').innerHTML = segs.map(s => `<button data-seg="${s}" class="px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${state.seg === s ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]' : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] hover:border-[#1D4ED8]'}">${segLabels[s]}</button>`).join('');
-      document.querySelectorAll('[data-seg]').forEach(b => b.addEventListener('click', () => { state.seg = b.dataset.seg; document.getElementById('ddSegment').value = state.seg; renderNew(); }));
+      const smartCount = newPhones.filter(p => p.type === 'Smartphone').length;
+      const featCount = newPhones.filter(p => p.type === 'Feature phone').length;
+      const types = [['all', `All (${newPhones.length})`], ['Smartphone', `Smartphones (${smartCount})`], ['Feature phone', `Feature Phones (${featCount})`]];
+      document.getElementById('typePills').innerHTML = types.map(([k, lbl]) =>
+        `<button data-tp="${esc(k)}" class="px-3 py-1 rounded-lg border font-bold cursor-pointer ${state.phoneType === k ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]' : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] hover:border-[#1D4ED8]'}">${esc(lbl)}</button>`
+      ).join('');
+      document.querySelectorAll('[data-tp]').forEach(b => b.addEventListener('click', () => {
+        state.phoneType = b.dataset.tp;
+        state.newLimit = 24;
+        document.getElementById('ddType').value = state.phoneType;
+        renderNew();
+      }));
 
-      const brands = ['all', 'Apple', 'Samsung', 'iQOO', 'OnePlus', 'vivo', 'Xiaomi', 'Motorola', 'Realme', 'Google'];
-      document.getElementById('brandPills').innerHTML = brands.map(b => `<button data-bp="${b}" class="px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${state.brand === b ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] hover:border-[#0F172A]'}">${b === 'all' ? 'All' : b}</button>`).join('');
-      document.querySelectorAll('[data-bp]').forEach(b => b.addEventListener('click', () => { state.brand = b.dataset.bp; document.getElementById('ddBrand').value = state.brand; renderNew(); }));
+      const segs = ['all', 'under-5k', '5-15k', '15-25k', '25-50k', '50k+', 'tba'];
+      document.getElementById('segmentPills').innerHTML = segs.map(s => `<button data-seg="${esc(s)}" class="px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${state.seg === s ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]' : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] hover:border-[#1D4ED8]'}">${esc(segLabels[s])}</button>`).join('');
+      document.querySelectorAll('[data-seg]').forEach(b => b.addEventListener('click', () => { state.seg = b.dataset.seg; state.newLimit = 24; document.getElementById('ddSegment').value = state.seg; renderNew(); }));
 
-      const needs = ['all', '5G Budget', 'Gaming & Power', 'Best Camera', 'Long Battery', 'Clean UI'];
-      document.getElementById('needPills').innerHTML = needs.map(n => `<button data-nd="${n}" class="px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${state.need === n ? 'bg-[#047857] text-white border-[#047857]' : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] hover:border-[#047857]'}">${n === 'all' ? 'All needs' : n}</button>`).join('');
-      document.querySelectorAll('[data-nd]').forEach(b => b.addEventListener('click', () => { state.need = b.dataset.nd; renderNew(); }));
+      const brands = ['all', ...allBrands];
+      document.getElementById('brandPills').innerHTML = brands.map(b => `<button data-bp="${esc(b)}" class="px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${state.brand === b ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] hover:border-[#0F172A]'}">${b === 'all' ? 'All' : esc(b)}</button>`).join('');
+      document.querySelectorAll('[data-bp]').forEach(b => b.addEventListener('click', () => { state.brand = b.dataset.bp; state.newLimit = 24; document.getElementById('ddBrand').value = state.brand; renderNew(); }));
+
+      const needs = ['all', '5G Budget', 'Daily Use', 'Camera', 'Performance', 'Flagship', 'Keypad / Basic'];
+      document.getElementById('needPills').innerHTML = needs.map(n => `<button data-nd="${esc(n)}" class="px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${state.need === n ? 'bg-[#047857] text-white border-[#047857]' : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] hover:border-[#047857]'}">${n === 'all' ? 'All needs' : esc(n)}</button>`).join('');
+      document.querySelectorAll('[data-nd]').forEach(b => b.addEventListener('click', () => { state.need = b.dataset.nd; state.newLimit = 24; renderNew(); }));
     }
 
     function renderNew() {
       renderNewDiscovery();
       const q = state.search.trim().toLowerCase();
       const list = newPhones.filter(p =>
-        (!q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q)) &&
+        (!q || (p.name + ' ' + p.brand + ' ' + p.spec + ' ' + p.type + ' ' + (p.status || '')).toLowerCase().includes(q)) &&
+        (state.phoneType === 'all' || p.type === state.phoneType) &&
         (state.brand === 'all' || p.brand === state.brand) &&
         (state.seg === 'all' || p.seg === state.seg) &&
-        (state.need === 'all' || p.needs.includes(state.need))
+        (state.need === 'all' || (p.needs || []).includes(state.need))
       );
-      document.getElementById('newCountLabel').textContent = `${list.length} new phone${list.length === 1 ? '' : 's'}`;
+      const shown = list.slice(0, state.newLimit);
+      document.getElementById('newCountLabel').textContent = `Showing ${shown.length} of ${list.length} phone${list.length === 1 ? '' : 's'}`;
       const grid = document.getElementById('newGrid');
+      const moreWrap = document.getElementById('newLoadMoreWrap');
       if (!list.length) {
-        grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-4 bg-white border border-[#E2E8F0] rounded-2xl p-8 text-center space-y-2"><div class="text-sm font-bold">No new phones match these filters.</div><button onclick="document.getElementById('resetNewBtn').click()" class="px-4 py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Show all new phones</button></div>`;
+        grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-4 bg-white border border-[#E2E8F0] rounded-2xl p-8 text-center space-y-2"><div class="text-sm font-bold">No phones match these filters.</div><button onclick="document.getElementById('resetNewBtn').click()" class="px-4 py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Show all ${newPhones.length} phones</button></div>`;
+        moreWrap.classList.add('hidden');
         return;
       }
-      grid.innerHTML = list.map(p => {
+      grid.innerHTML = shown.map(p => {
         const inCmp = state.compareIds.includes(p.id);
+        const typeLabel = p.type === 'Feature phone' ? 'Feature phone' : 'Smartphone';
+        const priceStr = fmtPrice(p);
+        const subNote = p.price > 0 ? (p.variants > 1 ? `${p.variants} variants • Ref. price` : 'Ref. price • Confirm at shop') : 'Confirm variant price at shop';
         return `<article class="product-win p-3.5 flex flex-col gap-3">
-          <button data-open="${p.id}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-44 p-3 flex items-center justify-center relative cursor-pointer w-full">
-            <img referrerpolicy="no-referrer" loading="lazy" src="${p.img}" alt="${p.name}" class="max-h-full max-w-full object-contain transition-transform hover:scale-105" />
+          <button data-open="${esc(p.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-44 p-3 flex items-center justify-center relative cursor-pointer w-full overflow-hidden">
+            ${phoneThumbHtml(p, 'max-h-full max-w-full object-contain transition-transform hover:scale-105', false)}
           </button>
           <div class="flex flex-wrap gap-1.5">
-            <span class="px-2 py-0.5 rounded-md ${p.shops.length ? 'bg-[#ECFDF5] text-[#047857]' : 'bg-[#FFFBEB] text-[#B45309]'} text-[11px] font-bold">${p.shops.length ? p.shops.length + ' shop offers' : 'Request only'}</span>
-            <span class="px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-bold">${p.badge}</span>
+            <span class="px-2 py-0.5 rounded-md ${(p.shops || []).length ? 'bg-[#ECFDF5] text-[#047857]' : 'bg-[#FFFBEB] text-[#B45309]'} text-[11px] font-bold">${(p.shops || []).length ? p.shops.length + ' shop offers' : 'Request only'}</span>
+            <span class="px-2 py-0.5 rounded-md ${p.type === 'Feature phone' ? 'bg-[#F3E8FF] text-[#7E22CE]' : 'bg-[#EFF6FF] text-[#1D4ED8]'} text-[11px] font-bold">${esc(typeLabel)}</span>
           </div>
           <div class="space-y-0.5 flex-1">
-            <button data-open="${p.id}" type="button" class="text-left text-sm font-extrabold text-[#0F172A] hover:text-[#1D4ED8] cursor-pointer">${p.name}</button>
-            <div class="text-xs text-[#64748B]">${p.spec} • ${p.full.Battery.split(',')[0]}</div>
+            <button data-open="${esc(p.id)}" type="button" class="text-left text-sm font-extrabold text-[#0F172A] hover:text-[#1D4ED8] cursor-pointer leading-snug">${esc(p.name)}</button>
+            <div class="text-xs text-[#64748B] line-clamp-2">${esc(p.spec || p.brand)}</div>
           </div>
           <div>
-            <div class="text-xl font-extrabold tabular-nums text-[#0F172A]">${fmtINR(p.price)}</div>
-            <div class="text-[11px] text-[#64748B]">Demo price • Full specs inside</div>
+            <div class="${p.priceHigh > p.price ? 'text-base sm:text-lg' : 'text-xl'} font-extrabold tabular-nums text-[#0F172A]">${esc(priceStr)}</div>
+            <div class="text-[11px] text-[#64748B]">${esc(subNote)}</div>
           </div>
           <div class="flex items-center gap-2 pt-1">
-            <button data-open="${p.id}" type="button" class="flex-1 py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Specs &amp; offers</button>
-            <button data-cmp="${p.id}" type="button" class="px-3 py-2 rounded-xl border text-xs font-bold cursor-pointer ${inCmp ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-[#1D4ED8] border-[#E2E8F0] hover:border-[#1D4ED8]'}">${inCmp ? '✓ Added' : '+ Compare'}</button>
+            <button data-open="${esc(p.id)}" type="button" class="flex-1 py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Specs &amp; offers</button>
+            <button data-cmp="${esc(p.id)}" type="button" class="px-3 py-2 rounded-xl border text-xs font-bold cursor-pointer ${inCmp ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-[#1D4ED8] border-[#E2E8F0] hover:border-[#1D4ED8]'}">${inCmp ? '✓ Added' : '+ Compare'}</button>
           </div>
         </article>`;
       }).join('');
       grid.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openDetail('new', b.dataset.open)));
       grid.querySelectorAll('[data-cmp]').forEach(b => b.addEventListener('click', () => toggleCompare(b.dataset.cmp)));
+      moreWrap.classList.toggle('hidden', list.length <= state.newLimit);
+      document.getElementById('newLoadMoreBtn').textContent = `Load more (${Math.min(24, list.length - state.newLimit)} more)`;
     }
 
     // ==================== FULL PRODUCT DETAIL & SPECS PAGE ====================
@@ -939,11 +996,13 @@
     }
 
     function computeScores(item) {
-      const p = item.price;
+      const p = item.price || 0;
+      if (item.type === 'Feature phone') return { overall: 74, perf: 70, disp: 68, rear: 60, front: 50, bat: 92, value: 95 };
       if (p >= 60000) return { overall: 95, perf: 96, disp: 94, rear: 95, front: 90, bat: 88, value: 84 };
       if (p >= 35000) return { overall: 89, perf: 90, disp: 90, rear: 88, front: 86, bat: 92, value: 90 };
       if (p >= 18000) return { overall: 84, perf: 82, disp: 88, rear: 84, front: 82, bat: 90, value: 92 };
-      return { overall: 78, perf: 76, disp: 80, rear: 78, front: 75, bat: 88, value: 94 };
+      if (p > 0) return { overall: 78, perf: 76, disp: 80, rear: 78, front: 75, bat: 88, value: 94 };
+      return { overall: 82, perf: 82, disp: 82, rear: 80, front: 78, bat: 84, value: 80 };
     }
 
     function setDetailTab(tab) {
@@ -968,22 +1027,49 @@
       const item = (isUsed ? usedPhones : newPhones).find(x => x.id === state.selectedId);
       if (!item) return;
       const sc = computeScores(item);
+      const itemFull = item.full || {};
+      const itemShops = item.shops || [];
+      const priceLabel = fmtPrice(item);
 
       setDetailTab('info');
       document.getElementById('detailBreadcrumb').textContent = `${isUsed ? 'Used phones' : 'New phones'} / ${item.brand} / ${item.name}`;
-      document.getElementById('detailImg').src = item.img;
-      document.getElementById('detailImg').alt = item.name;
-      document.getElementById('detailImg').style.transform = 'scale(1)';
+      const imgEl = document.getElementById('detailImg');
+      const fbEl = document.getElementById('detailImgFallback');
+      const searchLink = document.getElementById('detailSearchPhotoLink');
+      const showDetailFallback = () => {
+        imgEl.classList.add('hidden');
+        fbEl.classList.remove('hidden');
+        fbEl.classList.add('flex');
+        fbEl.innerHTML = fallbackBoxHtml(item.brand, item.type, true) + (item.searchPhotoUrl ? `<a href="${esc(item.searchPhotoUrl)}" target="_blank" rel="noopener" class="mt-2 px-3 py-1.5 rounded-lg bg-[#1D4ED8] text-white text-[11px] font-bold hover:bg-[#1E40AF]">Search Official Photo ↗</a>` : '');
+      };
+      if (item.img) {
+        imgEl.src = item.img;
+        imgEl.alt = item.name;
+        imgEl.style.transform = 'scale(1)';
+        imgEl.classList.remove('hidden');
+        fbEl.classList.add('hidden');
+        fbEl.classList.remove('flex');
+        imgEl.onerror = showDetailFallback;
+      } else {
+        showDetailFallback();
+      }
+      if (item.searchPhotoUrl) {
+        searchLink.href = item.searchPhotoUrl;
+        searchLink.classList.remove('hidden');
+      } else {
+        searchLink.classList.add('hidden');
+      }
+
       document.getElementById('detailSpecScore').innerHTML = `<div class="text-sm font-extrabold">${sc.overall}%</div><div class="text-[9px] font-semibold uppercase tracking-wide opacity-90">Spec Score</div>`;
       document.getElementById('detailBrand').textContent = item.brand;
-      document.getElementById('detailBadge').textContent = isUsed ? 'Shop-listed used' : (item.badge || segLabels[item.seg]);
+      document.getElementById('detailBadge').textContent = isUsed ? 'Shop-listed used' : (item.type || item.badge || segLabels[item.seg] || 'New phone');
       document.getElementById('detailName').textContent = item.name;
-      document.getElementById('detailSubline').textContent = item.spec;
-      document.getElementById('detailPrice').textContent = fmtINR(item.price);
-      document.getElementById('detailStockText').textContent = item.shops.length ? '(In Stock)' : '(Request Only)';
-      document.getElementById('detailStockText').className = `text-[11px] font-bold ${item.shops.length ? 'text-[#047857]' : 'text-[#B45309]'}`;
-      document.getElementById('detailShopCount').textContent = item.shops.length ? `Available in ${item.shops.length} Vapi shop${item.shops.length > 1 ? 's' : ''}` : 'Broadcast to local shops';
-      document.getElementById('detailOsLine').textContent = item.full.OS || 'Android / iOS';
+      document.getElementById('detailSubline').textContent = item.spec || item.brand;
+      document.getElementById('detailPrice').textContent = priceLabel;
+      document.getElementById('detailStockText').textContent = itemShops.length ? '(In Stock)' : '(Request Only)';
+      document.getElementById('detailStockText').className = `text-[11px] font-bold ${itemShops.length ? 'text-[#047857]' : 'text-[#B45309]'}`;
+      document.getElementById('detailShopCount').textContent = itemShops.length ? `Available in ${itemShops.length} Vapi shop${itemShops.length > 1 ? 's' : ''}` : 'Broadcast to local shops';
+      document.getElementById('detailOsLine').textContent = itemFull.OS || (item.type === 'Feature phone' ? 'Feature Phone OS • Keypad' : (itemFull['Listing Status'] || 'Confirm full specs with shop'));
 
       // Media 3x2 grid
       const angles = [
@@ -994,34 +1080,40 @@
         { label: 'Edges', tf: 'scale(1.15) rotate(4deg)' },
         { label: 'Box View', tf: 'scale(0.92)' }
       ];
-      document.getElementById('detailMediaGrid').innerHTML = angles.map(a => `
+      document.getElementById('detailMediaGrid').innerHTML = item.img ? angles.map(a => `
         <button data-angle="${a.tf}" type="button" class="rounded-xl border border-[#E2E8F0] hover:border-[#EA580C] bg-[#F8FAFC] p-1.5 text-center cursor-pointer transition-colors">
           <div class="h-12 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1">
-            <img referrerpolicy="no-referrer" src="${item.img}" alt="${a.label}" class="max-h-full object-contain" style="transform:${a.tf};" />
+            <img referrerpolicy="no-referrer" src="${esc(item.img)}" alt="${esc(a.label)}" class="max-h-full object-contain" style="transform:${a.tf};" onerror="this.style.opacity='0'" />
           </div>
           <div class="text-[10px] font-bold text-[#334155] mt-1">${a.label}</div>
-        </button>`).join('');
+        </button>`).join('') : `<div class="col-span-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-center text-[11px] text-[#64748B]">Direct photo not linked yet — tap <strong class="text-[#1D4ED8]">Search Photo ↗</strong> above to view official images.</div>`;
       document.querySelectorAll('[data-angle]').forEach(b => b.addEventListener('click', () => {
         document.getElementById('detailImg').style.transform = b.dataset.angle;
       }));
 
-      // Iconic 91mobiles Key Specs with segmented bars
-      const specGroups = [
-        { icon: '⚡', title: 'Performance', score: sc.perf, bullets: [item.full.Processor, item.full['RAM & Storage']] },
-        { icon: '📱', title: 'Display', score: sc.disp, bullets: [item.full.Display, 'Bezel-less modern glass front'] },
-        { icon: '📷', title: 'Rear Camera', score: sc.rear, bullets: [item.full['Rear Camera'], 'LED Flash • High-detail video recording'] },
-        { icon: '🤳', title: 'Front Camera', score: sc.front, bullets: [item.full['Front Camera'], 'Portrait & video call optimized'] },
-        { icon: '🔋', title: 'Battery', score: sc.bat, bullets: [item.full.Battery, 'USB Type-C fast charging support'] },
-        { icon: '⚙️', title: 'General', score: null, bullets: [item.full.Build, item.full.Connectivity, item.full['In the Box'] || 'Confirm box contents at shop'].filter(Boolean) }
+      // Iconic 91mobiles Key Specs with segmented bars (handles both full-spec & catalogue schemas!)
+      const isCatalogSchema = !itemFull.Processor && !itemFull.Display;
+      const specGroups = isCatalogSchema ? [
+        { icon: '📱', title: 'Variant & Storage', score: sc.disp, bullets: [`${itemFull['RAM / Memory'] || item.ram || 'Confirm RAM at shop'}`, `${itemFull['Storage Options'] || item.storage || 'Confirm storage at shop'}`, `Colours: ${itemFull['Colour Options'] || item.colors || 'Confirm at shop'}`] },
+        { icon: '🏷️', title: 'Catalogue Summary', score: sc.perf, bullets: [`Type: ${itemFull['Phone Type'] || item.type || 'Phone'}`, `Brand: ${item.brand}`, `Variants listed: ${itemFull['Variants Listed'] || ((item.variants || 1) + ' variant')}`] },
+        { icon: '💰', title: 'Reference Pricing', score: sc.value, bullets: [`Price Range (Ref.): ${itemFull['Price Range (Ref.)'] || priceLabel}`, itemFull['Listing Status'] || item.status || 'Confirm final offer at local Vapi shop'] },
+        { icon: '⚙️', title: 'General & Verification', score: null, bullets: [itemFull['Snapshot Date'] || '25-Dec-2026 national reference snapshot', 'Confirm exact processor, camera, battery & box seal at the shop counter'] }
+      ] : [
+        { icon: '⚡', title: 'Performance', score: sc.perf, bullets: [itemFull.Processor, itemFull['RAM & Storage']].filter(Boolean) },
+        { icon: '📱', title: 'Display', score: sc.disp, bullets: [itemFull.Display, 'Bezel-less modern glass front'].filter(Boolean) },
+        { icon: '📷', title: 'Rear Camera', score: sc.rear, bullets: [itemFull['Rear Camera'], 'LED Flash • High-detail video recording'].filter(Boolean) },
+        { icon: '🤳', title: 'Front Camera', score: sc.front, bullets: [itemFull['Front Camera'], 'Portrait & video call optimized'].filter(Boolean) },
+        { icon: '🔋', title: 'Battery', score: sc.bat, bullets: [itemFull.Battery, 'USB Type-C fast charging support'].filter(Boolean) },
+        { icon: '⚙️', title: 'General', score: null, bullets: [itemFull.Build, itemFull.Connectivity, itemFull['In the Box'] || 'Confirm box contents at shop'].filter(Boolean) }
       ];
       document.getElementById('keySpecsBlocks').innerHTML = specGroups.map(g => `
         <div class="space-y-2 pb-4 border-b border-[#F1F5F9] last:border-b-0 last:pb-0">
           <div class="flex flex-wrap items-center gap-3">
-            <span class="text-sm font-extrabold text-[#0F172A] flex items-center gap-1.5"><span>${g.icon}</span>${g.title}</span>
+            <span class="text-sm font-extrabold text-[#0F172A] flex items-center gap-1.5"><span>${g.icon}</span>${esc(g.title)}</span>
             ${g.score ? scoreBarHtml(g.score) : ''}
           </div>
           <ul class="list-disc pl-6 space-y-1 text-xs sm:text-sm text-[#334155]">
-            ${g.bullets.map(bl => `<li>${bl}</li>`).join('')}
+            ${g.bullets.map(bl => `<li>${esc(bl)}</li>`).join('')}
           </ul>
         </div>`).join('');
 
@@ -1055,32 +1147,38 @@
       syncCmpBtn(document.getElementById('detailTopCmpBtn'));
 
       // Full specifications table
-      document.getElementById('fullSpecsTable').innerHTML = Object.entries(item.full).map(([key, val]) => `
+      document.getElementById('fullSpecsTable').innerHTML = Object.entries(itemFull).map(([key, val]) => `
         <div class="px-5 sm:px-7 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 text-xs sm:text-sm">
-          <div class="sm:col-span-4 font-bold text-[#475569]">${key}</div>
-          <div class="sm:col-span-8 font-medium text-[#0F172A]">${val}</div>
+          <div class="sm:col-span-4 font-bold text-[#475569]">${esc(key)}</div>
+          <div class="sm:col-span-8 font-medium text-[#0F172A]">${esc(val)}</div>
         </div>`).join('');
 
       // Photos Gallery
-      document.getElementById('detailPhotosGallery').innerHTML = angles.slice(0, 4).map(a => `
+      document.getElementById('detailPhotosGallery').innerHTML = item.img ? angles.slice(0, 4).map(a => `
         <div class="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-2 text-center">
           <div class="h-44 bg-white rounded-xl flex items-center justify-center p-2 overflow-hidden">
-            <img referrerpolicy="no-referrer" src="${item.img}" alt="${item.name} ${a.label}" class="max-h-full max-w-full object-contain" style="transform:${a.tf};" />
+            <img referrerpolicy="no-referrer" src="${esc(item.img)}" alt="${esc(item.name)} ${esc(a.label)}" class="max-h-full max-w-full object-contain" style="transform:${a.tf};" onerror="this.style.opacity='0'" />
           </div>
-          <div class="text-xs font-bold text-[#334155]">${a.label}</div>
-        </div>`).join('');
+          <div class="text-xs font-bold text-[#334155]">${esc(a.label)}</div>
+        </div>`).join('') : `<div class="col-span-2 sm:col-span-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center space-y-2.5">
+          <div class="text-sm font-bold text-[#0F172A]">Official photo not linked in catalogue yet</div>
+          <div class="text-xs text-[#64748B]">We never use fake or lookalike photos — view official images directly on Google Images.</div>
+          ${item.searchPhotoUrl ? `<a href="${esc(item.searchPhotoUrl)}" target="_blank" rel="noopener" class="inline-block px-4 py-2 rounded-xl btn-blue text-xs font-bold">Search Official Photo ↗</a>` : ''}
+        </div>`;
 
-      // Competitors (same segment or closest price)
-      const pool = (isUsed ? usedPhones : newPhones).filter(x => x.id !== item.id);
-      const rivals = pool.sort((a, b) => Math.abs(a.price - item.price) - Math.abs(b.price - item.price)).slice(0, 4);
+      // Competitors (same type & closest price)
+      const basePool = (isUsed ? usedPhones : newPhones).filter(x => x.id !== item.id);
+      const sameType = basePool.filter(x => !item.type || x.type === item.type);
+      const pool = sameType.length >= 4 ? sameType : basePool;
+      const rivals = pool.slice().sort((a, b) => Math.abs((a.price || 0) - (item.price || 0)) - Math.abs((b.price || 0) - (item.price || 0))).slice(0, 4);
       document.getElementById('detailCompetitorsGrid').innerHTML = rivals.map(r => `
         <article class="rounded-2xl border border-[#E2E8F0] p-3.5 flex flex-col gap-2.5 hover:border-[#1D4ED8] transition-colors">
-          <div class="photo-stage rounded-xl h-32 p-2 flex items-center justify-center">
-            <img referrerpolicy="no-referrer" src="${r.img}" alt="${r.name}" class="max-h-full max-w-full object-contain" />
+          <div class="photo-stage rounded-xl h-32 p-2 flex items-center justify-center overflow-hidden">
+            ${phoneThumbHtml(r, 'max-h-full max-w-full object-contain', false)}
           </div>
-          <div class="text-xs font-extrabold text-[#0F172A] truncate">${r.name}</div>
-          <div class="text-sm font-extrabold text-[#1D4ED8] tabular-nums">${fmtINR(r.price)}</div>
-          <button data-rival="${r.id}" class="w-full py-1.5 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold cursor-pointer">View Specs</button>
+          <div class="text-xs font-extrabold text-[#0F172A] truncate">${esc(r.name)}</div>
+          <div class="text-sm font-extrabold text-[#1D4ED8] tabular-nums">${esc(fmtPrice(r))}</div>
+          <button data-rival="${esc(r.id)}" class="w-full py-1.5 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold cursor-pointer">View Specs</button>
         </article>`).join('');
       document.querySelectorAll('[data-rival]').forEach(b => b.addEventListener('click', () => openDetail(isUsed ? 'used' : 'new', b.dataset.rival)));
 
@@ -1101,12 +1199,12 @@
 
       // Shop offers list
       const listEl = document.getElementById('detailShopsList');
-      if (!item.shops.length) {
-        listEl.innerHTML = `<div class="rounded-3xl bg-[#FFFBEB] border border-[#FDE68A] p-6 space-y-3"><div class="text-base font-extrabold text-[#0F172A]">${item.name} isn’t currently in live shop stock.</div><p class="text-xs text-[#78350F]">Send one request — Vapi shops able to source it will reply directly.</p><button onclick="document.getElementById('openReqBtn').click()" class="px-5 py-2.5 rounded-xl btn-navy text-xs font-bold cursor-pointer">Request exact match</button></div>`;
+      if (!itemShops.length) {
+        listEl.innerHTML = `<div class="rounded-3xl bg-[#FFFBEB] border border-[#FDE68A] p-6 space-y-3"><div class="text-base font-extrabold text-[#0F172A]">${esc(item.name)} isn’t currently in live shop stock.</div><p class="text-xs text-[#78350F]">Send one request — Vapi shops able to source it will reply directly.</p><button onclick="document.getElementById('openReqBtn').click()" class="px-5 py-2.5 rounded-xl btn-navy text-xs font-bold cursor-pointer">Request exact match</button></div>`;
         return;
       }
 
-      const ranked = getRankedShops(item.shops);
+      const ranked = getRankedShops(itemShops);
       listEl.innerHTML = ranked.map((s, idx) => {
         const isLocal = s.zone === state.zone;
         const why = !!state.expandedWhy[s.id];
@@ -1114,16 +1212,16 @@
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-base font-extrabold text-[#0F172A]">${s.name}</span>
+                <span class="text-base font-extrabold text-[#0F172A]">${esc(s.name)}</span>
                 ${idx === 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] border border-[#93C5FD] text-[#1D4ED8] text-[11px] font-bold">Fair Spotlight</span>` : ''}
                 ${isLocal ? `<span class="px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#475569] text-[11px] font-semibold">Your Area</span>` : ''}
               </div>
               <div class="text-xs text-[#64748B]"><strong>${s.dist[state.zone]}</strong> • ${s.rating}★ (${s.reviews}) • Confirmed <strong class="text-[#047857]">${s.confirmed}</strong> • ${s.accuracy} accurate</div>
-              <div class="flex flex-wrap gap-1.5 pt-0.5">${s.perks.map(pk => `<span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#334155]">${pk}</span>`).join('')}</div>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">${s.perks.map(pk => `<span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#334155]">${esc(pk)}</span>`).join('')}</div>
             </div>
             <div class="sm:text-right shrink-0">
-              <div class="text-[11px] text-[#64748B]">Shop Price</div>
-              <div class="text-xl font-extrabold tabular-nums text-[#0F172A]">${fmtINR(item.price)}</div>
+              <div class="text-[11px] text-[#64748B]">Ref. Price</div>
+              <div class="${item.priceHigh > item.price ? 'text-base sm:text-lg' : 'text-xl'} font-extrabold tabular-nums text-[#0F172A]">${esc(priceLabel)}</div>
               <div class="text-[11px] font-semibold text-[#1D4ED8]">+ ₹199 booking fee</div>
             </div>
           </div>
@@ -1138,7 +1236,7 @@
       listEl.querySelectorAll('[data-why]').forEach(b => b.addEventListener('click', () => { state.expandedWhy[b.dataset.why] = !state.expandedWhy[b.dataset.why]; renderDetail(); }));
       listEl.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => {
         const s = shops.find(x => x.id === b.dataset.book);
-        createPass({ type: isUsed ? 'Used Phone Inspection Hold' : 'New Phone Reservation', item: `${item.name} (${item.spec})`, shop: s.name, area: zoneLabels[s.zone], price: item.price, fee: 199 });
+        createPass({ type: isUsed ? 'Used Phone Inspection Hold' : 'New Phone Reservation', item: `${item.name} (${item.spec || item.brand})`, shop: s.name, area: zoneLabels[s.zone], price: item.price || 0, priceLabel, fee: 199 });
       }));
     }
 
@@ -1493,9 +1591,9 @@
       document.getElementById('modalTitle').textContent = h.shop;
       document.getElementById('modalCode').textContent = code;
       document.getElementById('modalDetails').innerHTML = `
-        <div class="flex justify-between py-1.5 border-b border-[#F1F5F9]"><span class="text-[#64748B]">Device</span><span class="font-bold text-right">${h.item}</span></div>
-        <div class="flex justify-between py-1.5 border-b border-[#F1F5F9]"><span class="text-[#64748B]">Area</span><span class="font-semibold">${h.area}</span></div>
-        <div class="flex justify-between py-1.5 border-b border-[#F1F5F9]"><span class="text-[#64748B]">${h.isSell ? 'Est. Payout' : 'Shop Price'}</span><span class="font-extrabold tabular-nums">${fmtINR(h.price)}</span></div>
+        <div class="flex justify-between py-1.5 border-b border-[#F1F5F9]"><span class="text-[#64748B]">Device</span><span class="font-bold text-right">${esc(h.item)}</span></div>
+        <div class="flex justify-between py-1.5 border-b border-[#F1F5F9]"><span class="text-[#64748B]">Area</span><span class="font-semibold">${esc(h.area)}</span></div>
+        <div class="flex justify-between py-1.5 border-b border-[#F1F5F9]"><span class="text-[#64748B]">${h.isSell ? 'Est. Payout' : 'Ref. Price'}</span><span class="font-extrabold tabular-nums">${esc(h.priceLabel || (h.price > 0 ? fmtINR(h.price) : 'Price on request'))}</span></div>
         <div class="flex justify-between py-1.5"><span class="text-[#64748B]">Commission</span><span class="font-bold text-[#1D4ED8]">${h.fee ? '₹199 Customer + ₹199 Shop Wallet' : '₹0'}</span></div>`;
       if (state.timer) clearInterval(state.timer);
       state.secs = 7199;
@@ -1515,18 +1613,27 @@
     document.getElementById('brandHomeBtn').addEventListener('click', () => goTo('new'));
     document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => goTo(b.dataset.nav)));
     document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => goTo(b.dataset.goto)));
-    document.querySelectorAll('[data-open-ad-model]').forEach(b => b.addEventListener('click', () => openDetail('new', b.dataset.openAdModel)));
+    document.querySelectorAll('[data-open-ad-model]').forEach(b => b.addEventListener('click', () => {
+      const targetId = newPhones.some(p => p.id === b.dataset.openAdModel)
+        ? b.dataset.openAdModel
+        : (newPhones.find(p => /iqoo\s*15\b/i.test(p.name)) || newPhones[0])?.id;
+      if (targetId) openDetail('new', targetId);
+    }));
     document.getElementById('zoneSelect').addEventListener('change', e => {
       state.zone = e.target.value;
       if (!document.getElementById('detailSection').classList.contains('hidden')) renderDetail();
     });
-    document.getElementById('newSearch').addEventListener('input', e => { state.search = e.target.value; renderNew(); });
-    document.getElementById('ddBrand').addEventListener('change', e => { state.brand = e.target.value; renderNew(); });
-    document.getElementById('ddSegment').addEventListener('change', e => { state.seg = e.target.value; renderNew(); });
+    document.getElementById('newSearch').addEventListener('input', e => { state.search = e.target.value; state.newLimit = 24; renderNew(); });
+    document.getElementById('ddType').addEventListener('change', e => { state.phoneType = e.target.value; state.newLimit = 24; renderNew(); });
+    document.getElementById('ddBrand').addEventListener('change', e => { state.brand = e.target.value; state.newLimit = 24; renderNew(); });
+    document.getElementById('ddSegment').addEventListener('change', e => { state.seg = e.target.value; state.newLimit = 24; renderNew(); });
     document.getElementById('ddSort').addEventListener('change', e => { state.sort = e.target.value; renderNew(); });
+    document.getElementById('newLoadMoreBtn').addEventListener('click', () => { state.newLimit += 24; renderNew(); });
+    document.getElementById('newShowAllBtn').addEventListener('click', () => { state.newLimit = 9999; renderNew(); });
     document.getElementById('resetNewBtn').addEventListener('click', () => {
-      state.search = ''; state.brand = 'all'; state.seg = 'all'; state.need = 'all'; state.sort = 'fair';
+      state.search = ''; state.phoneType = 'all'; state.brand = 'all'; state.seg = 'all'; state.need = 'all'; state.sort = 'fair'; state.newLimit = 24;
       document.getElementById('newSearch').value = '';
+      document.getElementById('ddType').value = 'all';
       document.getElementById('ddBrand').value = 'all';
       document.getElementById('ddSegment').value = 'all';
       document.getElementById('ddSort').value = 'fair';
@@ -1556,11 +1663,11 @@
     document.getElementById('clearCmpBtn').addEventListener('click', () => { state.compareIds = []; document.getElementById('compareBar').classList.add('hidden'); renderNew(); });
     document.getElementById('openCmpBtn').addEventListener('click', () => {
       const items = state.compareIds.map(id => newPhones.find(x => x.id === id)).filter(Boolean);
-      const specKeys = ['Display', 'Processor', 'RAM & Storage', 'Rear Camera', 'Front Camera', 'Battery', 'OS', 'Build'];
+      const specKeys = Array.from(new Set(items.flatMap(i => Object.keys(i.full || {}))));
       document.getElementById('cmpTableWrap').innerHTML = `
         <table class="w-full text-xs text-left">
-          <thead><tr class="border-b border-[#E2E8F0]"><th class="p-3 text-[#64748B]">Spec</th>${items.map(i => `<th class="p-3 text-center"><img referrerpolicy="no-referrer" src="${i.img}" alt="${i.name}" class="h-20 mx-auto object-contain mb-2"/><div class="font-extrabold text-[#0F172A]">${i.name}</div><div class="text-[#1D4ED8] font-extrabold">${fmtINR(i.price)}</div></th>`).join('')}</tr></thead>
-          <tbody class="divide-y divide-[#F1F5F9]">${specKeys.map(k => `<tr><td class="p-3 font-bold text-[#475569]">${k}</td>${items.map(i => `<td class="p-3">${i.full[k] || '—'}</td>`).join('')}</tr>`).join('')}</tbody>
+          <thead><tr class="border-b border-[#E2E8F0]"><th class="p-3 text-[#64748B]">Spec</th>${items.map(i => `<th class="p-3 text-center align-top"><div class="h-20 flex items-center justify-center mb-2">${phoneThumbHtml(i, 'h-20 mx-auto object-contain', false)}</div><div class="font-extrabold text-[#0F172A]">${esc(i.name)}</div><div class="text-[#1D4ED8] font-extrabold">${esc(fmtPrice(i))}</div></th>`).join('')}</tr></thead>
+          <tbody class="divide-y divide-[#F1F5F9]">${specKeys.map(k => `<tr><td class="p-3 font-bold text-[#475569]">${esc(k)}</td>${items.map(i => `<td class="p-3">${esc((i.full && i.full[k]) || '—')}</td>`).join('')}</tr>`).join('')}</tbody>
         </table>`;
       document.getElementById('cmpModal').classList.remove('hidden');
     });
@@ -1588,6 +1695,7 @@
     document.getElementById('dirShowAllBtn').addEventListener('click', () => { dirState.limit = 999; renderDir(); });
 
     // ==================== INIT ====================
+    populateBrandDropdown();
     goTo('new');
     renderNew();
     renderUsed();
