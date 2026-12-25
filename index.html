@@ -153,9 +153,46 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6">
 
     <!-- ===================================================== -->
+    <!-- TAB 0: ALL CATEGORIES HUB (DEFAULT HOME)              -->
+    <!-- ===================================================== -->
+    <section id="view-all" class="view-panel space-y-7">
+      <!-- Unified Hero -->
+      <div class="hero-navy rounded-3xl p-6 sm:p-8 text-white grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3.5">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#93C5FD]">Vapi Market • Hyperlocal Electronics Hub</div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">Everything local electronics — one platform.</h1>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">Browse New Phones (133), Used shop stock with live reels, Accessories, Laptops, Tablets, C2B Sell bids, and 173 real shops across Vapi, Daman, Silvassa &amp; Valsad.</p>
+          <form id="allHeroSearchForm" class="max-w-xl flex gap-2">
+            <input id="allHeroSearch" type="text" placeholder="Search iPhone 16, iQOO 15, Samsung, Nokia, MacBook..."
+              class="flex-1 h-11 px-4 rounded-xl bg-white text-[#0F172A] text-sm font-medium placeholder:text-[#64748B] focus:outline-none focus:ring-4 focus:ring-blue-400/30" />
+            <button type="submit" class="px-5 h-11 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-bold cursor-pointer shrink-0">Search</button>
+          </form>
+        </div>
+        <div class="hidden lg:grid lg:col-span-4 grid-cols-2 gap-2.5 text-center text-xs">
+          <button data-goto="new" type="button" class="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-3.5 cursor-pointer"><div class="text-2xl font-extrabold text-[#93C5FD]">133</div><div class="text-slate-200">New Phones</div></button>
+          <button data-goto="used" type="button" class="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-3.5 cursor-pointer"><div class="text-2xl font-extrabold text-[#6EE7B7]">6</div><div class="text-slate-200">Used + Reels</div></button>
+          <button data-goto="directory" type="button" class="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-3.5 cursor-pointer"><div class="text-2xl font-extrabold text-[#FCD34D]">173</div><div class="text-slate-200">Local Shops</div></button>
+          <button data-goto="sell" type="button" class="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-3.5 cursor-pointer"><div class="text-2xl font-extrabold text-white">C2B</div><div class="text-slate-200">Sell Bids</div></button>
+        </div>
+      </div>
+
+      <!-- Category Tiles Grid -->
+      <div class="space-y-3">
+        <div class="flex items-baseline justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Explore All Categories</h2>
+          <span class="text-xs text-[#64748B]">Har category ka dedicated tab alag hai</span>
+        </div>
+        <div id="allCatTiles" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"></div>
+      </div>
+
+      <!-- Separated Category Preview Rows (populated dynamically) -->
+      <div id="allSectionsWrap" class="space-y-8"></div>
+    </section>
+
+    <!-- ===================================================== -->
     <!-- TAB 1: NEW PHONES (100% NEW + FULL SPECS PAGE)        -->
     <!-- ===================================================== -->
-    <section id="view-new" class="view-panel space-y-6">
+    <section id="view-new" class="view-panel hidden space-y-6">
       <div id="newCatalogSection" class="space-y-6">
 
         <!-- Navy Hero Search Banner -->
@@ -494,17 +531,20 @@
         </div>
       </div>
 
-      <!-- VERTICAL SHOP REELS CAROUSEL (Cashify Flash-Sale Reel Inspired!) -->
+      <!-- VERTICAL SHOP REELS CAROUSEL (SEQUENTIAL 1-BY-1 AUTOPLAY) -->
       <div class="space-y-3">
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] flex items-center gap-2">
               <span class="inline-flex w-2.5 h-2.5 rounded-full bg-[#DC2626] animate-pulse"></span>
-              Shop Reels — Check Real Condition
+              Shop Reels — One-by-One Live Walkthrough
             </h2>
-            <p class="text-xs text-[#64748B]">Short vertical walkthroughs from Vapi shop owners before you visit the counter.</p>
+            <p class="text-xs text-[#64748B]">Har listing ki reel ek-ke-baad-ek auto play hoti hai. <strong>↻ Replay</strong> tap karke dobara chalao, ya card par click karke Full Detail Page kholo.</p>
           </div>
-          <span class="text-[11px] font-semibold text-[#64748B]">Tap any reel to watch ↗</span>
+          <div class="flex items-center gap-2">
+            <span id="reelQueueStatus" class="text-[11px] font-bold text-[#0F766E] bg-[#ECFDF5] border border-[#6EE7B7] px-2.5 py-1 rounded-full">Playing 1/6</span>
+            <button id="replayAllReelsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1D4ED8] text-xs font-bold text-[#0F172A] cursor-pointer">↻ Replay All</button>
+          </div>
         </div>
         <div id="usedReelsRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2"></div>
       </div>
@@ -574,6 +614,44 @@
         <div id="accCatPills" class="flex flex-wrap gap-1.5 text-xs"></div>
       </div>
       <div id="accGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 5: LAPTOPS (DEDICATED CATEGORY — PILOT PREVIEW)   -->
+    <!-- ===================================================== -->
+    <section id="view-laptops" class="view-panel hidden space-y-5">
+      <div class="hero-navy rounded-3xl p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#93C5FD]">Pilot Preview • Local Electronics Shops</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">Laptops at Nearby Shops</h1>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-xl">Dedicated laptop section — confirm exact config, warranty &amp; stock directly at the shop. Zero warehouse inventory.</p>
+        </div>
+        <button data-req-prefill="Laptop: " type="button" class="px-4 py-2.5 rounded-xl bg-white text-[#0F172A] text-xs font-extrabold cursor-pointer shrink-0">Request a Laptop Model →</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="laptopTypePills" class="flex flex-wrap gap-1.5 text-xs"></div>
+        <span class="text-[11px] text-[#64748B]">Sample pilot listings • Confirm live stock with shops</span>
+      </div>
+      <div id="laptopGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 6: TABLETS (DEDICATED CATEGORY — PILOT PREVIEW)   -->
+    <!-- ===================================================== -->
+    <section id="view-tablets" class="view-panel hidden space-y-5">
+      <div class="hero-navy rounded-3xl p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#93C5FD]">Pilot Preview • Local Electronics Shops</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">Tablets &amp; iPads at Nearby Shops</h1>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-xl">Dedicated tablet section — new &amp; shop-listed used pads from local dealers in Vapi, Daman, Silvassa &amp; Valsad.</p>
+        </div>
+        <button data-req-prefill="Tablet: " type="button" class="px-4 py-2.5 rounded-xl bg-white text-[#0F172A] text-xs font-extrabold cursor-pointer shrink-0">Request a Tablet Model →</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="tabletTypePills" class="flex flex-wrap gap-1.5 text-xs"></div>
+        <span class="text-[11px] text-[#64748B]">Sample pilot listings • Confirm live stock with shops</span>
+      </div>
+      <div id="tabletGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </section>
 
     <!-- ===================================================== -->
@@ -726,7 +804,7 @@
 
         <!-- Center Stage: Real Full-Bleed Video OR Simulated Multi-Angle Walkthrough -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <video id="reelVideo" muted loop playsinline preload="auto" class="hidden w-full h-full object-cover"></video>
+          <video id="reelVideo" muted playsinline preload="auto" class="hidden w-full h-full object-cover"></video>
           <div id="reelImgStage" class="w-full h-full flex items-center justify-center p-6">
             <div class="bg-white/95 rounded-3xl p-5 shadow-2xl w-64 h-80 sm:w-72 sm:h-96 flex items-center justify-center">
               <img id="reelImg" referrerpolicy="no-referrer" src="" alt="Phone reel" class="reel-stage-img max-h-full max-w-full object-contain" />
@@ -856,9 +934,23 @@
       { id: 'a8', cat: 'Cases', name: 'Clear Anti-Yellow Cover', shop: 'Gunjan Mobile Hub', zone: 'gunjan', price: 299, desc: 'Samsung, vivo, iQOO models' }
     ];
 
+    const laptops = [
+      { id: 'l1', brand: 'Apple', cond: 'New', name: 'MacBook Air 13" M2', spec: '8GB / 256GB SSD • 13.6" Liquid Retina', price: 79900, shop: 'Chala Tech Gallery', zone: 'chala' },
+      { id: 'l2', brand: 'HP', cond: 'New', name: 'HP Pavilion 15', spec: 'i5 13th Gen • 16GB / 512GB • 15.6" FHD', price: 54990, shop: 'Gunjan Mobile Hub', zone: 'gunjan' },
+      { id: 'l3', brand: 'Lenovo', cond: 'Used', name: 'Lenovo IdeaPad Slim 3 (Used)', spec: 'i5 12th Gen • 8GB / 512GB • Bill Ready', price: 31500, shop: 'GIDC Gadget Square', zone: 'gidc' },
+      { id: 'l4', brand: 'Dell', cond: 'Used', name: 'Dell Inspiron 14 (Used)', spec: 'Ryzen 5 • 8GB / 512GB • Warranty 3m', price: 28900, shop: 'Vapi Digital Point', zone: 'chala' }
+    ];
+
+    const tablets = [
+      { id: 't1', brand: 'Apple', cond: 'New', name: 'Apple iPad 10th Gen', spec: '64GB Wi-Fi • 10.9" Liquid Retina', price: 33900, shop: 'Chala Tech Gallery', zone: 'chala' },
+      { id: 't2', brand: 'Samsung', cond: 'New', name: 'Samsung Galaxy Tab S9 FE', spec: '6GB / 128GB • S-Pen Included', price: 36999, shop: 'Gunjan Mobile Hub', zone: 'gunjan' },
+      { id: 't3', brand: 'OnePlus', cond: 'New', name: 'OnePlus Pad Go', spec: '8GB / 128GB • 11.35" 2.4K Display', price: 19999, shop: 'Shreeji Telecom', zone: 'gunjan' },
+      { id: 't4', brand: 'Xiaomi', cond: 'Used', name: 'Xiaomi Pad 6 (Used)', spec: '6GB / 128GB • Box + Bill • Clean', price: 17500, shop: 'National Mobile Care', zone: 'gidc' }
+    ];
+
     // ==================== STATE ====================
     const state = {
-      nav: 'new',
+      nav: 'all',
       zone: 'gunjan',
       search: '',
       phoneType: 'all',
@@ -875,6 +967,8 @@
       usedBrand: 'all',
       usedPrice: 'all',
       accCat: 'All',
+      laptopCond: 'All',
+      tabletCond: 'All',
       dirFilter: 'all',
       orders: [],
       wallet: 0,
@@ -902,16 +996,17 @@
 
     const megaMenus = [
       {
-        key: 'all', label: 'All', nav: null,
+        key: 'all', label: 'All', nav: 'all', directGo: 'all',
         cols: [
           {
             title: 'Shop Marketplace',
             items: [
+              { label: 'All Categories Hub', hint: 'Everything on one page', act: { go: 'all' } },
               { label: 'New Phones (133 Models)', hint: '100 smartphones + 33 feature', act: { go: 'new', resetNew: true } },
-              { label: 'Smartphones (100)', act: { go: 'new', phoneType: 'Smartphone' } },
-              { label: 'Feature Phones (33)', act: { go: 'new', phoneType: 'Feature phone' } },
-              { label: 'Used Shop Stock', hint: 'Direct counter units', act: { go: 'used' } },
-              { label: 'Accessories', hint: 'Chargers, cases, audio', act: { go: 'accessories', accCat: 'All' } },
+              { label: 'Used Shop Stock (6)', hint: 'Direct counter units + reels', act: { go: 'used' } },
+              { label: 'Accessories (8)', hint: 'Chargers, cases, audio', act: { go: 'accessories', accCat: 'All' } },
+              { label: 'Laptops (4 Pilot)', act: { go: 'laptops', cond: 'All' } },
+              { label: 'Tablets (4 Pilot)', act: { go: 'tablets', cond: 'All' } },
               { label: 'Local Shops Directory (173)', act: { go: 'directory', belt: 'all', cat: 'all' } }
             ]
           },
@@ -1074,16 +1169,29 @@
         ]
       },
       {
-        key: 'repairs', label: 'Repairs', nav: 'directory',
+        key: 'laptops', label: 'Laptops', nav: 'laptops',
         cols: [
           {
-            title: 'Local Repair Leads',
+            title: 'Browse Laptops (Pilot)',
             items: [
-              { label: 'All Repair & Service Shops', act: { go: 'directory', belt: 'all', cat: 'repair' } },
-              { label: 'Vapi Repair Shops', act: { go: 'directory', belt: 'vapi', cat: 'repair' } },
-              { label: 'Silvassa Repair Shops', act: { go: 'directory', belt: 'silvassa', cat: 'repair' } },
-              { label: 'Daman Repair Shops', act: { go: 'directory', belt: 'daman', cat: 'repair' } },
-              { label: 'Request Repair Callback', hint: 'Screen, battery, charging', act: { modal: 'req', prefill: 'Repair: ' } }
+              { label: 'All Laptops (4)', act: { go: 'laptops', cond: 'All' } },
+              { label: 'New Laptops', act: { go: 'laptops', cond: 'New' } },
+              { label: 'Used Laptops', act: { go: 'laptops', cond: 'Used' } },
+              { label: 'Request Laptop Model', act: { modal: 'req', prefill: 'Laptop: ' } }
+            ]
+          }
+        ]
+      },
+      {
+        key: 'tablets', label: 'Tablets', nav: 'tablets',
+        cols: [
+          {
+            title: 'Browse Tablets (Pilot)',
+            items: [
+              { label: 'All Tablets (4)', act: { go: 'tablets', cond: 'All' } },
+              { label: 'New Tablets & iPads', act: { go: 'tablets', cond: 'New' } },
+              { label: 'Used Tablets', act: { go: 'tablets', cond: 'Used' } },
+              { label: 'Request Tablet Model', act: { modal: 'req', prefill: 'Tablet: ' } }
             ]
           }
         ]
@@ -1092,8 +1200,10 @@
         key: 'more', label: 'More', nav: null,
         cols: [
           {
-            title: 'Helpful Tools',
+            title: 'Repairs & Tools',
             items: [
+              { label: 'All Repair & Service Shops', act: { go: 'directory', belt: 'all', cat: 'repair' } },
+              { label: 'Request Repair Callback', hint: 'Screen, battery, charging', act: { modal: 'req', prefill: 'Repair: ' } },
               { label: 'Request Exact Phone / Color', act: { modal: 'req' } },
               { label: 'My Orders & Holds', act: { modal: 'orders' } },
               { label: 'Shop Reels Feed', act: { go: 'used', scrollTo: 'usedReelsRow' } },
@@ -1107,7 +1217,7 @@
     function syncMegaActive(activeNav) {
       document.querySelectorAll('.mega-trigger').forEach(btn => {
         const key = btn.dataset.megaKey;
-        const isActive = (key === activeNav) || (key === 'all' && false);
+        const isActive = key === activeNav;
         btn.classList.toggle('is-active', isActive);
         btn.classList.toggle('is-open', key === megaOpenKey);
       });
@@ -1131,6 +1241,23 @@
       }
       if (act.modal === 'orders') {
         document.getElementById('openOrdersBtn').click();
+        return;
+      }
+      if (act.go === 'all') {
+        goTo('all');
+        renderAllHub();
+        return;
+      }
+      if (act.go === 'laptops') {
+        state.laptopCond = act.cond || 'All';
+        goTo('laptops');
+        renderLaptops();
+        return;
+      }
+      if (act.go === 'tablets') {
+        state.tabletCond = act.cond || 'All';
+        goTo('tablets');
+        renderTablets();
         return;
       }
       if (act.go === 'new') {
@@ -1235,6 +1362,8 @@
         const key = btn.dataset.megaKey;
         btn.addEventListener('mouseenter', () => openMega(key));
         btn.addEventListener('click', () => {
+          const m = megaMenus.find(x => x.key === key);
+          if (m && m.directGo) { goTo(m.directGo); return; }
           if (megaOpenKey === key) closeMega();
           else openMega(key);
         });
@@ -1257,10 +1386,8 @@
     function syncUsedAutoplay() {
       const modalOpen = !document.getElementById('reelModal').classList.contains('hidden');
       const shouldPlay = state.nav === 'used' && !modalOpen && document.getElementById('detailSection').classList.contains('hidden');
-      document.querySelectorAll('.used-autoplay-video').forEach(v => {
-        if (shouldPlay) v.play().catch(() => {});
-        else v.pause();
-      });
+      if (shouldPlay) startUsedReelSequence();
+      else stopUsedReelSequence();
     }
 
     // ==================== NAV ====================
@@ -1639,7 +1766,7 @@
       }));
     }
 
-    // ==================== TAB 2: USED PHONES + VERTICAL SHOP REELS ====================
+    // ==================== TAB 2: USED PHONES + SEQUENTIAL 1-BY-1 SHOP REELS ====================
     const reelSteps = [
       { label: '1/4 • Front Screen Check', tf: 'scale(1.0) translateY(0px)', note: 'Touch, display brightness & True Tone verified live.' },
       { label: '2/4 • Back Glass & Cameras', tf: 'scale(1.18) translateY(-10px)', note: 'No lens dust or scratches • Camera focus tested.' },
@@ -1647,6 +1774,102 @@
       { label: '4/4 • Battery % & GST Bill', tf: 'scale(0.96) translateY(4px)', note: 'Original bill & ID matched before handover.' }
     ];
     let reelState = { idx: 0, step: 0, playing: true, timer: null };
+    let seqState = { pos: 0, stepTimer: null, ordered: [], doneSet: new Set() };
+
+    function stopUsedReelSequence() {
+      if (seqState.stepTimer) { clearInterval(seqState.stepTimer); seqState.stepTimer = null; }
+      const row = document.getElementById('usedReelsRow');
+      if (!row) return;
+      row.querySelectorAll('[data-seq-pos]').forEach(card => {
+        const vid = card.querySelector('.reel-card-video');
+        const img = card.querySelector('.reel-card-img');
+        const bar = card.querySelector('.reel-hover-bar');
+        const badge = card.querySelector('.reel-card-badge');
+        const replayBtn = card.querySelector('.reel-replay-btn');
+        card.classList.remove('ring-2', 'ring-[#0F766E]', 'shadow-xl');
+        if (vid) { vid.pause(); vid.onended = null; vid.ontimeupdate = null; }
+        if (img) img.style.transform = 'scale(1)';
+        if (bar) bar.classList.add('hidden');
+        if (badge) {
+          const isReal = card.dataset.hasVid === '1';
+          badge.textContent = isReal ? 'Real Video' : 'Shop Reel';
+          badge.className = `reel-card-badge px-2 py-0.5 rounded-md ${isReal ? 'bg-[#0F766E]' : 'bg-[#1D4ED8]'} text-white text-[10px] font-bold`;
+        }
+        if (replayBtn) {
+          replayBtn.textContent = seqState.doneSet.has(Number(card.dataset.seqPos)) ? '↻ Replay' : '▶ Play';
+        }
+      });
+    }
+
+    function playSeqAt(pos) {
+      const row = document.getElementById('usedReelsRow');
+      if (!row || !seqState.ordered.length) return;
+      const modalOpen = !document.getElementById('reelModal').classList.contains('hidden');
+      if (state.nav !== 'used' || modalOpen || !document.getElementById('detailSection').classList.contains('hidden')) return;
+
+      stopUsedReelSequence();
+      const total = seqState.ordered.length;
+      seqState.pos = ((pos % total) + total) % total;
+      const cards = Array.from(row.querySelectorAll('[data-seq-pos]'));
+      const card = cards[seqState.pos];
+      if (!card) return;
+
+      const statusEl = document.getElementById('reelQueueStatus');
+      if (statusEl) statusEl.textContent = `Playing ${seqState.pos + 1}/${total}`;
+
+      card.classList.add('ring-2', 'ring-[#0F766E]', 'shadow-xl');
+      const vid = card.querySelector('.reel-card-video');
+      const img = card.querySelector('.reel-card-img');
+      const bar = card.querySelector('.reel-hover-bar');
+      const fill = card.querySelector('.reel-hover-fill');
+      const badge = card.querySelector('.reel-card-badge');
+      const replayBtn = card.querySelector('.reel-replay-btn');
+
+      if (bar) bar.classList.remove('hidden');
+      if (badge) {
+        badge.textContent = '● PLAYING';
+        badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#DC2626] text-white text-[10px] font-bold';
+      }
+      if (replayBtn) replayBtn.textContent = '↻ Replay';
+
+      const advance = () => {
+        seqState.doneSet.add(seqState.pos);
+        playSeqAt(seqState.pos + 1);
+      };
+
+      if (vid) {
+        vid.currentTime = 0;
+        vid.ontimeupdate = () => {
+          if (fill && vid.duration) fill.style.width = `${Math.min(100, (vid.currentTime / vid.duration) * 100)}%`;
+        };
+        vid.onended = advance;
+        vid.play().catch(() => {
+          // If browser blocks autoplay momentarily, gracefully advance after short delay
+          seqState.stepTimer = setTimeout(advance, 5000);
+        });
+      } else {
+        let step = 0;
+        const tick = () => {
+          if (step >= reelSteps.length) {
+            clearInterval(seqState.stepTimer);
+            seqState.stepTimer = null;
+            advance();
+            return;
+          }
+          const st = reelSteps[step];
+          if (img) img.style.transform = st.tf;
+          if (fill) fill.style.width = `${((step + 1) / reelSteps.length) * 100}%`;
+          if (badge) badge.textContent = `● ${step + 1}/4 ${st.label.split('• ')[1].split(' ')[0]}`;
+          step++;
+        };
+        tick();
+        seqState.stepTimer = setInterval(tick, 1150);
+      }
+    }
+
+    function startUsedReelSequence() {
+      playSeqAt(seqState.pos || 0);
+    }
 
     function renderUsedReels() {
       const row = document.getElementById('usedReelsRow');
@@ -1659,90 +1882,65 @@
         'from-[#450A0A] via-[#991B1B] to-[#0F172A]',
         'from-[#2E1065] via-[#6D28D9] to-[#0F172A]'
       ];
-      // Show real uploaded shop videos first so they are immediately visible without horizontal scrolling
-      const orderedReels = usedPhones
+      seqState.ordered = usedPhones
         .map((u, i) => ({ u, i }))
         .sort((a, b) => (b.u.video ? 1 : 0) - (a.u.video ? 1 : 0));
-      row.innerHTML = orderedReels.map(({ u, i }) => {
+
+      row.innerHTML = seqState.ordered.map(({ u, i }, seqPos) => {
         const s = shops.find(sh => sh.id === u.shops[0]) || shops[0];
         const hasVid = !!u.video;
         const stageHtml = hasVid
-          ? `<video autoplay muted loop playsinline preload="auto" src="${esc(u.video)}" class="reel-card-video used-autoplay-video absolute inset-0 w-full h-full object-cover"></video>`
-          : `<div class="absolute inset-0 flex items-center justify-center px-5 pb-12 pt-8">
+          ? `<video muted playsinline preload="auto" src="${esc(u.video)}" class="reel-card-video absolute inset-0 w-full h-full object-cover"></video>`
+          : `<div class="absolute inset-0 flex items-center justify-center px-5 pb-14 pt-9">
               <div class="bg-white/95 rounded-2xl p-2.5 shadow-xl w-full h-44 flex items-center justify-center overflow-hidden">
                 <img referrerpolicy="no-referrer" loading="lazy" src="${esc(u.img)}" alt="${esc(u.name)}" class="reel-card-img max-h-full max-w-full object-contain transition-transform duration-700 ease-out" />
               </div>
             </div>`;
         return `
-          <div role="button" tabindex="0" data-reel-idx="${i}" class="reel-card shrink-0 w-44 sm:w-48 bg-gradient-to-b ${bgs[i % bgs.length]} text-left cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]">
-            <!-- Live progress bar (always visible for autoplaying real videos) -->
-            <div class="reel-hover-bar ${hasVid ? '' : 'hidden'} absolute top-0 left-0 right-0 h-1 bg-white/30 z-20"><div class="reel-hover-fill h-full bg-[#2DD4BF] transition-all duration-150" style="width:${hasVid ? '0%' : '25%'};"></div></div>
-            <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-10 pointer-events-none">
-              <span class="reel-card-badge px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#DC2626]' : 'bg-[#1D4ED8]'} text-white text-[10px] font-bold">${hasVid ? '● LIVE' : 'Shop Reel'}</span>
+          <article data-seq-pos="${seqPos}" data-reel-idx="${i}" data-has-vid="${hasVid ? '1' : '0'}" class="reel-card shrink-0 w-44 sm:w-48 bg-gradient-to-b ${bgs[i % bgs.length]} text-left cursor-pointer group">
+            <div class="reel-hover-bar hidden absolute top-0 left-0 right-0 h-1 bg-white/30 z-20"><div class="reel-hover-fill h-full bg-[#2DD4BF] transition-all duration-150" style="width:0%;"></div></div>
+            <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-20 pointer-events-none">
+              <span class="reel-card-badge px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#0F766E]' : 'bg-[#1D4ED8]'} text-white text-[10px] font-bold">${hasVid ? 'Real Video' : 'Shop Reel'}</span>
               <span class="px-1.5 py-0.5 rounded-md bg-white/95 text-[#0F172A] text-[10px] font-bold">${s.rating}★</span>
             </div>
-            ${stageHtml}
-            ${hasVid ? '' : `<div class="reel-play-icon absolute inset-0 flex items-center justify-center pb-10 z-10 transition-opacity pointer-events-none">
-              <span class="w-12 h-12 rounded-full bg-white/90 text-[#0F172A] shadow-xl flex items-center justify-center text-base pl-0.5 group-hover:scale-110 transition-transform">▶</span>
-            </div>`}
-            <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/95 via-black/75 to-transparent text-white space-y-0.5 z-10 pointer-events-none">
-              <div class="text-xs font-extrabold truncate">${esc(u.name)}</div>
-              <div class="text-[10px] text-slate-200 truncate">${esc(u.shop)} • ${zoneLabels[u.zone].split(',')[0]}</div>
-              <div class="flex items-center justify-between pt-0.5">
-                <span class="text-sm font-extrabold tabular-nums">${fmtINR(u.price)}</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded ${hasVid ? 'bg-[#CCFBF1] text-[#0F766E]' : 'bg-[#FDE68A] text-[#78350F]'} font-bold">${esc(u.videoDuration || '0:15')}</span>
+            <!-- Tap body/image to open full Detail Page -->
+            <div data-seq-detail="${esc(u.id)}" class="absolute inset-0 z-10" title="View full details">
+              ${stageHtml}
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/95 via-black/80 to-transparent text-white space-y-1.5 z-20">
+              <button data-seq-detail="${esc(u.id)}" type="button" class="w-full text-left cursor-pointer block">
+                <div class="text-xs font-extrabold truncate hover:text-[#93C5FD]">${esc(u.name)}</div>
+                <div class="text-[10px] text-slate-200 truncate">${esc(u.shop)} • ${zoneLabels[u.zone].split(',')[0]}</div>
+                <div class="flex items-center justify-between pt-0.5">
+                  <span class="text-sm font-extrabold tabular-nums">${fmtINR(u.price)}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded ${hasVid ? 'bg-[#CCFBF1] text-[#0F766E]' : 'bg-[#FDE68A] text-[#78350F]'} font-bold">${esc(u.videoDuration || '0:05')}</span>
+                </div>
+              </button>
+              <div class="flex items-center gap-1.5">
+                <button data-seq-replay="${seqPos}" type="button" class="reel-replay-btn flex-1 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-[10px] font-bold cursor-pointer">▶ Play</button>
+                <button data-seq-modal="${i}" type="button" class="px-2 py-1 rounded-lg bg-[#0F766E] hover:bg-[#0D9488] text-white text-[10px] font-bold cursor-pointer">⤢ Full</button>
               </div>
             </div>
-          </div>`;
+          </article>`;
       }).join('');
-      row.querySelectorAll('[data-reel-idx]').forEach(card => {
-        let hoverTimer = null;
-        let hStep = 0;
-        const vid = card.querySelector('.reel-card-video');
-        const img = card.querySelector('.reel-card-img');
-        const bar = card.querySelector('.reel-hover-bar');
-        const fill = card.querySelector('.reel-hover-fill');
-        const playIcon = card.querySelector('.reel-play-icon');
-        const badge = card.querySelector('.reel-card-badge');
 
-        if (vid) {
-          // Real video autoplays continuously with live progress bar!
-          vid.ontimeupdate = () => {
-            if (fill && vid.duration) fill.style.width = `${Math.min(100, (vid.currentTime / vid.duration) * 100)}%`;
-          };
-        }
-
-        const stopPreview = () => {
-          if (hoverTimer) { clearInterval(hoverTimer); hoverTimer = null; }
-          if (vid) return; // keep real video autoplaying while on Used phones tab
-          bar.classList.add('hidden');
-          if (playIcon) playIcon.classList.remove('opacity-0');
-          badge.textContent = 'Shop Reel';
-          badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#1D4ED8] text-white text-[10px] font-bold';
-          if (img) img.style.transform = 'scale(1)';
-        };
-
-        // Hover preview for non-video cards (real MP4 already autoplays!)
-        card.addEventListener('mouseenter', () => {
-          if (vid) return;
-          bar.classList.remove('hidden');
-          if (playIcon) playIcon.classList.add('opacity-0');
-          hStep = 0;
-          const applyFrame = () => {
-            const st = reelSteps[hStep];
-            if (img) img.style.transform = st.tf;
-            fill.style.width = `${((hStep + 1) / reelSteps.length) * 100}%`;
-            badge.textContent = `● ${st.label.split('• ')[1].split(' ')[0]}`;
-            badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#DC2626] text-white text-[10px] font-bold';
-            hStep = (hStep + 1) % reelSteps.length;
-          };
-          applyFrame();
-          hoverTimer = setInterval(applyFrame, 1200);
+      row.querySelectorAll('[data-seq-detail]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('[data-seq-replay]') || e.target.closest('[data-seq-modal]')) return;
+          stopUsedReelSequence();
+          openDetail('used', el.dataset.seqDetail);
         });
-        card.addEventListener('mouseleave', stopPreview);
-        card.addEventListener('click', () => { stopPreview(); openReel(Number(card.dataset.reelIdx)); });
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stopPreview(); openReel(Number(card.dataset.reelIdx)); }
+      });
+      row.querySelectorAll('[data-seq-replay]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playSeqAt(Number(btn.dataset.seqReplay));
+        });
+      });
+      row.querySelectorAll('[data-seq-modal]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openReel(Number(btn.dataset.seqModal));
         });
       });
     }
@@ -1760,18 +1958,22 @@
     function startReelTimer() {
       if (reelState.timer) { clearInterval(reelState.timer); reelState.timer = null; }
       const u = usedPhones[reelState.idx];
-      if (u && u.video) return; // real video drives its own progress
+      if (u && u.video) return; // real video drives its own auto-advance via onended
       reelState.timer = setInterval(() => {
         if (!reelState.playing) return;
-        reelState.step = (reelState.step + 1) % reelSteps.length;
-        renderReelFrame();
-      }, 3200);
+        if (reelState.step + 1 >= reelSteps.length) {
+          openReel(reelState.idx + 1); // auto-advance to next phone reel!
+        } else {
+          reelState.step += 1;
+          renderReelFrame();
+        }
+      }, 2600);
     }
 
     function closeReel() {
       if (reelState.timer) { clearInterval(reelState.timer); reelState.timer = null; }
       const vid = document.getElementById('reelVideo');
-      if (vid) { vid.pause(); vid.ontimeupdate = null; }
+      if (vid) { vid.pause(); vid.ontimeupdate = null; vid.onended = null; }
       document.getElementById('reelModal').classList.add('hidden');
       syncUsedAutoplay();
     }
@@ -1804,15 +2006,16 @@
           const fl = document.getElementById('reelVidFill');
           if (fl && vid.duration) fl.style.width = `${Math.min(100, (vid.currentTime / vid.duration) * 100)}%`;
         };
+        vid.onended = () => {
+          if (reelState.playing) openReel(reelState.idx + 1); // auto-advance to next phone reel!
+        };
         if (reelState.playing) vid.play().catch(() => {});
         else vid.pause();
         document.getElementById('reelStepPill').textContent = `● Real Unit Video • ${u.videoDuration || ''}`;
         document.getElementById('reelCaption').textContent = `Actual condition video • ${u.spec}`;
         if (foot) foot.textContent = `Real shop video (${u.videoDuration || 'MP4'}) • Jo dekhoge wahi milega`;
       } else {
-        vid.pause();
-        vid.ontimeupdate = null;
-        vid.classList.add('hidden');
+      if (vid) { vid.pause(); vid.ontimeupdate = null; vid.onended = null; vid.classList.add('hidden'); }
         imgStage.classList.remove('hidden');
         const st = reelSteps[reelState.step];
         document.getElementById('reelCaption').textContent = `${st.note} ${u.spec}`;
@@ -1847,16 +2050,13 @@
         const rIdx = usedPhones.findIndex(x => x.id === u.id);
         return `
         <article class="product-win p-3.5 flex flex-col gap-3">
-          <div class="photo-stage rounded-xl border border-[#EEF2F6] h-52 ${u.video ? 'p-0' : 'p-3'} flex items-center justify-center relative overflow-hidden">
-            ${u.video
-              ? `<div role="button" tabindex="0" data-reel-idx="${rIdx}" class="w-full h-full block cursor-pointer relative">
-                  <video autoplay muted loop playsinline preload="auto" src="${esc(u.video)}" class="used-autoplay-video w-full h-full object-cover"></video>
-                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#DC2626] text-white text-[10px] font-bold pointer-events-none">● Autoplay Reel</span>
-                </div>`
-              : `<button data-uopen="${u.id}" type="button" class="w-full h-full flex items-center justify-center cursor-pointer">
-                  <img referrerpolicy="no-referrer" loading="lazy" src="${u.img}" alt="${u.name}" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform" />
-                </button>`}
-            <button data-reel-idx="${rIdx}" type="button" class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full ${u.video ? 'bg-[#0F766E] hover:bg-[#0D9488]' : 'bg-[#0F172A]/85 hover:bg-[#1D4ED8]'} text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer">${u.video ? `⤢ Full Reel ${u.videoDuration || ''}` : '▶ Reel'}</button>
+          <div class="photo-stage rounded-xl border border-[#EEF2F6] h-48 ${u.video ? 'p-0' : 'p-3'} flex items-center justify-center relative overflow-hidden">
+            <button data-uopen="${u.id}" type="button" class="w-full h-full flex items-center justify-center cursor-pointer" title="Open full detail page">
+              ${u.video
+                ? `<video muted playsinline preload="auto" src="${esc(u.video)}#t=0.5" class="w-full h-full object-cover"></video>`
+                : `<img referrerpolicy="no-referrer" loading="lazy" src="${u.img}" alt="${u.name}" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform" />`}
+            </button>
+            <button data-reel-idx="${rIdx}" type="button" class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full ${u.video ? 'bg-[#0F766E] hover:bg-[#0D9488]' : 'bg-[#0F172A]/85 hover:bg-[#1D4ED8]'} text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer">${u.video ? `⤢ Video ${u.videoDuration || ''}` : '▶ Reel'}</button>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <span class="px-2 py-0.5 rounded-md bg-[#FEF3C7] text-[#B45309] text-[11px] font-bold">Used by shop</span>
@@ -1877,6 +2077,157 @@
       document.querySelectorAll('[data-uopen]').forEach(b => b.addEventListener('click', () => openDetail('used', b.dataset.uopen)));
       document.querySelectorAll('#usedGrid [data-reel-idx]').forEach(b => b.addEventListener('click', () => openReel(Number(b.dataset.reelIdx))));
       syncUsedAutoplay();
+    }
+
+    // ==================== TAB 5 & 6: LAPTOPS / TABLETS (PILOT PREVIEW) ====================
+    function renderPilotDeviceSection(items, condKey, pillsId, gridId, labelSingular, iconChar) {
+      const conds = ['All', 'New', 'Used'];
+      document.getElementById(pillsId).innerHTML = conds.map(c =>
+        `<button data-pc="${c}" class="px-3 py-1.5 rounded-xl border font-semibold cursor-pointer ${state[condKey] === c ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]' : 'bg-white text-[#475569] border-[#E2E8F0] hover:border-[#1D4ED8]'}">${c}</button>`
+      ).join('');
+      document.querySelectorAll(`#${pillsId} [data-pc]`).forEach(b => b.addEventListener('click', () => {
+        state[condKey] = b.dataset.pc;
+        if (condKey === 'laptopCond') renderLaptops(); else renderTablets();
+      }));
+      const list = items.filter(x => state[condKey] === 'All' || x.cond === state[condKey]);
+      document.getElementById(gridId).innerHTML = list.map(item => `
+        <article class="product-win p-4 flex flex-col gap-3">
+          <div class="photo-stage rounded-xl border border-[#EEF2F6] h-40 p-4 flex flex-col items-center justify-center gap-1.5">
+            <div class="text-4xl select-none">${iconChar}</div>
+            <div class="text-xs font-extrabold text-[#0F172A]">${esc(item.brand)}</div>
+            <div class="text-[10px] font-semibold text-[#64748B]">Sample • Photo pending</div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded-md ${item.cond === 'Used' ? 'bg-[#FEF3C7] text-[#B45309]' : 'bg-[#EFF6FF] text-[#1D4ED8]'} text-[11px] font-bold">${item.cond === 'Used' ? 'Used by shop' : 'New • Pilot'}</span>
+            <span class="px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#047857] text-[11px] font-bold">${zoneLabels[item.zone].split(',')[0]}</span>
+          </div>
+          <div class="space-y-0.5 flex-1">
+            <h3 class="text-sm font-extrabold text-[#0F172A]">${esc(item.name)}</h3>
+            <div class="text-xs text-[#64748B]">${esc(item.spec)}</div>
+            <div class="text-[11px] font-medium text-[#334155]">${esc(item.shop)}</div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[#F1F5F9]">
+            <span class="text-lg font-extrabold tabular-nums">${fmtINR(item.price)}</span>
+            <button data-prq="${esc(labelSingular + ': ' + item.name)}" type="button" class="px-3.5 py-1.5 rounded-xl btn-blue text-xs font-bold cursor-pointer">Enquire</button>
+          </div>
+        </article>`).join('');
+      document.querySelectorAll(`#${gridId} [data-prq]`).forEach(b => b.addEventListener('click', () => {
+        document.getElementById('reqMsg').classList.add('hidden');
+        document.getElementById('reqModel').value = b.dataset.prq;
+        document.getElementById('reqModal').classList.remove('hidden');
+      }));
+    }
+    function renderLaptops() { renderPilotDeviceSection(laptops, 'laptopCond', 'laptopTypePills', 'laptopGrid', 'Laptop', '💻'); }
+    function renderTablets() { renderPilotDeviceSection(tablets, 'tabletCond', 'tabletTypePills', 'tabletGrid', 'Tablet', '📱'); }
+
+    // ==================== TAB 0: ALL CATEGORIES HUB ====================
+    function renderAllHub() {
+      const tiles = [
+        { icon: '📲', title: 'New Phones', sub: `${newPhones.length} models`, act: { go: 'new', resetNew: true } },
+        { icon: '🔁', title: 'Used Phones', sub: `${usedPhones.length} + Reels`, act: { go: 'used' } },
+        { icon: '💰', title: 'Sell Phone', sub: 'C2B Bids', act: { go: 'sell' } },
+        { icon: '🎧', title: 'Accessories', sub: `${accessories.length} items`, act: { go: 'accessories', accCat: 'All' } },
+        { icon: '💻', title: 'Laptops', sub: `${laptops.length} pilot`, act: { go: 'laptops', cond: 'All' } },
+        { icon: '📟', title: 'Tablets', sub: `${tablets.length} pilot`, act: { go: 'tablets', cond: 'All' } },
+        { icon: '🛠️', title: 'Repairs', sub: 'Local shops', act: { go: 'directory', belt: 'all', cat: 'repair' } },
+        { icon: '🏪', title: 'All Shops', sub: `${(window.REAL_SHOPS || []).length} listed`, act: { go: 'directory', belt: 'all', cat: 'all' } }
+      ];
+      document.getElementById('allCatTiles').innerHTML = tiles.map((t, i) => `
+        <button data-hub-tile="${i}" type="button" class="bg-white hover:border-[#1D4ED8] border border-[#E2E8F0] rounded-2xl p-3 text-center space-y-1 cursor-pointer transition-all hover:shadow-sm">
+          <div class="text-2xl">${t.icon}</div>
+          <div class="text-xs font-extrabold text-[#0F172A]">${esc(t.title)}</div>
+          <div class="text-[10px] font-semibold text-[#64748B]">${esc(t.sub)}</div>
+        </button>`).join('');
+      document.querySelectorAll('[data-hub-tile]').forEach(b => b.addEventListener('click', () => runMegaAction(tiles[Number(b.dataset.hubTile)].act)));
+
+      const newPick = newPhones.filter(p => p.img && p.price > 0).slice(0, 4);
+      const usedPick = usedPhones.slice().sort((a, b) => (b.video ? 1 : 0) - (a.video ? 1 : 0)).slice(0, 4);
+      const accPick = accessories.slice(0, 4);
+
+      document.getElementById('allSectionsWrap').innerHTML = `
+        <!-- NEW PHONES PREVIEW -->
+        <section class="space-y-3">
+          <div class="flex items-end justify-between gap-2">
+            <div><h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">New Phones</h2><p class="text-xs text-[#64748B]">133 unique models • 19 brands • Sealed-box local shop offers</p></div>
+            <button data-hub-go="new" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer shrink-0">View all ${newPhones.length} →</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${newPick.map(p => `<article class="product-win p-3.5 flex flex-col gap-2.5">
+              <button data-hub-new="${esc(p.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-40 p-2.5 flex items-center justify-center cursor-pointer overflow-hidden">${phoneThumbHtml(p, 'max-h-full max-w-full object-contain', false)}</button>
+              <div class="text-sm font-extrabold text-[#0F172A] truncate">${esc(p.name)}</div>
+              <div class="flex items-center justify-between"><span class="text-base font-extrabold tabular-nums text-[#0F172A]">${esc(fmtPrice(p))}</span><button data-hub-new="${esc(p.id)}" type="button" class="text-xs font-bold text-[#1D4ED8] cursor-pointer">Specs →</button></div>
+            </article>`).join('')}
+          </div>
+        </section>
+
+        <!-- USED PHONES PREVIEW -->
+        <section class="space-y-3">
+          <div class="flex items-end justify-between gap-2">
+            <div><h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Used Phones — Direct Shop Stock</h2><p class="text-xs text-[#64748B]">Zero warehouse • One-by-one reels inside Used Phones tab</p></div>
+            <button data-hub-go="used" type="button" class="text-xs font-extrabold text-[#0F766E] hover:underline cursor-pointer shrink-0">Watch all reels →</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${usedPick.map(u => `<article class="product-win p-3.5 flex flex-col gap-2.5">
+              <button data-hub-used="${esc(u.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-40 ${u.video ? 'p-0' : 'p-2.5'} flex items-center justify-center relative overflow-hidden cursor-pointer">
+                ${u.video ? `<video muted playsinline preload="metadata" src="${esc(u.video)}#t=0.5" class="w-full h-full object-cover"></video><span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#0F766E] text-white text-[10px] font-bold">Real Video ${esc(u.videoDuration || '')}</span>` : `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(u.img)}" alt="${esc(u.name)}" class="max-h-full max-w-full object-contain" />`}
+              </button>
+              <div class="text-sm font-extrabold text-[#0F172A] truncate">${esc(u.name)}</div>
+              <div class="flex items-center justify-between"><span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(u.price)}</span><button data-hub-used="${esc(u.id)}" type="button" class="text-xs font-bold text-[#0F766E] cursor-pointer">Details →</button></div>
+            </article>`).join('')}
+          </div>
+        </section>
+
+        <!-- ACCESSORIES PREVIEW -->
+        <section class="space-y-3">
+          <div class="flex items-end justify-between gap-2">
+            <div><h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Accessories</h2><p class="text-xs text-[#64748B]">Chargers, covers, earbuds, glass &amp; cables at Vapi counters</p></div>
+            <button data-hub-go="accessories" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer shrink-0">View all ${accessories.length} →</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${accPick.map(a => `<article class="product-win p-4 flex flex-col justify-between gap-2">
+              <div><span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold uppercase">${esc(a.cat)}</span><div class="text-sm font-extrabold text-[#0F172A] mt-1.5">${esc(a.name)}</div><div class="text-xs text-[#64748B]">${esc(a.desc)}</div></div>
+              <div class="flex items-center justify-between pt-2 border-t border-[#F1F5F9]"><span class="font-extrabold tabular-nums">${fmtINR(a.price)}</span><button data-hub-go="accessories" type="button" class="text-xs font-bold text-[#1D4ED8] cursor-pointer">View →</button></div>
+            </article>`).join('')}
+          </div>
+        </section>
+
+        <!-- LAPTOPS & TABLETS SIDE BY SIDE PREVIEW -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 space-y-3">
+            <div class="flex items-end justify-between gap-2">
+              <div><h2 class="text-lg font-extrabold text-[#0F172A]">💻 Laptops</h2><p class="text-xs text-[#64748B]">Pilot preview • New &amp; shop-listed used</p></div>
+              <button data-hub-go="laptops" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer">View all →</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${laptops.slice(0, 2).map(l => `<button data-hub-go="laptops" type="button" class="text-left rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1D4ED8] p-3 cursor-pointer"><div class="text-xs font-extrabold text-[#0F172A] truncate">${esc(l.name)}</div><div class="text-[11px] text-[#64748B] truncate">${esc(l.spec)}</div><div class="text-sm font-extrabold text-[#1D4ED8] mt-1">${fmtINR(l.price)}</div></button>`).join('')}
+            </div>
+          </div>
+          <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 space-y-3">
+            <div class="flex items-end justify-between gap-2">
+              <div><h2 class="text-lg font-extrabold text-[#0F172A]">📟 Tablets &amp; iPads</h2><p class="text-xs text-[#64748B]">Pilot preview • New &amp; shop-listed used</p></div>
+              <button data-hub-go="tablets" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer">View all →</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${tablets.slice(0, 2).map(t => `<button data-hub-go="tablets" type="button" class="text-left rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1D4ED8] p-3 cursor-pointer"><div class="text-xs font-extrabold text-[#0F172A] truncate">${esc(t.name)}</div><div class="text-[11px] text-[#64748B] truncate">${esc(t.spec)}</div><div class="text-sm font-extrabold text-[#1D4ED8] mt-1">${fmtINR(t.price)}</div></button>`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- SELL OLD PHONE & SHOPS BANNER -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-3xl bg-gradient-to-r from-[#ECFDF5] to-white border border-[#6EE7B7] p-5 flex items-center justify-between gap-3">
+            <div class="space-y-1"><div class="text-base font-extrabold text-[#0F172A]">Sell Your Old Phone (C2B)</div><div class="text-xs text-[#475569]">Local Vapi shops bid directly • Price Reliability Score protects you.</div></div>
+            <button data-hub-go="sell" type="button" class="px-4 py-2.5 rounded-xl btn-navy text-xs font-bold cursor-pointer shrink-0">Get Bids →</button>
+          </div>
+          <div class="rounded-3xl bg-gradient-to-r from-[#EFF6FF] to-white border border-[#93C5FD] p-5 flex items-center justify-between gap-3">
+            <div class="space-y-1"><div class="text-base font-extrabold text-[#0F172A]">173 Real Local Shops Listed</div><div class="text-xs text-[#475569]">Vapi (53), Silvassa (38), Daman (35), Valsad (24) &amp; nearby.</div></div>
+            <button data-hub-go="directory" type="button" class="px-4 py-2.5 rounded-xl btn-blue text-xs font-bold cursor-pointer shrink-0">Browse Shops →</button>
+          </div>
+        </section>`;
+
+      document.querySelectorAll('[data-hub-go]').forEach(b => b.addEventListener('click', () => goTo(b.dataset.hubGo)));
+      document.querySelectorAll('[data-hub-new]').forEach(b => b.addEventListener('click', () => openDetail('new', b.dataset.hubNew)));
+      document.querySelectorAll('[data-hub-used]').forEach(b => b.addEventListener('click', () => openDetail('used', b.dataset.hubUsed)));
     }
 
     // ==================== TAB 3: SELL PHONE ====================
@@ -2076,7 +2427,25 @@
     }
 
     // ==================== EVENTS ====================
-    document.getElementById('brandHomeBtn').addEventListener('click', () => goTo('new'));
+    document.getElementById('brandHomeBtn').addEventListener('click', () => goTo('all'));
+    document.getElementById('allHeroSearchForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const q = document.getElementById('allHeroSearch').value.trim();
+      state.search = q;
+      state.newLimit = 24;
+      document.getElementById('newSearch').value = q;
+      goTo('new');
+      renderNew();
+    });
+    document.getElementById('replayAllReelsBtn').addEventListener('click', () => {
+      seqState.doneSet.clear();
+      playSeqAt(0);
+    });
+    document.querySelectorAll('[data-req-prefill]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('reqMsg').classList.add('hidden');
+      document.getElementById('reqModel').value = b.dataset.reqPrefill || '';
+      document.getElementById('reqModal').classList.remove('hidden');
+    }));
     document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => goTo(b.dataset.goto)));
     document.querySelectorAll('[data-open-ad-model]').forEach(b => b.addEventListener('click', () => {
       const targetId = newPhones.some(p => p.id === b.dataset.openAdModel)
@@ -2162,12 +2531,15 @@
     // ==================== INIT ====================
     initMegaNav();
     populateBrandDropdown();
-    goTo('new');
+    renderAllHub();
     renderNew();
     renderUsed();
     renderSellBids();
     renderAcc();
+    renderLaptops();
+    renderTablets();
     renderDir();
+    goTo('all');
   </script>
 </body>
 </html>
