@@ -77,6 +77,36 @@
     .reel-stage-img {
       transition: transform 2.8s ease-out, filter .4s ease;
     }
+    .mega-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 44px;
+      padding: 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color .15s ease, border-color .15s ease;
+      cursor: pointer;
+    }
+    .mega-trigger:hover, .mega-trigger.is-open { color: #1D4ED8; }
+    .mega-trigger.is-active { color: #1D4ED8; border-bottom-color: #1D4ED8; }
+    .mega-chev {
+      width: 14px;
+      height: 14px;
+      color: #475569;
+      transition: transform .18s ease, color .15s ease;
+    }
+    .mega-trigger.is-open .mega-chev { transform: rotate(180deg); color: #1D4ED8; }
+    .mega-panel {
+      animation: megaIn .14s ease-out;
+    }
+    @keyframes megaIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     select option { background: #FFFFFF; color: #0F172A; }
   </style>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -112,14 +142,11 @@
         </div>
       </div>
 
-      <!-- Pure Customer-Facing Tabs (B2B Ads/Plans kept out of buyer UI) -->
-      <nav class="flex items-center gap-1.5 py-2 border-t border-[#F1F5F9] overflow-x-auto no-scrollbar" role="tablist">
-        <button data-nav="new" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">New phones (133)</button>
-        <button data-nav="used" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Used phones</button>
-        <button data-nav="sell" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Sell phone</button>
-        <button data-nav="accessories" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Accessories</button>
-        <button data-nav="directory" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Shops (173)</button>
-      </nav>
+      <!-- Cashify-Style Mega-Dropdown Navigation Bar (tailored for Vapi Market) -->
+      <div id="megaNavWrap" class="relative border-t border-[#E2E8F0]">
+        <nav id="megaTabBar" class="flex items-center justify-start lg:justify-between gap-5 lg:gap-4 overflow-x-auto no-scrollbar" role="tablist" aria-label="Marketplace categories"></nav>
+        <div id="megaDropdown" class="hidden mega-panel absolute left-0 right-0 top-full z-50 bg-white border border-[#E2E8F0] rounded-b-2xl shadow-2xl p-5 sm:p-6"></div>
+      </div>
     </div>
   </header>
 
@@ -869,13 +896,369 @@
       return local.concat(other);
     }
 
+    // ==================== MEGA-DROPDOWN NAVIGATION ====================
+    let megaOpenKey = null;
+    let megaCloseTimer = null;
+
+    const megaMenus = [
+      {
+        key: 'all', label: 'All', nav: null,
+        cols: [
+          {
+            title: 'Shop Marketplace',
+            items: [
+              { label: 'New Phones (133 Models)', hint: '100 smartphones + 33 feature', act: { go: 'new', resetNew: true } },
+              { label: 'Smartphones (100)', act: { go: 'new', phoneType: 'Smartphone' } },
+              { label: 'Feature Phones (33)', act: { go: 'new', phoneType: 'Feature phone' } },
+              { label: 'Used Shop Stock', hint: 'Direct counter units', act: { go: 'used' } },
+              { label: 'Accessories', hint: 'Chargers, cases, audio', act: { go: 'accessories', accCat: 'All' } },
+              { label: 'Local Shops Directory (173)', act: { go: 'directory', belt: 'all', cat: 'all' } }
+            ]
+          },
+          {
+            title: 'Quick Actions',
+            items: [
+              { label: 'Sell Old Phone (C2B Bids)', hint: 'Direct local shop offers', act: { go: 'sell' } },
+              { label: 'Watch Real Unit Video (iPhone 13)', badge: '0:09', act: { go: 'used', openReelId: 'u4' } },
+              { label: 'Request Exact Model', act: { modal: 'req' } },
+              { label: 'Find Repair Shops', act: { go: 'directory', belt: 'all', cat: 'repair' } },
+              { label: 'My Orders & Holds', act: { modal: 'orders' } }
+            ]
+          }
+        ]
+      },
+      {
+        key: 'new', label: 'New Phones', nav: 'new',
+        cols: [
+          {
+            title: 'By Price Segment',
+            items: [
+              { label: 'All New Phones (133)', act: { go: 'new', resetNew: true } },
+              { label: 'Under ₹5,000', hint: 'Keypad & entry', act: { go: 'new', seg: 'under-5k' } },
+              { label: '₹5,000 – ₹15,000', act: { go: 'new', seg: '5-15k' } },
+              { label: '₹15,000 – ₹25,000', act: { go: 'new', seg: '15-25k' } },
+              { label: '₹25,000 – ₹50,000', act: { go: 'new', seg: '25-50k' } },
+              { label: '₹50,000+ Flagships', act: { go: 'new', seg: '50k+' } },
+              { label: 'Price on Request', act: { go: 'new', seg: 'tba' } }
+            ]
+          },
+          {
+            title: 'By Type & Need',
+            items: [
+              { label: 'Smartphones (100)', act: { go: 'new', phoneType: 'Smartphone' } },
+              { label: 'Feature Phones (33)', act: { go: 'new', phoneType: 'Feature phone' } },
+              { label: '5G Budget', act: { go: 'new', need: '5G Budget' } },
+              { label: 'Camera Phones', act: { go: 'new', need: 'Camera' } },
+              { label: 'Performance & Gaming', act: { go: 'new', need: 'Performance' } },
+              { label: 'Flagship Picks', act: { go: 'new', need: 'Flagship' } }
+            ]
+          },
+          {
+            title: 'Popular Brands (19 Total)',
+            items: [
+              { label: 'Apple', act: { go: 'new', brand: 'Apple' } },
+              { label: 'Samsung', act: { go: 'new', brand: 'Samsung' } },
+              { label: 'OnePlus', act: { go: 'new', brand: 'OnePlus' } },
+              { label: 'iQOO', act: { go: 'new', brand: 'iQOO' } },
+              { label: 'Vivo', act: { go: 'new', brand: 'Vivo' } },
+              { label: 'OPPO', act: { go: 'new', brand: 'OPPO' } },
+              { label: 'Realme', act: { go: 'new', brand: 'Realme' } },
+              { label: 'Motorola', act: { go: 'new', brand: 'Motorola' } },
+              { label: 'Xiaomi / Redmi', act: { go: 'new', brand: 'Xiaomi / Redmi' } },
+              { label: 'Nothing', act: { go: 'new', brand: 'Nothing' } },
+              { label: 'Google', act: { go: 'new', brand: 'Google' } },
+              { label: 'Nokia', act: { go: 'new', brand: 'Nokia' } }
+            ],
+            grid2: true
+          }
+        ]
+      },
+      {
+        key: 'used', label: 'Used Phones', nav: 'used',
+        cols: [
+          {
+            title: 'Shop-Listed Stock',
+            items: [
+              { label: 'All Used Phones (6)', hint: 'Zero warehouse', act: { go: 'used', usedBrand: 'all', usedPrice: 'all' } },
+              { label: 'Watch Shop Reels', badge: 'Live', act: { go: 'used', scrollTo: 'usedReelsRow' } },
+              { label: 'iPhone 13 Real Video', badge: '0:09', act: { go: 'used', openReelId: 'u4' } },
+              { label: 'Under ₹20,000', act: { go: 'used', usedPrice: '20000' } },
+              { label: 'Under ₹35,000', act: { go: 'used', usedPrice: '35000' } },
+              { label: '₹35,000+ Premium', act: { go: 'used', usedPrice: '60000' } }
+            ]
+          },
+          {
+            title: 'By Brand',
+            items: [
+              { label: 'Apple (iPhone)', act: { go: 'used', usedBrand: 'Apple' } },
+              { label: 'Samsung', act: { go: 'used', usedBrand: 'Samsung' } },
+              { label: 'OnePlus', act: { go: 'used', usedBrand: 'OnePlus' } },
+              { label: 'iQOO', act: { go: 'used', usedBrand: 'iQOO' } },
+              { label: 'Xiaomi / Redmi', act: { go: 'used', usedBrand: 'Xiaomi' } }
+            ]
+          }
+        ]
+      },
+      {
+        key: 'sell', label: 'Sell Phone', nav: 'sell',
+        cols: [
+          {
+            title: 'Get Direct Shop Bids',
+            items: [
+              { label: 'Start C2B Quote', hint: 'Platform buys nothing (₹0)', act: { go: 'sell' } },
+              { label: 'Sell iPhone 15', act: { go: 'sell', sellValue: '42000' } },
+              { label: 'Sell iPhone 14', act: { go: 'sell', sellValue: '29500' } },
+              { label: 'Sell iPhone 13', act: { go: 'sell', sellValue: '24000' } },
+              { label: 'Sell OnePlus 11', act: { go: 'sell', sellValue: '22500' } },
+              { label: 'Sell Galaxy S22', act: { go: 'sell', sellValue: '20000' } },
+              { label: 'Sell Redmi Note 13 Pro', act: { go: 'sell', sellValue: '13500' } }
+            ]
+          },
+          {
+            title: 'Trust & Process',
+            items: [
+              { label: 'Used Phone Dealers (Directory)', act: { go: 'directory', belt: 'all', cat: 'used' } },
+              { label: 'Price Reliability Score', hint: 'Stop unfair inspection cuts', act: { go: 'sell' } }
+            ]
+          }
+        ]
+      },
+      {
+        key: 'accessories', label: 'Accessories', nav: 'accessories',
+        cols: [
+          {
+            title: 'Browse Accessories',
+            items: [
+              { label: 'All Accessories', act: { go: 'accessories', accCat: 'All' } },
+              { label: 'Fast Chargers', act: { go: 'accessories', accCat: 'Chargers' } },
+              { label: 'Cases & Covers', act: { go: 'accessories', accCat: 'Cases' } },
+              { label: 'Audio & Earbuds', act: { go: 'accessories', accCat: 'Audio' } },
+              { label: 'Tempered Glass', act: { go: 'accessories', accCat: 'Glass' } },
+              { label: 'Power Banks', act: { go: 'accessories', accCat: 'Power Bank' } },
+              { label: 'Type-C Cables', act: { go: 'accessories', accCat: 'Cables' } }
+            ]
+          },
+          {
+            title: 'Local Stores',
+            items: [
+              { label: 'Accessories / Audio Shops', act: { go: 'directory', belt: 'all', cat: 'accessories' } }
+            ]
+          }
+        ]
+      },
+      {
+        key: 'directory', label: 'Local Shops', nav: 'directory',
+        cols: [
+          {
+            title: 'By City / Belt (173)',
+            items: [
+              { label: 'All Listed Shops (173)', act: { go: 'directory', belt: 'all', cat: 'all' } },
+              { label: 'Vapi Belt (53)', act: { go: 'directory', belt: 'vapi', cat: 'all' } },
+              { label: 'Silvassa (38)', act: { go: 'directory', belt: 'silvassa', cat: 'all' } },
+              { label: 'Daman Belt (35)', act: { go: 'directory', belt: 'daman', cat: 'all' } },
+              { label: 'Valsad (24)', act: { go: 'directory', belt: 'valsad', cat: 'all' } },
+              { label: 'Nearby Towns (23)', hint: 'Umbergaon, Sarigam, Pardi…', act: { go: 'directory', belt: 'nearby', cat: 'all' } }
+            ]
+          },
+          {
+            title: 'By Category',
+            items: [
+              { label: 'Mobile Retailers', act: { go: 'directory', belt: 'all', cat: 'retail' } },
+              { label: 'Used / Second Hand', act: { go: 'directory', belt: 'all', cat: 'used' } },
+              { label: 'Brand / Chain Stores', act: { go: 'directory', belt: 'all', cat: 'brand' } },
+              { label: 'Repair & Service', act: { go: 'directory', belt: 'all', cat: 'repair' } },
+              { label: 'Accessories / Audio', act: { go: 'directory', belt: 'all', cat: 'accessories' } },
+              { label: 'Spare Parts / Wholesale', act: { go: 'directory', belt: 'all', cat: 'wholesale' } }
+            ]
+          }
+        ]
+      },
+      {
+        key: 'repairs', label: 'Repairs', nav: 'directory',
+        cols: [
+          {
+            title: 'Local Repair Leads',
+            items: [
+              { label: 'All Repair & Service Shops', act: { go: 'directory', belt: 'all', cat: 'repair' } },
+              { label: 'Vapi Repair Shops', act: { go: 'directory', belt: 'vapi', cat: 'repair' } },
+              { label: 'Silvassa Repair Shops', act: { go: 'directory', belt: 'silvassa', cat: 'repair' } },
+              { label: 'Daman Repair Shops', act: { go: 'directory', belt: 'daman', cat: 'repair' } },
+              { label: 'Request Repair Callback', hint: 'Screen, battery, charging', act: { modal: 'req', prefill: 'Repair: ' } }
+            ]
+          }
+        ]
+      },
+      {
+        key: 'more', label: 'More', nav: null,
+        cols: [
+          {
+            title: 'Helpful Tools',
+            items: [
+              { label: 'Request Exact Phone / Color', act: { modal: 'req' } },
+              { label: 'My Orders & Holds', act: { modal: 'orders' } },
+              { label: 'Shop Reels Feed', act: { go: 'used', scrollTo: 'usedReelsRow' } },
+              { label: 'Spare Parts Wholesalers', hint: 'Directory leads', act: { go: 'directory', belt: 'all', cat: 'wholesale' } }
+            ]
+          }
+        ]
+      }
+    ];
+
+    function syncMegaActive(activeNav) {
+      document.querySelectorAll('.mega-trigger').forEach(btn => {
+        const key = btn.dataset.megaKey;
+        const isActive = (key === activeNav) || (key === 'all' && false);
+        btn.classList.toggle('is-active', isActive);
+        btn.classList.toggle('is-open', key === megaOpenKey);
+      });
+    }
+
+    function closeMega() {
+      megaOpenKey = null;
+      const dd = document.getElementById('megaDropdown');
+      if (dd) dd.classList.add('hidden');
+      syncMegaActive(state.nav);
+    }
+
+    function runMegaAction(act) {
+      closeMega();
+      if (!act) return;
+      if (act.modal === 'req') {
+        document.getElementById('reqMsg').classList.add('hidden');
+        document.getElementById('reqModel').value = act.prefill || '';
+        document.getElementById('reqModal').classList.remove('hidden');
+        return;
+      }
+      if (act.modal === 'orders') {
+        document.getElementById('openOrdersBtn').click();
+        return;
+      }
+      if (act.go === 'new') {
+        if (act.resetNew) {
+          state.search = ''; state.phoneType = 'all'; state.brand = 'all'; state.seg = 'all'; state.need = 'all'; state.sort = 'fair'; state.newLimit = 24;
+          document.getElementById('newSearch').value = '';
+        } else {
+          state.search = ''; state.phoneType = act.phoneType || 'all'; state.brand = act.brand || 'all'; state.seg = act.seg || 'all'; state.need = act.need || 'all'; state.newLimit = 24;
+          document.getElementById('newSearch').value = '';
+        }
+        document.getElementById('ddType').value = state.phoneType;
+        document.getElementById('ddBrand').value = state.brand;
+        document.getElementById('ddSegment').value = state.seg;
+        goTo('new');
+        renderNew();
+        return;
+      }
+      if (act.go === 'used') {
+        if (act.usedBrand !== undefined) { state.usedBrand = act.usedBrand; document.getElementById('usedBrandFilter').value = act.usedBrand; }
+        if (act.usedPrice !== undefined) { state.usedPrice = act.usedPrice; document.getElementById('usedPriceFilter').value = act.usedPrice; }
+        goTo('used');
+        renderUsed();
+        if (act.openReelId) {
+          const ri = usedPhones.findIndex(x => x.id === act.openReelId);
+          if (ri >= 0) openReel(ri);
+        } else if (act.scrollTo) {
+          setTimeout(() => { const el = document.getElementById(act.scrollTo); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
+        }
+        return;
+      }
+      if (act.go === 'sell') {
+        if (act.sellValue) document.getElementById('sellModel').value = act.sellValue;
+        goTo('sell');
+        renderSellBids();
+        return;
+      }
+      if (act.go === 'accessories') {
+        state.accCat = act.accCat || 'All';
+        goTo('accessories');
+        renderAcc();
+        return;
+      }
+      if (act.go === 'directory') {
+        dirState.belt = act.belt || 'all';
+        dirState.cat = act.cat || 'all';
+        dirState.prio = 'all';
+        dirState.q = '';
+        dirState.limit = 24;
+        document.getElementById('dirSearch').value = '';
+        document.getElementById('dirCatFilter').value = dirState.cat;
+        document.getElementById('dirPrioFilter').value = 'all';
+        goTo('directory');
+        renderDir();
+      }
+    }
+
+    function openMega(key) {
+      const m = megaMenus.find(x => x.key === key);
+      const dd = document.getElementById('megaDropdown');
+      if (!m || !dd) return;
+      if (megaCloseTimer) { clearTimeout(megaCloseTimer); megaCloseTimer = null; }
+      megaOpenKey = key;
+      const gridCols = m.cols.length === 1 ? 'grid-cols-1 max-w-sm' : m.cols.length === 2 ? 'grid-cols-1 sm:grid-cols-2 max-w-2xl' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+      dd.innerHTML = `<div class="grid ${gridCols} gap-6">
+        ${m.cols.map(col => `
+          <div class="space-y-2.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#64748B] px-2">${esc(col.title)}</div>
+            <div class="grid ${col.grid2 ? 'grid-cols-2 gap-0.5' : 'grid-cols-1 gap-0.5'}">
+              ${col.items.map((it, idx) => `
+                <button type="button" data-mc="${esc(key)}" data-mt="${esc(col.title)}" data-mi="${idx}"
+                  class="w-full text-left px-2.5 py-2 rounded-xl hover:bg-[#F1F5F9] transition-colors flex items-center justify-between gap-2 cursor-pointer group">
+                  <div class="min-w-0">
+                    <div class="text-xs sm:text-[13px] font-bold text-[#0F172A] group-hover:text-[#1D4ED8] truncate">${esc(it.label)}</div>
+                    ${it.hint ? `<div class="text-[10px] text-[#64748B] truncate">${esc(it.hint)}</div>` : ''}
+                  </div>
+                  ${it.badge ? `<span class="px-1.5 py-0.5 rounded bg-[#CCFBF1] text-[#0F766E] text-[10px] font-bold shrink-0">${esc(it.badge)}</span>` : ''}
+                </button>`).join('')}
+            </div>
+          </div>`).join('')}
+      </div>`;
+      dd.classList.remove('hidden');
+      dd.querySelectorAll('[data-mc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mm = megaMenus.find(x => x.key === btn.dataset.mc);
+          const cc = mm && mm.cols.find(x => x.title === btn.dataset.mt);
+          const ii = cc && cc.items[Number(btn.dataset.mi)];
+          if (ii) runMegaAction(ii.act);
+        });
+      });
+      syncMegaActive(state.nav);
+    }
+
+    function initMegaNav() {
+      const bar = document.getElementById('megaTabBar');
+      const wrap = document.getElementById('megaNavWrap');
+      if (!bar || !wrap) return;
+      const chevSvg = `<svg class="mega-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+      bar.innerHTML = megaMenus.map(m =>
+        `<button type="button" data-mega-key="${esc(m.key)}" class="mega-trigger" role="tab">${esc(m.label)}${chevSvg}</button>`
+      ).join('');
+      bar.querySelectorAll('[data-mega-key]').forEach(btn => {
+        const key = btn.dataset.megaKey;
+        btn.addEventListener('mouseenter', () => openMega(key));
+        btn.addEventListener('click', () => {
+          if (megaOpenKey === key) closeMega();
+          else openMega(key);
+        });
+      });
+      wrap.addEventListener('mouseleave', () => {
+        if (megaCloseTimer) clearTimeout(megaCloseTimer);
+        megaCloseTimer = setTimeout(closeMega, 140);
+      });
+      wrap.addEventListener('mouseenter', () => {
+        if (megaCloseTimer) { clearTimeout(megaCloseTimer); megaCloseTimer = null; }
+      });
+      document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target)) closeMega();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMega();
+      });
+    }
+
     // ==================== NAV ====================
     function goTo(nav) {
       state.nav = nav;
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const a = btn.dataset.nav === nav;
-        btn.className = `nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer ${a ? 'bg-[#1D4ED8] text-white shadow-sm' : 'text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]'}`;
-      });
+      closeMega();
+      syncMegaActive(nav);
       document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('hidden', p.id !== `view-${nav}`));
       if (nav === 'new') {
         document.getElementById('newCatalogSection').classList.remove('hidden');
@@ -977,10 +1360,8 @@
       state.selectedId = id;
       state.expandedWhy = {};
       state.nav = 'new';
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const a = btn.dataset.nav === (kind === 'used' ? 'used' : 'new');
-        btn.className = `nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer ${a ? 'bg-[#1D4ED8] text-white shadow-sm' : 'text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]'}`;
-      });
+      closeMega();
+      syncMegaActive(kind === 'used' ? 'used' : 'new');
       document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'view-new'));
       document.getElementById('newCatalogSection').classList.add('hidden');
       document.getElementById('detailSection').classList.remove('hidden');
@@ -1685,7 +2066,6 @@
 
     // ==================== EVENTS ====================
     document.getElementById('brandHomeBtn').addEventListener('click', () => goTo('new'));
-    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => goTo(b.dataset.nav)));
     document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => goTo(b.dataset.goto)));
     document.querySelectorAll('[data-open-ad-model]').forEach(b => b.addEventListener('click', () => {
       const targetId = newPhones.some(p => p.id === b.dataset.openAdModel)
@@ -1769,6 +2149,7 @@
     document.getElementById('dirShowAllBtn').addEventListener('click', () => { dirState.limit = 999; renderDir(); });
 
     // ==================== INIT ====================
+    initMegaNav();
     populateBrandDropdown();
     goTo('new');
     renderNew();
