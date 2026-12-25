@@ -698,37 +698,37 @@
     </div>
   </div>
 
-  <!-- MODAL: VERTICAL 9:16 SHOP REEL VIEWER -->
-  <div id="reelModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-sm">
-    <div class="relative flex items-center gap-3 w-full max-w-lg justify-center">
+  <!-- MODAL: VERTICAL 9:16 SHOP REEL VIEWER (LARGE CINEMATIC SIZE) -->
+  <div id="reelModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/88 backdrop-blur-sm">
+    <div class="relative flex items-center gap-3 sm:gap-5 w-full max-w-2xl justify-center">
       <!-- Prev Reel -->
-      <button id="reelPrevBtn" type="button" aria-label="Previous reel" class="hidden sm:flex w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white items-center justify-center text-xl font-bold cursor-pointer shrink-0">‹</button>
+      <button id="reelPrevBtn" type="button" aria-label="Previous reel" class="hidden sm:flex w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 text-white items-center justify-center text-2xl font-bold cursor-pointer shrink-0 transition-colors">‹</button>
 
-      <!-- 9:16 Phone Screen Player -->
-      <div class="relative w-full max-w-[360px] h-[640px] max-h-[90vh] rounded-3xl overflow-hidden bg-gradient-to-b from-[#0F172A] via-[#1E293B] to-[#020617] border border-white/15 shadow-2xl flex flex-col justify-between">
+      <!-- Large 9:16 Reel Player -->
+      <div class="relative w-full max-w-[460px] md:max-w-[490px] h-[88vh] max-h-[860px] min-h-[540px] rounded-3xl overflow-hidden bg-gradient-to-b from-[#0F172A] via-[#1E293B] to-[#020617] border border-white/15 shadow-2xl flex flex-col justify-between">
         <!-- Top Story Bars + Header -->
-        <div class="relative z-20 p-3.5 space-y-2.5 bg-gradient-to-b from-black/70 to-transparent">
+        <div class="relative z-20 p-4 sm:p-5 space-y-2.5 bg-gradient-to-b from-black/75 to-transparent">
           <div id="reelProgressBars" class="grid grid-cols-4 gap-1"></div>
           <div class="flex items-center justify-between gap-2 text-white">
-            <div class="flex items-center gap-2 min-w-0">
-              <div class="w-8 h-8 rounded-full bg-[#1D4ED8] flex items-center justify-center text-xs font-extrabold shrink-0">S</div>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-[#1D4ED8] flex items-center justify-center text-sm font-extrabold shrink-0">S</div>
               <div class="min-w-0 leading-tight">
-                <div id="reelShopName" class="text-xs font-extrabold truncate">Shop Name</div>
-                <div id="reelShopMeta" class="text-[10px] text-slate-300 truncate">Gunjan, Vapi • 4.8★</div>
+                <div id="reelShopName" class="text-sm font-extrabold truncate">Shop Name</div>
+                <div id="reelShopMeta" class="text-[11px] text-slate-300 truncate">Gunjan, Vapi • 4.8★</div>
               </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button id="reelPlayPauseBtn" type="button" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-[11px] font-bold cursor-pointer">Pause</button>
-              <button id="closeReelModal" type="button" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-sm font-bold flex items-center justify-center cursor-pointer">×</button>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="reelPlayPauseBtn" type="button" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">Pause</button>
+              <button id="closeReelModal" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-base font-bold flex items-center justify-center cursor-pointer">×</button>
             </div>
           </div>
         </div>
 
         <!-- Center Stage: Real Full-Bleed Video OR Simulated Multi-Angle Walkthrough -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <video id="reelVideo" muted loop playsinline preload="metadata" class="hidden w-full h-full object-cover"></video>
+          <video id="reelVideo" muted loop playsinline preload="auto" class="hidden w-full h-full object-cover"></video>
           <div id="reelImgStage" class="w-full h-full flex items-center justify-center p-6">
-            <div class="bg-white/95 rounded-3xl p-4 shadow-2xl w-56 h-72 flex items-center justify-center">
+            <div class="bg-white/95 rounded-3xl p-5 shadow-2xl w-64 h-80 sm:w-72 sm:h-96 flex items-center justify-center">
               <img id="reelImg" referrerpolicy="no-referrer" src="" alt="Phone reel" class="reel-stage-img max-h-full max-w-full object-contain" />
             </div>
           </div>
@@ -736,31 +736,31 @@
 
         <!-- Floating Step Pill -->
         <div class="relative z-20 px-4 text-center mt-auto mb-3 pointer-events-none">
-          <span id="reelStepPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/65 border border-white/20 text-[11px] font-bold text-white backdrop-blur-sm">Step 1/4 • Front Screen Check</span>
+          <span id="reelStepPill" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/65 border border-white/20 text-xs font-bold text-white backdrop-blur-sm">Step 1/4 • Front Screen Check</span>
         </div>
 
         <!-- Bottom Overlay Info + CTAs -->
-        <div class="relative z-20 p-4 pt-6 space-y-3 bg-gradient-to-t from-black/90 via-black/75 to-transparent text-white">
-          <div class="flex items-end justify-between gap-2">
+        <div class="relative z-20 p-5 pt-7 space-y-3 bg-gradient-to-t from-black/92 via-black/75 to-transparent text-white">
+          <div class="flex items-end justify-between gap-3">
             <div class="min-w-0">
-              <div id="reelTitle" class="text-base font-extrabold truncate">Apple iPhone 14</div>
-              <div id="reelCaption" class="text-[11px] text-slate-200 leading-snug line-clamp-2">Original screen, clean body, GST bill included.</div>
+              <div id="reelTitle" class="text-lg sm:text-xl font-extrabold truncate">Apple iPhone 14</div>
+              <div id="reelCaption" class="text-xs text-slate-200 leading-snug line-clamp-2">Original screen, clean body, GST bill included.</div>
             </div>
             <div class="text-right shrink-0">
-              <div id="reelPrice" class="text-lg font-extrabold tabular-nums">₹34,500</div>
-              <div class="text-[10px] text-[#6EE7B7] font-semibold">Shop-checked</div>
+              <div id="reelPrice" class="text-xl sm:text-2xl font-extrabold tabular-nums">₹34,500</div>
+              <div class="text-[11px] text-[#6EE7B7] font-semibold">Shop-checked</div>
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="reelSpecsBtn" type="button" class="py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold cursor-pointer">Full Specs</button>
-            <button id="reelHoldBtn" type="button" class="py-2.5 rounded-xl btn-blue text-xs font-extrabold cursor-pointer">Hold &amp; Inspect</button>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="reelSpecsBtn" type="button" class="py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-bold cursor-pointer">Full Specs</button>
+            <button id="reelHoldBtn" type="button" class="py-3 rounded-xl btn-blue text-xs sm:text-sm font-extrabold cursor-pointer">Hold &amp; Inspect</button>
           </div>
-          <div id="reelFootnote" class="text-[10px] text-center text-slate-400">Preview reel • Real shop videos upload via B2B Shop Portal</div>
+          <div id="reelFootnote" class="text-[11px] text-center text-slate-400">Preview reel • Real shop videos upload via B2B Shop Portal</div>
         </div>
       </div>
 
       <!-- Next Reel -->
-      <button id="reelNextBtn" type="button" aria-label="Next reel" class="hidden sm:flex w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white items-center justify-center text-xl font-bold cursor-pointer shrink-0">›</button>
+      <button id="reelNextBtn" type="button" aria-label="Next reel" class="hidden sm:flex w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 text-white items-center justify-center text-2xl font-bold cursor-pointer shrink-0 transition-colors">›</button>
     </div>
   </div>
 
@@ -1254,6 +1254,15 @@
       });
     }
 
+    function syncUsedAutoplay() {
+      const modalOpen = !document.getElementById('reelModal').classList.contains('hidden');
+      const shouldPlay = state.nav === 'used' && !modalOpen && document.getElementById('detailSection').classList.contains('hidden');
+      document.querySelectorAll('.used-autoplay-video').forEach(v => {
+        if (shouldPlay) v.play().catch(() => {});
+        else v.pause();
+      });
+    }
+
     // ==================== NAV ====================
     function goTo(nav) {
       state.nav = nav;
@@ -1264,6 +1273,7 @@
         document.getElementById('newCatalogSection').classList.remove('hidden');
         document.getElementById('detailSection').classList.add('hidden');
       }
+      syncUsedAutoplay();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1366,6 +1376,7 @@
       document.getElementById('newCatalogSection').classList.add('hidden');
       document.getElementById('detailSection').classList.remove('hidden');
       document.getElementById('rotationNote').classList.add('hidden');
+      syncUsedAutoplay();
       renderDetail();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1656,7 +1667,7 @@
         const s = shops.find(sh => sh.id === u.shops[0]) || shops[0];
         const hasVid = !!u.video;
         const stageHtml = hasVid
-          ? `<video muted loop playsinline preload="auto" src="${esc(u.video)}#t=0.5" class="reel-card-video absolute inset-0 w-full h-full object-cover"></video>`
+          ? `<video autoplay muted loop playsinline preload="auto" src="${esc(u.video)}" class="reel-card-video used-autoplay-video absolute inset-0 w-full h-full object-cover"></video>`
           : `<div class="absolute inset-0 flex items-center justify-center px-5 pb-12 pt-8">
               <div class="bg-white/95 rounded-2xl p-2.5 shadow-xl w-full h-44 flex items-center justify-center overflow-hidden">
                 <img referrerpolicy="no-referrer" loading="lazy" src="${esc(u.img)}" alt="${esc(u.name)}" class="reel-card-img max-h-full max-w-full object-contain transition-transform duration-700 ease-out" />
@@ -1664,16 +1675,16 @@
             </div>`;
         return `
           <div role="button" tabindex="0" data-reel-idx="${i}" class="reel-card shrink-0 w-44 sm:w-48 bg-gradient-to-b ${bgs[i % bgs.length]} text-left cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]">
-            <!-- Live hover progress bar -->
-            <div class="reel-hover-bar hidden absolute top-0 left-0 right-0 h-1 bg-white/30 z-20"><div class="reel-hover-fill h-full bg-[#2DD4BF] transition-all duration-300" style="width:${hasVid ? '0%' : '25%'};"></div></div>
+            <!-- Live progress bar (always visible for autoplaying real videos) -->
+            <div class="reel-hover-bar ${hasVid ? '' : 'hidden'} absolute top-0 left-0 right-0 h-1 bg-white/30 z-20"><div class="reel-hover-fill h-full bg-[#2DD4BF] transition-all duration-150" style="width:${hasVid ? '0%' : '25%'};"></div></div>
             <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-10 pointer-events-none">
-              <span class="reel-card-badge px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#0F766E]' : 'bg-[#1D4ED8]'} text-white text-[10px] font-bold">${hasVid ? 'Real Video' : 'Shop Reel'}</span>
+              <span class="reel-card-badge px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#DC2626]' : 'bg-[#1D4ED8]'} text-white text-[10px] font-bold">${hasVid ? '● LIVE' : 'Shop Reel'}</span>
               <span class="px-1.5 py-0.5 rounded-md bg-white/95 text-[#0F172A] text-[10px] font-bold">${s.rating}★</span>
             </div>
             ${stageHtml}
-            <div class="reel-play-icon absolute inset-0 flex items-center justify-center pb-10 z-10 transition-opacity pointer-events-none">
+            ${hasVid ? '' : `<div class="reel-play-icon absolute inset-0 flex items-center justify-center pb-10 z-10 transition-opacity pointer-events-none">
               <span class="w-12 h-12 rounded-full bg-white/90 text-[#0F172A] shadow-xl flex items-center justify-center text-base pl-0.5 group-hover:scale-110 transition-transform">▶</span>
-            </div>
+            </div>`}
             <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/95 via-black/75 to-transparent text-white space-y-0.5 z-10 pointer-events-none">
               <div class="text-xs font-extrabold truncate">${esc(u.name)}</div>
               <div class="text-[10px] text-slate-200 truncate">${esc(u.shop)} • ${zoneLabels[u.zone].split(',')[0]}</div>
@@ -1694,36 +1705,28 @@
         const playIcon = card.querySelector('.reel-play-icon');
         const badge = card.querySelector('.reel-card-badge');
 
+        if (vid) {
+          // Real video autoplays continuously with live progress bar!
+          vid.ontimeupdate = () => {
+            if (fill && vid.duration) fill.style.width = `${Math.min(100, (vid.currentTime / vid.duration) * 100)}%`;
+          };
+        }
+
         const stopPreview = () => {
           if (hoverTimer) { clearInterval(hoverTimer); hoverTimer = null; }
+          if (vid) return; // keep real video autoplaying while on Used phones tab
           bar.classList.add('hidden');
-          playIcon.classList.remove('opacity-0');
-          if (vid) {
-            vid.pause();
-            vid.ontimeupdate = null;
-            fill.style.width = '0%';
-            badge.textContent = 'Real Video';
-            badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#0F766E] text-white text-[10px] font-bold';
-          } else {
-            badge.textContent = 'Shop Reel';
-            badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#1D4ED8] text-white text-[10px] font-bold';
-            if (img) img.style.transform = 'scale(1)';
-          }
+          if (playIcon) playIcon.classList.remove('opacity-0');
+          badge.textContent = 'Shop Reel';
+          badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#1D4ED8] text-white text-[10px] font-bold';
+          if (img) img.style.transform = 'scale(1)';
         };
 
-        // Hover-to-play: real MP4 playback when uploaded, otherwise simulated multi-angle preview
+        // Hover preview for non-video cards (real MP4 already autoplays!)
         card.addEventListener('mouseenter', () => {
+          if (vid) return;
           bar.classList.remove('hidden');
-          playIcon.classList.add('opacity-0');
-          if (vid) {
-            badge.textContent = '● PLAYING';
-            badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#DC2626] text-white text-[10px] font-bold';
-            vid.ontimeupdate = () => {
-              if (vid.duration) fill.style.width = `${Math.min(100, (vid.currentTime / vid.duration) * 100)}%`;
-            };
-            vid.play().catch(() => {});
-            return;
-          }
+          if (playIcon) playIcon.classList.add('opacity-0');
           hStep = 0;
           const applyFrame = () => {
             const st = reelSteps[hStep];
@@ -1749,6 +1752,7 @@
       reelState.step = 0;
       reelState.playing = true;
       document.getElementById('reelModal').classList.remove('hidden');
+      syncUsedAutoplay();
       renderReelFrame();
       startReelTimer();
     }
@@ -1769,6 +1773,7 @@
       const vid = document.getElementById('reelVideo');
       if (vid) { vid.pause(); vid.ontimeupdate = null; }
       document.getElementById('reelModal').classList.add('hidden');
+      syncUsedAutoplay();
     }
 
     function renderReelFrame() {
@@ -1842,11 +1847,16 @@
         const rIdx = usedPhones.findIndex(x => x.id === u.id);
         return `
         <article class="product-win p-3.5 flex flex-col gap-3">
-          <div class="photo-stage rounded-xl border border-[#EEF2F6] h-44 p-3 flex items-center justify-center relative">
-            <button data-uopen="${u.id}" type="button" class="w-full h-full flex items-center justify-center cursor-pointer">
-              <img referrerpolicy="no-referrer" loading="lazy" src="${u.img}" alt="${u.name}" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform" />
-            </button>
-            <button data-reel-idx="${rIdx}" type="button" class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full ${u.video ? 'bg-[#0F766E] hover:bg-[#0D9488]' : 'bg-[#0F172A]/85 hover:bg-[#1D4ED8]'} text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer">${u.video ? `▶ Video ${u.videoDuration || ''}` : '▶ Reel'}</button>
+          <div class="photo-stage rounded-xl border border-[#EEF2F6] h-52 ${u.video ? 'p-0' : 'p-3'} flex items-center justify-center relative overflow-hidden">
+            ${u.video
+              ? `<div role="button" tabindex="0" data-reel-idx="${rIdx}" class="w-full h-full block cursor-pointer relative">
+                  <video autoplay muted loop playsinline preload="auto" src="${esc(u.video)}" class="used-autoplay-video w-full h-full object-cover"></video>
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#DC2626] text-white text-[10px] font-bold pointer-events-none">● Autoplay Reel</span>
+                </div>`
+              : `<button data-uopen="${u.id}" type="button" class="w-full h-full flex items-center justify-center cursor-pointer">
+                  <img referrerpolicy="no-referrer" loading="lazy" src="${u.img}" alt="${u.name}" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform" />
+                </button>`}
+            <button data-reel-idx="${rIdx}" type="button" class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full ${u.video ? 'bg-[#0F766E] hover:bg-[#0D9488]' : 'bg-[#0F172A]/85 hover:bg-[#1D4ED8]'} text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer">${u.video ? `⤢ Full Reel ${u.videoDuration || ''}` : '▶ Reel'}</button>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <span class="px-2 py-0.5 rounded-md bg-[#FEF3C7] text-[#B45309] text-[11px] font-bold">Used by shop</span>
@@ -1866,6 +1876,7 @@
       }).join('');
       document.querySelectorAll('[data-uopen]').forEach(b => b.addEventListener('click', () => openDetail('used', b.dataset.uopen)));
       document.querySelectorAll('#usedGrid [data-reel-idx]').forEach(b => b.addEventListener('click', () => openReel(Number(b.dataset.reelIdx))));
+      syncUsedAutoplay();
     }
 
     // ==================== TAB 3: SELL PHONE ====================
