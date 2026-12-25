@@ -64,6 +64,8 @@
       position: relative;
       display: flex;
       flex-direction: column;
+      width: 224px;
+      height: 404px;
       background: #FFFFFF;
       border-radius: 16px;
       overflow: hidden;
@@ -1506,25 +1508,27 @@
         const typeLabel = p.type === 'Feature phone' ? 'Feature phone' : 'Smartphone';
         const priceStr = fmtPrice(p);
         const subNote = p.price > 0 ? (p.variants > 1 ? `${p.variants} variants • Ref. price` : 'Ref. price • Confirm at shop') : 'Confirm variant price at shop';
-        return `<article class="product-win p-3.5 flex flex-col gap-3">
-          <button data-open="${esc(p.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-44 p-3 flex items-center justify-center relative cursor-pointer w-full overflow-hidden">
+        return `<article class="product-win p-3.5 flex flex-col gap-2.5 h-[416px]">
+          <button data-open="${esc(p.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-[180px] shrink-0 p-3 flex items-center justify-center relative cursor-pointer w-full overflow-hidden">
             ${phoneThumbHtml(p, 'max-h-full max-w-full object-contain transition-transform hover:scale-105', false)}
           </button>
-          <div class="flex flex-wrap gap-1.5">
+          <div class="flex flex-wrap gap-1.5 h-6 overflow-hidden shrink-0">
             <span class="px-2 py-0.5 rounded-md ${(p.shops || []).length ? 'bg-[#ECFDF5] text-[#047857]' : 'bg-[#FFFBEB] text-[#B45309]'} text-[11px] font-bold">${(p.shops || []).length ? p.shops.length + ' shop offers' : 'Request only'}</span>
             <span class="px-2 py-0.5 rounded-md ${p.type === 'Feature phone' ? 'bg-[#F3E8FF] text-[#7E22CE]' : 'bg-[#EFF6FF] text-[#1D4ED8]'} text-[11px] font-bold">${esc(typeLabel)}</span>
           </div>
-          <div class="space-y-0.5 flex-1">
-            <button data-open="${esc(p.id)}" type="button" class="text-left text-sm font-extrabold text-[#0F172A] hover:text-[#1D4ED8] cursor-pointer leading-snug">${esc(p.name)}</button>
-            <div class="text-xs text-[#64748B] line-clamp-2">${esc(p.spec || p.brand)}</div>
+          <div class="space-y-1 shrink-0">
+            <button data-open="${esc(p.id)}" type="button" class="text-left text-sm font-extrabold text-[#0F172A] hover:text-[#1D4ED8] cursor-pointer leading-snug line-clamp-2 h-10 block w-full">${esc(p.name)}</button>
+            <div class="text-xs text-[#64748B] truncate">${esc(p.spec || p.brand)}</div>
           </div>
-          <div>
-            <div class="${p.priceHigh > p.price ? 'text-base sm:text-lg' : 'text-xl'} font-extrabold tabular-nums text-[#0F172A]">${esc(priceStr)}</div>
-            <div class="text-[11px] text-[#64748B]">${esc(subNote)}</div>
-          </div>
-          <div class="flex items-center gap-2 pt-1">
-            <button data-open="${esc(p.id)}" type="button" class="flex-1 py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Specs &amp; offers</button>
-            <button data-cmp="${esc(p.id)}" type="button" class="px-3 py-2 rounded-xl border text-xs font-bold cursor-pointer ${inCmp ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-[#1D4ED8] border-[#E2E8F0] hover:border-[#1D4ED8]'}">${inCmp ? '✓ Added' : '+ Compare'}</button>
+          <div class="mt-auto space-y-2.5">
+            <div>
+              <div class="${p.priceHigh > p.price ? 'text-base' : 'text-xl'} font-extrabold tabular-nums text-[#0F172A] truncate">${esc(priceStr)}</div>
+              <div class="text-[11px] text-[#64748B] truncate">${esc(subNote)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button data-open="${esc(p.id)}" type="button" class="flex-1 py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Specs &amp; offers</button>
+              <button data-cmp="${esc(p.id)}" type="button" class="px-3 py-2 rounded-xl border text-xs font-bold cursor-pointer ${inCmp ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-[#1D4ED8] border-[#E2E8F0] hover:border-[#1D4ED8]'}">${inCmp ? '✓ Added' : '+ Compare'}</button>
+            </div>
           </div>
         </article>`;
       }).join('');
@@ -1974,9 +1978,9 @@
               <span class="w-11 h-11 rounded-full bg-white/95 shadow-lg border border-[#E2E8F0] text-[#0F172A] flex items-center justify-center text-sm pl-0.5 absolute">▶</span>
             </div>`;
         return `
-          <article data-seq-pos="${seqPos}" data-reel-idx="${i}" data-has-vid="${hasVid ? '1' : '0'}" class="reel-card shrink-0 w-52 sm:w-56 text-left cursor-pointer group">
-            <!-- Top Media Box (clean full-bleed video or centered phone photo — zero text clutter!) -->
-            <div data-seq-detail="${esc(u.id)}" class="relative w-full h-64 bg-[#F8FAFC] overflow-hidden border-b border-[#F1F5F9]" title="View full details">
+          <article data-seq-pos="${seqPos}" data-reel-idx="${i}" data-has-vid="${hasVid ? '1' : '0'}" class="reel-card shrink-0 text-left cursor-pointer group">
+            <!-- Top Media Box (exact 252px height for ALL cards — video & non-video!) -->
+            <div data-seq-detail="${esc(u.id)}" class="relative w-full h-[252px] shrink-0 bg-[#F8FAFC] overflow-hidden border-b border-[#F1F5F9]" title="View full details">
               <div class="reel-hover-bar hidden absolute top-0 left-0 right-0 h-1 bg-black/20 z-20"><div class="reel-hover-fill h-full bg-[#0F766E] transition-all duration-150" style="width:0%;"></div></div>
               <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-20 pointer-events-none">
                 <span class="reel-card-badge px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#0F766E]' : 'bg-[#1D4ED8]'} text-white text-[10px] font-bold shadow-xs">${hasVid ? 'Real Video' : 'Shop Direct'}</span>
@@ -1985,20 +1989,20 @@
               ${mediaHtml}
             </div>
 
-            <!-- Clean White Info Area (Screenshot Style!) -->
-            <div class="p-3 space-y-1.5 bg-white flex-1 flex flex-col justify-between">
+            <!-- Clean White Info Area (uniform height + pinned bottom buttons!) -->
+            <div class="p-3 bg-white flex-1 flex flex-col justify-between overflow-hidden">
               <button data-seq-detail="${esc(u.id)}" type="button" class="w-full text-left cursor-pointer space-y-1">
-                <div class="text-[13px] font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] leading-snug line-clamp-2">${esc(u.name)}</div>
-                <div class="flex flex-wrap items-baseline gap-1.5 pt-0.5">
-                  ${pct > 0 ? `<span class="text-xs font-extrabold text-[#DC2626]">-${pct}%</span>` : ''}
-                  <span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(u.price)}</span>
-                  ${u.mrp ? `<span class="text-[11px] text-[#94A3B8] line-through tabular-nums">${fmtINR(u.mrp)}</span>` : ''}
+                <div class="text-[13px] font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] leading-snug truncate">${esc(u.name)}</div>
+                <div class="flex items-baseline gap-1.5 whitespace-nowrap overflow-hidden">
+                  ${pct > 0 ? `<span class="text-xs font-extrabold text-[#DC2626] shrink-0">-${pct}%</span>` : ''}
+                  <span class="text-base font-extrabold tabular-nums text-[#0F172A] shrink-0">${fmtINR(u.price)}</span>
+                  ${u.mrp ? `<span class="text-[11px] text-[#94A3B8] line-through tabular-nums truncate">${fmtINR(u.mrp)}</span>` : ''}
                 </div>
                 <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#CCFBF1] text-[#0F766E]' : 'bg-[#FEF3C7] text-[#92400E]'} text-[10px] font-bold max-w-full truncate">
                   ${hasVid ? `● Video ${esc(u.videoDuration || '0:09')}` : 'Shop-listed'} • ${esc(u.shop)}
                 </div>
               </button>
-              <div class="flex items-center gap-1.5 pt-1 border-t border-[#F1F5F9]">
+              <div class="flex items-center gap-1.5 pt-2 mt-auto border-t border-[#F1F5F9]">
                 <button data-seq-replay="${seqPos}" type="button" class="reel-replay-btn flex-1 py-1.5 rounded-lg bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-[10px] font-bold cursor-pointer">▶ Play</button>
                 <button data-seq-modal="${i}" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#0D9488] text-white text-[10px] font-bold cursor-pointer">⤢ Full</button>
               </div>
@@ -2131,8 +2135,8 @@
       document.getElementById('usedGrid').innerHTML = list.map(u => {
         const rIdx = usedPhones.findIndex(x => x.id === u.id);
         return `
-        <article class="product-win p-3.5 flex flex-col gap-3">
-          <div class="photo-stage rounded-xl border border-[#EEF2F6] h-48 ${u.video ? 'p-0' : 'p-3'} flex items-center justify-center relative overflow-hidden">
+        <article class="product-win p-3.5 flex flex-col gap-2.5 h-[432px]">
+          <div class="photo-stage rounded-xl border border-[#EEF2F6] h-[208px] shrink-0 ${u.video ? 'p-0' : 'p-3'} flex items-center justify-center relative overflow-hidden">
             <button data-uopen="${u.id}" type="button" class="w-full h-full flex items-center justify-center cursor-pointer" title="Open full detail page">
               ${u.video
                 ? `<video muted playsinline preload="auto" src="${esc(u.video)}#t=0.5" class="w-full h-full object-cover"></video>`
@@ -2140,20 +2144,22 @@
             </button>
             <button data-reel-idx="${rIdx}" type="button" class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full ${u.video ? 'bg-[#0F766E] hover:bg-[#0D9488]' : 'bg-[#0F172A]/85 hover:bg-[#1D4ED8]'} text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer">${u.video ? `⤢ Video ${u.videoDuration || ''}` : '▶ Reel'}</button>
           </div>
-          <div class="flex flex-wrap gap-1.5">
+          <div class="flex flex-wrap gap-1.5 h-6 overflow-hidden shrink-0">
             <span class="px-2 py-0.5 rounded-md bg-[#FEF3C7] text-[#B45309] text-[11px] font-bold">Used by shop</span>
             <span class="px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#047857] text-[11px] font-bold">${zoneLabels[u.zone].split(',')[0]}</span>
           </div>
-          <div class="space-y-0.5 flex-1">
-            <button data-uopen="${u.id}" type="button" class="text-left text-sm font-extrabold text-[#0F172A] hover:text-[#1D4ED8] cursor-pointer">${u.name}</button>
-            <div class="text-xs text-[#64748B]">${u.spec}</div>
-            <div class="text-[11px] text-[#334155] font-medium">${u.shop}</div>
+          <div class="space-y-0.5 shrink-0">
+            <button data-uopen="${u.id}" type="button" class="text-left text-sm font-extrabold text-[#0F172A] hover:text-[#1D4ED8] cursor-pointer truncate block w-full">${u.name}</button>
+            <div class="text-xs text-[#64748B] truncate">${u.spec}</div>
+            <div class="text-[11px] text-[#334155] font-medium truncate">${u.shop}</div>
           </div>
-          <div>
-            <div class="text-xl font-extrabold tabular-nums text-[#0F172A]">${fmtINR(u.price)}</div>
-            <div class="text-[11px] text-[#64748B]">Inspect at counter • +₹199 fee</div>
+          <div class="mt-auto space-y-2">
+            <div>
+              <div class="text-xl font-extrabold tabular-nums text-[#0F172A]">${fmtINR(u.price)}</div>
+              <div class="text-[11px] text-[#64748B] truncate">Inspect at counter • +₹199 fee</div>
+            </div>
+            <button data-uopen="${u.id}" class="w-full py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Specs &amp; Hold Unit</button>
           </div>
-          <button data-uopen="${u.id}" class="w-full py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Specs &amp; Hold Unit</button>
         </article>`;
       }).join('');
       document.querySelectorAll('[data-uopen]').forEach(b => b.addEventListener('click', () => openDetail('used', b.dataset.uopen)));
@@ -2173,8 +2179,8 @@
       }));
       const list = items.filter(x => state[condKey] === 'All' || x.cond === state[condKey]);
       document.getElementById(gridId).innerHTML = list.map(item => `
-        <article class="product-win p-4 flex flex-col gap-3">
-          <div class="photo-stage rounded-xl border border-[#EEF2F6] h-40 p-4 flex flex-col items-center justify-center gap-1.5">
+        <article class="product-win p-4 flex flex-col gap-2.5 h-[356px]">
+          <div class="photo-stage rounded-xl border border-[#EEF2F6] h-40 shrink-0 p-4 flex flex-col items-center justify-center gap-1.5">
             <div class="text-4xl select-none">${iconChar}</div>
             <div class="text-xs font-extrabold text-[#0F172A]">${esc(item.brand)}</div>
             <div class="text-[10px] font-semibold text-[#64748B]">Sample • Photo pending</div>
@@ -2270,10 +2276,10 @@
             <button data-hub-go="new" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer shrink-0">View all ${newPhones.length} →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${newPick.map(p => `<article class="product-win p-3.5 flex flex-col gap-2.5">
-              <button data-hub-new="${esc(p.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-40 p-2.5 flex items-center justify-center cursor-pointer overflow-hidden">${phoneThumbHtml(p, 'max-h-full max-w-full object-contain', false)}</button>
+            ${newPick.map(p => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-[272px]">
+              <button data-hub-new="${esc(p.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-44 shrink-0 p-2.5 flex items-center justify-center cursor-pointer overflow-hidden w-full">${phoneThumbHtml(p, 'max-h-full max-w-full object-contain', false)}</button>
               <div class="text-sm font-extrabold text-[#0F172A] truncate">${esc(p.name)}</div>
-              <div class="flex items-center justify-between"><span class="text-base font-extrabold tabular-nums text-[#0F172A]">${esc(fmtPrice(p))}</span><button data-hub-new="${esc(p.id)}" type="button" class="text-xs font-bold text-[#1D4ED8] cursor-pointer">Specs →</button></div>
+              <div class="flex items-center justify-between mt-auto"><span class="text-base font-extrabold tabular-nums text-[#0F172A]">${esc(fmtPrice(p))}</span><button data-hub-new="${esc(p.id)}" type="button" class="text-xs font-bold text-[#1D4ED8] cursor-pointer">Specs →</button></div>
             </article>`).join('')}
           </div>
         </section>
@@ -2285,12 +2291,12 @@
             <button data-hub-go="used" type="button" class="text-xs font-extrabold text-[#0F766E] hover:underline cursor-pointer shrink-0">Watch all reels →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${usedPick.map(u => `<article class="product-win p-3.5 flex flex-col gap-2.5">
-              <button data-hub-used="${esc(u.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-44 ${u.video ? 'p-0' : 'p-2.5'} flex items-center justify-center relative overflow-hidden cursor-pointer">
+            ${usedPick.map(u => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-[272px]">
+              <button data-hub-used="${esc(u.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-44 shrink-0 w-full ${u.video ? 'p-0' : 'p-2.5'} flex items-center justify-center relative overflow-hidden cursor-pointer">
                 ${u.video ? `<video muted playsinline preload="metadata" src="${esc(u.video)}#t=0.5" class="w-full h-full object-cover"></video><span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#0F766E] text-white text-[10px] font-bold">Real Video ${esc(u.videoDuration || '')}</span>` : `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(u.img)}" alt="${esc(u.name)}" class="max-h-full max-w-full object-contain" />`}
               </button>
               <div class="text-sm font-extrabold text-[#0F172A] truncate">${esc(u.name)}</div>
-              <div class="flex items-center justify-between"><span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(u.price)}</span><button data-hub-used="${esc(u.id)}" type="button" class="text-xs font-bold text-[#0F766E] cursor-pointer">Details →</button></div>
+              <div class="flex items-center justify-between mt-auto"><span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(u.price)}</span><button data-hub-used="${esc(u.id)}" type="button" class="text-xs font-bold text-[#0F766E] cursor-pointer">Details →</button></div>
             </article>`).join('')}
           </div>
         </section>
@@ -2321,7 +2327,7 @@
             <button data-hub-go="accessories" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer shrink-0">View all ${accessories.length} →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${accPick.map(a => `<article class="product-win p-4 flex flex-col justify-between gap-2">
+            ${accPick.map(a => `<article class="product-win p-4 flex flex-col justify-between gap-2 h-[168px]">
               <div><span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold uppercase">${esc(a.cat)}</span><div class="text-sm font-extrabold text-[#0F172A] mt-1.5">${esc(a.name)}</div><div class="text-xs text-[#64748B]">${esc(a.desc)}</div></div>
               <div class="flex items-center justify-between pt-2 border-t border-[#F1F5F9]"><span class="font-extrabold tabular-nums">${fmtINR(a.price)}</span><button data-hub-go="accessories" type="button" class="text-xs font-bold text-[#1D4ED8] cursor-pointer">View →</button></div>
             </article>`).join('')}
@@ -2410,7 +2416,7 @@
       document.getElementById('accCatPills').innerHTML = cats.map(c => `<button data-ac="${c}" class="px-3 py-1.5 rounded-xl border font-semibold cursor-pointer ${c === state.accCat ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]' : 'bg-white text-[#475569] border-[#E2E8F0]'}">${c}</button>`).join('');
       document.querySelectorAll('[data-ac]').forEach(b => b.addEventListener('click', () => { state.accCat = b.dataset.ac; renderAcc(); }));
       const list = accessories.filter(a => state.accCat === 'All' || a.cat === state.accCat);
-      document.getElementById('accGrid').innerHTML = list.map(a => `<article class="product-win p-4 flex flex-col justify-between gap-3">
+      document.getElementById('accGrid').innerHTML = list.map(a => `<article class="product-win p-4 flex flex-col justify-between gap-3 h-[200px]">
         <div class="space-y-1.5">
           <div class="flex justify-between items-center"><span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold uppercase">${a.cat}</span><span class="text-[11px] text-[#64748B] font-semibold">${zoneLabels[a.zone].split(',')[0]}</span></div>
           <h3 class="text-sm font-extrabold text-[#0F172A]">${a.name}</h3>
