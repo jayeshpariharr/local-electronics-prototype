@@ -695,9 +695,10 @@
           </div>
         </div>
 
-        <!-- Center Stage: Simulated Multi-Angle Walkthrough -->
-        <div class="absolute inset-0 flex items-center justify-center p-6 pointer-events-none">
-          <div class="w-full h-full flex items-center justify-center">
+        <!-- Center Stage: Real Full-Bleed Video OR Simulated Multi-Angle Walkthrough -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <video id="reelVideo" muted loop playsinline preload="metadata" class="hidden w-full h-full object-cover"></video>
+          <div id="reelImgStage" class="w-full h-full flex items-center justify-center p-6">
             <div class="bg-white/95 rounded-3xl p-4 shadow-2xl w-56 h-72 flex items-center justify-center">
               <img id="reelImg" referrerpolicy="no-referrer" src="" alt="Phone reel" class="reel-stage-img max-h-full max-w-full object-contain" />
             </div>
@@ -725,7 +726,7 @@
             <button id="reelSpecsBtn" type="button" class="py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold cursor-pointer">Full Specs</button>
             <button id="reelHoldBtn" type="button" class="py-2.5 rounded-xl btn-blue text-xs font-extrabold cursor-pointer">Hold &amp; Inspect</button>
           </div>
-          <div class="text-[10px] text-center text-slate-400">Preview reel • Real shop videos upload via B2B Shop Portal</div>
+          <div id="reelFootnote" class="text-[10px] text-center text-slate-400">Preview reel • Real shop videos upload via B2B Shop Portal</div>
         </div>
       </div>
 
@@ -807,7 +808,7 @@
         full: { Display: '6.8" QHD+ AMOLED 2X, 120Hz', Processor: 'Snapdragon 8 Gen 2 for Galaxy', 'RAM & Storage': '12GB / 256GB', 'Rear Camera': '200MP + 10MP 10x + 10MP 3x + 12MP UW', 'Front Camera': '12MP AF', Battery: '5000 mAh, 92% condition', OS: 'One UI (Android)', Build: 'Built-in S-Pen, IP68' } },
       { id: 'u3', brand: 'OnePlus', name: 'OnePlus 12R', spec: '256GB • Battery 95% • Charger', price: 27900, shop: 'GIDC Gadget Square', zone: 'gidc', img: 'https://fdn2.gsmarena.com/vv/bigpic/oneplus-12r.jpg', cond: 'Single owner, original 100W charger & bill available.', shops: ['s5'],
         full: { Display: '6.78" LTPO4 AMOLED, 120Hz', Processor: 'Snapdragon 8 Gen 2', 'RAM & Storage': '16GB / 256GB', 'Rear Camera': '50MP OIS + 8MP UW + 2MP Macro', 'Front Camera': '16MP Selfie', Battery: '5500 mAh, 100W wired', OS: 'OxygenOS', Build: 'IP64, Alert Slider' } },
-      { id: 'u4', brand: 'Apple', name: 'Apple iPhone 13', spec: '128GB • Battery 84% • GST Bill', price: 27500, shop: 'Shreeji Telecom', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13.jpg', cond: 'Minor frame mark, Face ID & True Tone working perfectly.', shops: ['s2'],
+      { id: 'u4', brand: 'Apple', name: 'Apple iPhone 13', spec: '128GB • Battery 84% • GST Bill', price: 27500, shop: 'Shreeji Telecom', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13.jpg', video: './videos/iphone-13-used.mp4', videoDuration: '0:09', cond: 'Minor frame mark, Face ID & True Tone working perfectly.', shops: ['s2'],
         full: { Display: '6.1" Super Retina XDR OLED', Processor: 'Apple A15 Bionic', 'RAM & Storage': '4GB / 128GB', 'Rear Camera': '12MP OIS + 12MP UW', 'Front Camera': '12MP TrueDepth', Battery: '84% health (shop checked)', OS: 'iOS 18 ready', Build: 'IP68, Aluminum frame' } },
       { id: 'u5', brand: 'iQOO', name: 'iQOO 13', spec: '256GB • Battery 96% • Like New', price: 46500, shop: 'Vapi Digital Point', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo-13.jpg', cond: 'Box + 120W charger included, under brand warranty.', shops: ['s4'],
         full: { Display: '6.82" 2K LTPO AMOLED, 144Hz', Processor: 'Snapdragon 8 Elite (3nm)', 'RAM & Storage': '12GB / 256GB (UFS 4.0)', 'Rear Camera': '50MP Triple Camera', 'Front Camera': '32MP Selfie', Battery: '6000 mAh, 120W charging', OS: 'Funtouch OS 15', Build: 'IP68/IP69, Halo Light' } },
@@ -1129,6 +1130,10 @@
         ).join('');
         document.getElementById('usedConditionText').textContent = `${item.cond} Listed by ${item.shop} (${zoneLabels[item.zone]}).`;
         const uIdx = usedPhones.findIndex(x => x.id === item.id);
+        const dekhoSub = dekhoBtn.querySelector('.text-teal-100');
+        if (dekhoSub) dekhoSub.textContent = item.video
+          ? `Watch real ${item.videoDuration || ''} video of this unit • Jo dekhoge wahi milega`
+          : 'See video of this exact unit • Jo dekhoge wahi milega';
         dekhoBtn.onclick = () => openReel(uIdx >= 0 ? uIdx : 0);
       } else {
         ucBox.classList.add('hidden');
@@ -1262,28 +1267,32 @@
       ];
       row.innerHTML = usedPhones.map((u, i) => {
         const s = shops.find(sh => sh.id === u.shops[0]) || shops[0];
+        const hasVid = !!u.video;
+        const stageHtml = hasVid
+          ? `<video muted loop playsinline preload="metadata" src="${esc(u.video)}" poster="${esc(u.img)}" class="reel-card-video absolute inset-0 w-full h-full object-cover"></video>`
+          : `<div class="absolute inset-0 flex items-center justify-center px-5 pb-12 pt-8">
+              <div class="bg-white/95 rounded-2xl p-2.5 shadow-xl w-full h-44 flex items-center justify-center overflow-hidden">
+                <img referrerpolicy="no-referrer" loading="lazy" src="${esc(u.img)}" alt="${esc(u.name)}" class="reel-card-img max-h-full max-w-full object-contain transition-transform duration-700 ease-out" />
+              </div>
+            </div>`;
         return `
           <button data-reel-idx="${i}" type="button" class="reel-card shrink-0 w-44 sm:w-48 bg-gradient-to-b ${bgs[i % bgs.length]} text-left cursor-pointer group">
             <!-- Live hover progress bar -->
-            <div class="reel-hover-bar hidden absolute top-0 left-0 right-0 h-1 bg-white/30 z-20"><div class="reel-hover-fill h-full bg-[#2DD4BF] transition-all duration-700" style="width:25%;"></div></div>
+            <div class="reel-hover-bar hidden absolute top-0 left-0 right-0 h-1 bg-white/30 z-20"><div class="reel-hover-fill h-full bg-[#2DD4BF] transition-all duration-300" style="width:${hasVid ? '0%' : '25%'};"></div></div>
             <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-10">
-              <span class="reel-card-badge px-2 py-0.5 rounded-md bg-[#1D4ED8] text-white text-[10px] font-bold">Shop Reel</span>
+              <span class="reel-card-badge px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#0F766E]' : 'bg-[#1D4ED8]'} text-white text-[10px] font-bold">${hasVid ? 'Real Video' : 'Shop Reel'}</span>
               <span class="px-1.5 py-0.5 rounded-md bg-white/95 text-[#0F172A] text-[10px] font-bold">${s.rating}★</span>
             </div>
-            <div class="absolute inset-0 flex items-center justify-center px-5 pb-12 pt-8">
-              <div class="bg-white/95 rounded-2xl p-2.5 shadow-xl w-full h-44 flex items-center justify-center overflow-hidden">
-                <img referrerpolicy="no-referrer" loading="lazy" src="${u.img}" alt="${u.name}" class="reel-card-img max-h-full max-w-full object-contain transition-transform duration-700 ease-out" />
-              </div>
-            </div>
+            ${stageHtml}
             <div class="reel-play-icon absolute inset-0 flex items-center justify-center pb-10 z-10 transition-opacity">
               <span class="w-12 h-12 rounded-full bg-white/90 text-[#0F172A] shadow-xl flex items-center justify-center text-base pl-0.5 group-hover:scale-110 transition-transform">▶</span>
             </div>
             <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/95 via-black/75 to-transparent text-white space-y-0.5 z-10">
-              <div class="text-xs font-extrabold truncate">${u.name}</div>
-              <div class="text-[10px] text-slate-200 truncate">${u.shop} • ${zoneLabels[u.zone].split(',')[0]}</div>
+              <div class="text-xs font-extrabold truncate">${esc(u.name)}</div>
+              <div class="text-[10px] text-slate-200 truncate">${esc(u.shop)} • ${zoneLabels[u.zone].split(',')[0]}</div>
               <div class="flex items-center justify-between pt-0.5">
                 <span class="text-sm font-extrabold tabular-nums">${fmtINR(u.price)}</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#FDE68A] text-[#78350F] font-bold">0:15</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded ${hasVid ? 'bg-[#CCFBF1] text-[#0F766E]' : 'bg-[#FDE68A] text-[#78350F]'} font-bold">${esc(u.videoDuration || '0:15')}</span>
               </div>
             </div>
           </button>`;
@@ -1291,6 +1300,7 @@
       row.querySelectorAll('[data-reel-idx]').forEach(card => {
         let hoverTimer = null;
         let hStep = 0;
+        const vid = card.querySelector('.reel-card-video');
         const img = card.querySelector('.reel-card-img');
         const bar = card.querySelector('.reel-hover-bar');
         const fill = card.querySelector('.reel-hover-fill');
@@ -1301,19 +1311,36 @@
           if (hoverTimer) { clearInterval(hoverTimer); hoverTimer = null; }
           bar.classList.add('hidden');
           playIcon.classList.remove('opacity-0');
-          badge.textContent = 'Shop Reel';
-          badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#1D4ED8] text-white text-[10px] font-bold';
-          img.style.transform = 'scale(1)';
+          if (vid) {
+            vid.pause();
+            vid.ontimeupdate = null;
+            fill.style.width = '0%';
+            badge.textContent = 'Real Video';
+            badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#0F766E] text-white text-[10px] font-bold';
+          } else {
+            badge.textContent = 'Shop Reel';
+            badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#1D4ED8] text-white text-[10px] font-bold';
+            if (img) img.style.transform = 'scale(1)';
+          }
         };
 
-        // Video-1 inspired hover-to-play multi-angle live walkthrough!
+        // Hover-to-play: real MP4 playback when uploaded, otherwise simulated multi-angle preview
         card.addEventListener('mouseenter', () => {
-          hStep = 0;
           bar.classList.remove('hidden');
           playIcon.classList.add('opacity-0');
+          if (vid) {
+            badge.textContent = '● PLAYING';
+            badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#DC2626] text-white text-[10px] font-bold';
+            vid.ontimeupdate = () => {
+              if (vid.duration) fill.style.width = `${Math.min(100, (vid.currentTime / vid.duration) * 100)}%`;
+            };
+            vid.play().catch(() => {});
+            return;
+          }
+          hStep = 0;
           const applyFrame = () => {
             const st = reelSteps[hStep];
-            img.style.transform = st.tf;
+            if (img) img.style.transform = st.tf;
             fill.style.width = `${((hStep + 1) / reelSteps.length) * 100}%`;
             badge.textContent = `● ${st.label.split('• ')[1].split(' ')[0]}`;
             badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#DC2626] text-white text-[10px] font-bold';
@@ -1337,7 +1364,9 @@
     }
 
     function startReelTimer() {
-      if (reelState.timer) clearInterval(reelState.timer);
+      if (reelState.timer) { clearInterval(reelState.timer); reelState.timer = null; }
+      const u = usedPhones[reelState.idx];
+      if (u && u.video) return; // real video drives its own progress
       reelState.timer = setInterval(() => {
         if (!reelState.playing) return;
         reelState.step = (reelState.step + 1) % reelSteps.length;
@@ -1346,29 +1375,65 @@
     }
 
     function closeReel() {
-      if (reelState.timer) clearInterval(reelState.timer);
+      if (reelState.timer) { clearInterval(reelState.timer); reelState.timer = null; }
+      const vid = document.getElementById('reelVideo');
+      if (vid) { vid.pause(); vid.ontimeupdate = null; }
       document.getElementById('reelModal').classList.add('hidden');
     }
 
     function renderReelFrame() {
       const u = usedPhones[reelState.idx];
       const s = shops.find(sh => sh.id === u.shops[0]) || shops[0];
-      const st = reelSteps[reelState.step];
+      const vid = document.getElementById('reelVideo');
+      const imgStage = document.getElementById('reelImgStage');
+      const foot = document.getElementById('reelFootnote');
+      const prog = document.getElementById('reelProgressBars');
+
       document.getElementById('reelShopName').textContent = u.shop;
       document.getElementById('reelShopMeta').textContent = `${zoneLabels[u.zone]} • ${s.rating}★`;
       document.getElementById('reelTitle').textContent = u.name;
-      document.getElementById('reelCaption').textContent = `${st.note} ${u.spec}`;
       document.getElementById('reelPrice').textContent = fmtINR(u.price);
-      document.getElementById('reelStepPill').textContent = st.label;
       document.getElementById('reelPlayPauseBtn').textContent = reelState.playing ? 'Pause' : 'Play';
-      const img = document.getElementById('reelImg');
-      img.src = u.img;
-      img.alt = u.name;
-      img.style.transform = st.tf;
-      document.getElementById('reelProgressBars').innerHTML = reelSteps.map((_, i) => `
-        <div class="h-1 rounded-full bg-white/30 overflow-hidden">
-          <div class="h-full bg-white transition-all duration-300" style="width:${i <= reelState.step ? '100%' : '0%'};"></div>
-        </div>`).join('');
+
+      if (u.video) {
+        imgStage.classList.add('hidden');
+        vid.classList.remove('hidden');
+        if (vid.dataset.src !== u.video) {
+          vid.src = u.video;
+          vid.dataset.src = u.video;
+          vid.currentTime = 0;
+        }
+        prog.className = 'block';
+        prog.innerHTML = `<div class="h-1 rounded-full bg-white/30 overflow-hidden"><div id="reelVidFill" class="h-full bg-[#2DD4BF] transition-all duration-150" style="width:0%;"></div></div>`;
+        vid.ontimeupdate = () => {
+          const fl = document.getElementById('reelVidFill');
+          if (fl && vid.duration) fl.style.width = `${Math.min(100, (vid.currentTime / vid.duration) * 100)}%`;
+        };
+        if (reelState.playing) vid.play().catch(() => {});
+        else vid.pause();
+        document.getElementById('reelStepPill').textContent = `● Real Unit Video • ${u.videoDuration || ''}`;
+        document.getElementById('reelCaption').textContent = `Actual condition video • ${u.spec}`;
+        if (foot) foot.textContent = `Real shop video (${u.videoDuration || 'MP4'}) • Jo dekhoge wahi milega`;
+      } else {
+        vid.pause();
+        vid.ontimeupdate = null;
+        vid.classList.add('hidden');
+        imgStage.classList.remove('hidden');
+        const st = reelSteps[reelState.step];
+        document.getElementById('reelCaption').textContent = `${st.note} ${u.spec}`;
+        document.getElementById('reelStepPill').textContent = st.label;
+        const img = document.getElementById('reelImg');
+        img.src = u.img;
+        img.alt = u.name;
+        img.style.transform = st.tf;
+        prog.className = 'grid grid-cols-4 gap-1';
+        prog.innerHTML = reelSteps.map((_, i) => `
+          <div class="h-1 rounded-full bg-white/30 overflow-hidden">
+            <div class="h-full bg-white transition-all duration-300" style="width:${i <= reelState.step ? '100%' : '0%'};"></div>
+          </div>`).join('');
+        if (foot) foot.textContent = 'Preview reel • Real shop videos upload via B2B Shop Portal';
+      }
+
       document.getElementById('reelSpecsBtn').onclick = () => { closeReel(); openDetail('used', u.id); };
       document.getElementById('reelHoldBtn').onclick = () => {
         closeReel();
@@ -1391,7 +1456,7 @@
             <button data-uopen="${u.id}" type="button" class="w-full h-full flex items-center justify-center cursor-pointer">
               <img referrerpolicy="no-referrer" loading="lazy" src="${u.img}" alt="${u.name}" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform" />
             </button>
-            <button data-reel-idx="${rIdx}" type="button" class="absolute bottom-2 right-2 px-2 py-1 rounded-full bg-[#0F172A]/85 hover:bg-[#1D4ED8] text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer">▶ Reel</button>
+            <button data-reel-idx="${rIdx}" type="button" class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full ${u.video ? 'bg-[#0F766E] hover:bg-[#0D9488]' : 'bg-[#0F172A]/85 hover:bg-[#1D4ED8]'} text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer">${u.video ? `▶ Video ${u.videoDuration || ''}` : '▶ Reel'}</button>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <span class="px-2 py-0.5 rounded-md bg-[#FEF3C7] text-[#B45309] text-[11px] font-bold">Used by shop</span>
