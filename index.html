@@ -60,6 +60,21 @@
     .photo-stage {
       background: linear-gradient(180deg, #FFFFFF 0%, #F4F6FA 100%);
     }
+    .reel-card {
+      position: relative;
+      aspect-ratio: 9 / 15;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #E2E8F0;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .reel-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px -16px rgba(15, 23, 42, 0.28);
+    }
+    .reel-stage-img {
+      transition: transform 2.8s ease-out, filter .4s ease;
+    }
     select option { background: #FFFFFF; color: #0F172A; }
   </style>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -337,14 +352,29 @@
         <div class="lg:col-span-8 space-y-2.5">
           <div class="text-[11px] font-bold uppercase tracking-widest text-[#FCD34D]">Direct Shop Inventory • Zero Warehouse</div>
           <h1 class="text-2xl sm:text-3xl font-extrabold">Used phones listed directly by Vapi shops</h1>
-          <p class="text-xs sm:text-sm text-slate-300 max-w-xl">Real device photos + click any phone to see full reference specs &amp; shop condition details before visiting.</p>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-xl">Watch quick vertical shop reels to check real condition, inspect specs, then hold your unit at the counter.</p>
         </div>
         <div class="lg:col-span-4 flex lg:justify-end">
           <button data-goto="sell" class="px-4 py-2.5 rounded-xl bg-white text-[#0F172A] text-xs font-bold cursor-pointer">Sell your phone →</button>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 text-xs">
+      <!-- VERTICAL SHOP REELS CAROUSEL (Cashify Flash-Sale Reel Inspired!) -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] flex items-center gap-2">
+              <span class="inline-flex w-2.5 h-2.5 rounded-full bg-[#DC2626] animate-pulse"></span>
+              Shop Reels — Check Real Condition
+            </h2>
+            <p class="text-xs text-[#64748B]">Short vertical walkthroughs from Vapi shop owners before you visit the counter.</p>
+          </div>
+          <span class="text-[11px] font-semibold text-[#64748B]">Tap any reel to watch ↗</span>
+        </div>
+        <div id="usedReelsRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs pt-1 border-t border-[#E2E8F0]">
         <select id="usedBrandFilter" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold cursor-pointer">
           <option value="all">All brands</option><option value="Apple">Apple</option><option value="Samsung">Samsung</option><option value="OnePlus">OnePlus</option><option value="iQOO">iQOO</option><option value="Xiaomi">Xiaomi</option>
         </select>
@@ -489,6 +519,71 @@
         <button type="submit" class="w-full py-2.5 rounded-xl btn-blue text-xs font-bold cursor-pointer">Send Request to Shops</button>
         <div id="reqMsg" class="hidden text-center font-semibold text-[#047857]"></div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: VERTICAL 9:16 SHOP REEL VIEWER -->
+  <div id="reelModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-sm">
+    <div class="relative flex items-center gap-3 w-full max-w-lg justify-center">
+      <!-- Prev Reel -->
+      <button id="reelPrevBtn" type="button" aria-label="Previous reel" class="hidden sm:flex w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white items-center justify-center text-xl font-bold cursor-pointer shrink-0">‹</button>
+
+      <!-- 9:16 Phone Screen Player -->
+      <div class="relative w-full max-w-[360px] h-[640px] max-h-[90vh] rounded-3xl overflow-hidden bg-gradient-to-b from-[#0F172A] via-[#1E293B] to-[#020617] border border-white/15 shadow-2xl flex flex-col justify-between">
+        <!-- Top Story Bars + Header -->
+        <div class="relative z-20 p-3.5 space-y-2.5 bg-gradient-to-b from-black/70 to-transparent">
+          <div id="reelProgressBars" class="grid grid-cols-4 gap-1"></div>
+          <div class="flex items-center justify-between gap-2 text-white">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 rounded-full bg-[#1D4ED8] flex items-center justify-center text-xs font-extrabold shrink-0">S</div>
+              <div class="min-w-0 leading-tight">
+                <div id="reelShopName" class="text-xs font-extrabold truncate">Shop Name</div>
+                <div id="reelShopMeta" class="text-[10px] text-slate-300 truncate">Gunjan, Vapi • 4.8★</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="reelPlayPauseBtn" type="button" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-[11px] font-bold cursor-pointer">Pause</button>
+              <button id="closeReelModal" type="button" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-sm font-bold flex items-center justify-center cursor-pointer">×</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Stage: Simulated Multi-Angle Walkthrough -->
+        <div class="absolute inset-0 flex items-center justify-center p-6 pointer-events-none">
+          <div class="w-full h-full flex items-center justify-center">
+            <div class="bg-white/95 rounded-3xl p-4 shadow-2xl w-56 h-72 flex items-center justify-center">
+              <img id="reelImg" referrerpolicy="no-referrer" src="" alt="Phone reel" class="reel-stage-img max-h-full max-w-full object-contain" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Step Pill -->
+        <div class="relative z-20 px-4 text-center mt-auto mb-3 pointer-events-none">
+          <span id="reelStepPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/65 border border-white/20 text-[11px] font-bold text-white backdrop-blur-sm">Step 1/4 • Front Screen Check</span>
+        </div>
+
+        <!-- Bottom Overlay Info + CTAs -->
+        <div class="relative z-20 p-4 pt-6 space-y-3 bg-gradient-to-t from-black/90 via-black/75 to-transparent text-white">
+          <div class="flex items-end justify-between gap-2">
+            <div class="min-w-0">
+              <div id="reelTitle" class="text-base font-extrabold truncate">Apple iPhone 14</div>
+              <div id="reelCaption" class="text-[11px] text-slate-200 leading-snug line-clamp-2">Original screen, clean body, GST bill included.</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div id="reelPrice" class="text-lg font-extrabold tabular-nums">₹34,500</div>
+              <div class="text-[10px] text-[#6EE7B7] font-semibold">Shop-checked</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="reelSpecsBtn" type="button" class="py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold cursor-pointer">Full Specs</button>
+            <button id="reelHoldBtn" type="button" class="py-2.5 rounded-xl btn-blue text-xs font-extrabold cursor-pointer">Hold &amp; Inspect</button>
+          </div>
+          <div class="text-[10px] text-center text-slate-400">Preview reel • Real shop videos upload via B2B Shop Portal</div>
+        </div>
+      </div>
+
+      <!-- Next Reel -->
+      <button id="reelNextBtn" type="button" aria-label="Next reel" class="hidden sm:flex w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white items-center justify-center text-xl font-bold cursor-pointer shrink-0">›</button>
     </div>
   </div>
 
@@ -802,18 +897,121 @@
       }));
     }
 
-    // ==================== TAB 2: USED PHONES ====================
+    // ==================== TAB 2: USED PHONES + VERTICAL SHOP REELS ====================
+    const reelSteps = [
+      { label: '1/4 • Front Screen Check', tf: 'scale(1.0) translateY(0px)', note: 'Touch, display brightness & True Tone verified live.' },
+      { label: '2/4 • Back Glass & Cameras', tf: 'scale(1.18) translateY(-10px)', note: 'No lens dust or scratches • Camera focus tested.' },
+      { label: '3/4 • Frame & Edges Check', tf: 'scale(1.14) rotate(-4deg)', note: 'Corners & buttons inspected at the shop counter.' },
+      { label: '4/4 • Battery % & GST Bill', tf: 'scale(0.96) translateY(4px)', note: 'Original bill & ID matched before handover.' }
+    ];
+    let reelState = { idx: 0, step: 0, playing: true, timer: null };
+
+    function renderUsedReels() {
+      const row = document.getElementById('usedReelsRow');
+      if (!row) return;
+      const bgs = [
+        'from-[#0F172A] via-[#1E3A8A] to-[#0F172A]',
+        'from-[#111827] via-[#065F46] to-[#0F172A]',
+        'from-[#1E1B4B] via-[#1D4ED8] to-[#0F172A]',
+        'from-[#18181B] via-[#3F3F46] to-[#09090B]',
+        'from-[#450A0A] via-[#991B1B] to-[#0F172A]',
+        'from-[#2E1065] via-[#6D28D9] to-[#0F172A]'
+      ];
+      row.innerHTML = usedPhones.map((u, i) => {
+        const s = shops.find(sh => sh.id === u.shops[0]) || shops[0];
+        return `
+          <button data-reel-idx="${i}" type="button" class="reel-card shrink-0 w-44 sm:w-48 bg-gradient-to-b ${bgs[i % bgs.length]} text-left cursor-pointer group">
+            <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-10">
+              <span class="px-2 py-0.5 rounded-md bg-[#1D4ED8] text-white text-[10px] font-bold">Shop Reel</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-white/95 text-[#0F172A] text-[10px] font-bold">${s.rating}★</span>
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center px-5 pb-12 pt-8">
+              <div class="bg-white/95 rounded-2xl p-2.5 shadow-xl w-full h-44 flex items-center justify-center">
+                <img referrerpolicy="no-referrer" loading="lazy" src="${u.img}" alt="${u.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform" />
+              </div>
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center pb-10 z-10">
+              <span class="w-12 h-12 rounded-full bg-white/90 text-[#0F172A] shadow-xl flex items-center justify-center text-base pl-0.5 group-hover:scale-110 transition-transform">▶</span>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/90 via-black/70 to-transparent text-white space-y-0.5 z-10">
+              <div class="text-xs font-extrabold truncate">${u.name}</div>
+              <div class="text-[10px] text-slate-200 truncate">${u.shop} • ${zoneLabels[u.zone].split(',')[0]}</div>
+              <div class="flex items-center justify-between pt-0.5">
+                <span class="text-sm font-extrabold tabular-nums">${fmtINR(u.price)}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#FDE68A] text-[#78350F] font-bold">0:15</span>
+              </div>
+            </div>
+          </button>`;
+      }).join('');
+      row.querySelectorAll('[data-reel-idx]').forEach(b => b.addEventListener('click', () => openReel(Number(b.dataset.reelIdx))));
+    }
+
+    function openReel(idx) {
+      reelState.idx = (idx + usedPhones.length) % usedPhones.length;
+      reelState.step = 0;
+      reelState.playing = true;
+      document.getElementById('reelModal').classList.remove('hidden');
+      renderReelFrame();
+      startReelTimer();
+    }
+
+    function startReelTimer() {
+      if (reelState.timer) clearInterval(reelState.timer);
+      reelState.timer = setInterval(() => {
+        if (!reelState.playing) return;
+        reelState.step = (reelState.step + 1) % reelSteps.length;
+        renderReelFrame();
+      }, 3200);
+    }
+
+    function closeReel() {
+      if (reelState.timer) clearInterval(reelState.timer);
+      document.getElementById('reelModal').classList.add('hidden');
+    }
+
+    function renderReelFrame() {
+      const u = usedPhones[reelState.idx];
+      const s = shops.find(sh => sh.id === u.shops[0]) || shops[0];
+      const st = reelSteps[reelState.step];
+      document.getElementById('reelShopName').textContent = u.shop;
+      document.getElementById('reelShopMeta').textContent = `${zoneLabels[u.zone]} • ${s.rating}★`;
+      document.getElementById('reelTitle').textContent = u.name;
+      document.getElementById('reelCaption').textContent = `${st.note} ${u.spec}`;
+      document.getElementById('reelPrice').textContent = fmtINR(u.price);
+      document.getElementById('reelStepPill').textContent = st.label;
+      document.getElementById('reelPlayPauseBtn').textContent = reelState.playing ? 'Pause' : 'Play';
+      const img = document.getElementById('reelImg');
+      img.src = u.img;
+      img.alt = u.name;
+      img.style.transform = st.tf;
+      document.getElementById('reelProgressBars').innerHTML = reelSteps.map((_, i) => `
+        <div class="h-1 rounded-full bg-white/30 overflow-hidden">
+          <div class="h-full bg-white transition-all duration-300" style="width:${i <= reelState.step ? '100%' : '0%'};"></div>
+        </div>`).join('');
+      document.getElementById('reelSpecsBtn').onclick = () => { closeReel(); openDetail('used', u.id); };
+      document.getElementById('reelHoldBtn').onclick = () => {
+        closeReel();
+        createPass({ type: 'Used Phone Inspection Hold', item: `${u.name} (${u.spec})`, shop: u.shop, area: zoneLabels[u.zone], price: u.price, fee: 199 });
+      };
+    }
+
     function renderUsed() {
+      renderUsedReels();
       const list = usedPhones.filter(u =>
         (state.usedBrand === 'all' || u.brand === state.usedBrand) &&
         (state.usedPrice === 'all' || (state.usedPrice === '60000' ? u.price >= 35000 : u.price <= Number(state.usedPrice)))
       );
       document.getElementById('usedCountLabel').textContent = `${list.length} shop-listed used phone${list.length === 1 ? '' : 's'}`;
-      document.getElementById('usedGrid').innerHTML = list.map(u => `
+      document.getElementById('usedGrid').innerHTML = list.map(u => {
+        const rIdx = usedPhones.findIndex(x => x.id === u.id);
+        return `
         <article class="product-win p-3.5 flex flex-col gap-3">
-          <button data-uopen="${u.id}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-44 p-3 flex items-center justify-center cursor-pointer w-full">
-            <img referrerpolicy="no-referrer" loading="lazy" src="${u.img}" alt="${u.name}" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform" />
-          </button>
+          <div class="photo-stage rounded-xl border border-[#EEF2F6] h-44 p-3 flex items-center justify-center relative">
+            <button data-uopen="${u.id}" type="button" class="w-full h-full flex items-center justify-center cursor-pointer">
+              <img referrerpolicy="no-referrer" loading="lazy" src="${u.img}" alt="${u.name}" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform" />
+            </button>
+            <button data-reel-idx="${rIdx}" type="button" class="absolute bottom-2 right-2 px-2 py-1 rounded-full bg-[#0F172A]/85 hover:bg-[#1D4ED8] text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer">▶ Reel</button>
+          </div>
           <div class="flex flex-wrap gap-1.5">
             <span class="px-2 py-0.5 rounded-md bg-[#FEF3C7] text-[#B45309] text-[11px] font-bold">Used by shop</span>
             <span class="px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#047857] text-[11px] font-bold">${zoneLabels[u.zone].split(',')[0]}</span>
@@ -828,8 +1026,10 @@
             <div class="text-[11px] text-[#64748B]">Inspect at counter • +₹199 fee</div>
           </div>
           <button data-uopen="${u.id}" class="w-full py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Specs &amp; Hold Unit</button>
-        </article>`).join('');
+        </article>`;
+      }).join('');
       document.querySelectorAll('[data-uopen]').forEach(b => b.addEventListener('click', () => openDetail('used', b.dataset.uopen)));
+      document.querySelectorAll('#usedGrid [data-reel-idx]').forEach(b => b.addEventListener('click', () => openReel(Number(b.dataset.reelIdx))));
     }
 
     // ==================== TAB 3: SELL PHONE ====================
@@ -1015,6 +1215,11 @@
       document.getElementById('ordersModal').classList.remove('hidden');
     });
     document.getElementById('closeOrdersModal').addEventListener('click', () => document.getElementById('ordersModal').classList.add('hidden'));
+    document.getElementById('closeReelModal').addEventListener('click', closeReel);
+    document.getElementById('reelPrevBtn').addEventListener('click', () => openReel(reelState.idx - 1));
+    document.getElementById('reelNextBtn').addEventListener('click', () => openReel(reelState.idx + 1));
+    document.getElementById('reelPlayPauseBtn').addEventListener('click', () => { reelState.playing = !reelState.playing; renderReelFrame(); });
+    document.getElementById('reelModal').addEventListener('click', e => { if (e.target.id === 'reelModal') closeReel(); });
 
     // ==================== INIT ====================
     goTo('new');
