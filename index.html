@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalHub — Buy New, Refurbished, Sell Old, Repair &amp; Local Stores</title>
+  <meta name="description" content="Complete hyperlocal electronics marketplace prototype covering New Phones, Finder, Certified Refurbished, Sell Old Devices (10+ categories), Repair, and Verified Vapi Stores with fair anti-price-war matching." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F8FA;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #5B6779;
+      --border: #E2E8F0;
+      --border-soft: #EEF2F6;
+      --brand: #0D9488;
+      --brand-dark: #0F766E;
+      --brand-soft: #CCFBF1;
+      --brand-tint: #F0FDFA;
+      --success: #059669;
+      --warning: #D97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .hero-mesh {
+      background:
+        radial-gradient(640px 280px at 92% 8%, rgba(13, 148, 136, 0.14), transparent 60%),
+        radial-gradient(480px 260px at 6% 95%, rgba(15, 118, 110, 0.08), transparent 60%),
+        #FFFFFF;
+    }
+    .card-elevated {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card-hover { transition: all .18s ease; }
+    .card-hover:hover {
+      border-color: #99F6E4;
+      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(13, 148, 136, 0.16);
+      transform: translateY(-1px);
+    }
+    .btn-brand { background: var(--brand); color: #FFFFFF; transition: background .15s ease; }
+    .btn-brand:hover { background: var(--brand-dark); }
+    .btn-dark { background: #0F172A; color: #FFFFFF; transition: background .15s ease; }
+    .btn-dark:hover { background: #1E293B; }
+    .device-shadow {
+      box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.22), 0 12px 22px -12px rgba(15,23,42,0.42);
+    }
+    input[type="range"] { accent-color: #0D9488; }
+    select option { background: #FFFFFF; color: #0F172A; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen">
+
+  <!-- ===================================================== -->
+  <!-- STICKY HEADER (Replaces 8 overlapping Cashify menus)  -->
+  <!-- ===================================================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E2E8F0]">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6">
+      <!-- Top Row -->
+      <div class="h-16 flex items-center justify-between gap-2.5 sm:gap-4">
+        <!-- Brand -->
+        <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 shrink-0 cursor-pointer text-left">
+          <div class="w-9 h-9 rounded-xl bg-[#0D9488] text-white flex items-center justify-center shadow-sm">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+              <path d="M12.6 5.5 9.8 10h2.5l-.9 3.5L14.2 9h-2.5l.9-3.5z" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <div class="hidden sm:block leading-tight">
+            <div class="text-sm font-extrabold tracking-tight text-[#0F172A]">LocalHub</div>
+            <div class="text-[11px] font-medium text-[#64748B]">Vapi Electronics</div>
+          </div>
+        </button>
+
+        <!-- Unified Global Search (New, Refurbished, Sell, Repair!) -->
+        <div class="relative flex-1 max-w-2xl min-w-0">
+          <svg class="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="globalSearch" type="text" autocomplete="off"
+            placeholder="Search phone, laptop, repair, or sell old device..."
+            class="w-full h-10 pl-10 pr-4 rounded-xl bg-[#F1F5F9] border border-transparent focus:bg-white focus:border-[#0D9488] focus:ring-2 focus:ring-[#0D9488]/15 focus:outline-none text-xs sm:text-sm text-[#0F172A] placeholder:text-[#64748B] transition-all" />
+          <div id="searchDropdown" class="hidden absolute left-0 right-0 top-12 bg-white border border-[#E2E8F0] rounded-2xl shadow-2xl overflow-hidden z-50 max-h-96 overflow-y-auto"></div>
+        </div>
+
+        <!-- Location + Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <label class="hidden md:flex items-center gap-1.5 h-9 px-3 rounded-xl border border-[#E2E8F0] bg-white hover:border-[#0D9488] cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-[#0D9488] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <select id="zoneSelect" class="bg-transparent text-xs font-semibold text-[#0F172A] focus:outline-none cursor-pointer">
+              <option value="gunjan">Gunjan, Vapi</option>
+              <option value="chala">Chala, Vapi</option>
+              <option value="gidc">GIDC, Vapi</option>
+            </select>
+          </label>
+          <button id="pitchToggleBtn" type="button" title="Toggle shopkeeper fairness pitch hints"
+            class="h-9 px-2.5 sm:px-3 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold text-[#0F172A] flex items-center gap-1.5 cursor-pointer hover:border-[#0D9488]">
+            <span id="pitchDot" class="w-2 h-2 rounded-full bg-[#059669]"></span>
+            <span class="hidden sm:inline">Pitch</span>
+          </button>
+          <button id="openHoldsBtn" type="button"
+            class="h-9 px-3 sm:px-3.5 rounded-xl btn-brand text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm">
+            <span>Holds (<span id="holdsCount">0</span>)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean 6-Segment Nav (All Cashify segments, ZERO duplicate dropdowns!) -->
+      <div class="flex items-center justify-between gap-3 py-2 border-t border-[#F1F5F9] overflow-x-auto no-scrollbar">
+        <nav class="flex items-center gap-1 shrink-0" role="tablist">
+          <button data-nav="home" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Home</button>
+          <button data-nav="finder" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Find New</button>
+          <button data-nav="refurb" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Refurbished</button>
+          <button data-nav="sell" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Sell Old</button>
+          <button data-nav="repair" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Repair &amp; B2B</button>
+          <button data-nav="stores" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Stores</button>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <label class="md:hidden px-2.5 py-1 rounded-lg bg-[#F0FDFA] border border-[#99F6E4] text-xs font-semibold text-[#0F766E]">
+            <select id="zoneSelectMobile" class="bg-transparent focus:outline-none">
+              <option value="gunjan">Gunjan</option>
+              <option value="chala">Chala</option>
+              <option value="gidc">GIDC</option>
+            </select>
+          </label>
+          <span class="hidden lg:inline-flex items-center gap-1.5 text-xs text-[#64748B]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#059669]"></span>
+            6 verified Vapi stores • Fair rotation ON
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-5 sm:py-7 space-y-7">
+
+    <!-- Fairness Pitch Banner -->
+    <div id="pitchBanner" class="rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="text-[#115E59] leading-relaxed">
+        <strong class="text-[#0F766E]">All Cashify Segments, Half the Clicks + Fair to Local Shops:</strong>
+        Buy New, Refurbished, Sell Old (10 categories), Repair &amp; Local Stores — ranked by <span class="font-semibold">your area, live stock, rating &amp; rotation</span> (no public price-war table).
+      </div>
+      <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#99F6E4] text-[11px] font-semibold text-[#0F766E]">Demo Data</span>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- TAB 1: HOME (Complete Ecosystem Landing)              -->
+    <!-- ===================================================== -->
+    <main id="view-home" class="view-panel space-y-9">
+
+      <!-- Split Action Hero -->
+      <section class="hero-mesh card-elevated rounded-3xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="space-y-2.5">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0FDFA] border border-[#99F6E4] text-xs font-semibold text-[#0F766E]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0D9488]"></span>
+              Live Local Marketplace • <span class="zone-label">Gunjan, Vapi</span>
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] leading-[1.14]">
+              Buy new, refurbished, sell or repair —
+              <span class="text-[#0D9488]">from trusted shops near you.</span>
+            </h1>
+            <p class="text-sm text-[#5B6779] max-w-xl leading-relaxed">
+              Every electronics need in one clean place. Check real shelf stock today, compare private dealer bids with reliability scores, or book a verified local technician in 3 clicks.
+            </p>
+          </div>
+
+          <!-- 4 Clean Primary Action Cards (replaces 17 messy boxes) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button data-goto="finder" type="button" class="text-left p-3.5 rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#0D9488] hover:shadow-md transition-all cursor-pointer space-y-2">
+              <div class="w-9 h-9 rounded-xl bg-[#CCFBF1] text-[#0F766E] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-[#0F172A]">Buy New</div>
+                <div class="text-[11px] text-[#64748B]">Exact live stock</div>
+              </div>
+            </button>
+            <button data-goto="refurb" type="button" class="text-left p-3.5 rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#0D9488] hover:shadow-md transition-all cursor-pointer space-y-2">
+              <div class="w-9 h-9 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-[#0F172A]">Refurbished</div>
+                <div class="text-[11px] text-[#64748B]">Phones &amp; laptops</div>
+              </div>
+            </button>
+            <button data-goto="sell" type="button" class="text-left p-3.5 rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#0D9488] hover:shadow-md transition-all cursor-pointer space-y-2">
+              <div class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-[#0F172A]">Sell Old</div>
+                <div class="text-[11px] text-[#64748B]">10 categories</div>
+              </div>
+            </button>
+            <button data-goto="repair" type="button" class="text-left p-3.5 rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#0D9488] hover:shadow-md transition-all cursor-pointer space-y-2">
+              <div class="w-9 h-9 rounded-xl bg-[#F3E8FF] text-[#7E22CE] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-[#0F172A]">Repair</div>
+                <div class="text-[11px] text-[#64748B]">Trusted local labs</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Live Utility Panel -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-white border border-[#E2E8F0] shadow-lg shadow-slate-900/5 p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-[#0F172A]">Live Shelf Check • <span class="zone-short">Gunjan</span></div>
+                <div class="text-[11px] text-[#64748B]">Tap to lock a unit with VR-XXXX code</div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-[11px] font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span> Live
+              </span>
+            </div>
+            <div id="heroSnapshotList" class="space-y-2"></div>
+            <div class="pt-2 border-t border-[#F1F5F9] flex items-center justify-between text-[11px] text-[#64748B]">
+              <span>Variant missing nearby?</span>
+              <button data-goto="repair" data-scroll-req="1" type="button" class="font-bold text-[#0D9488] hover:underline cursor-pointer">Request from all stores →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sell Your Old Device (Unified 8-tile clean row matching Cashify breadth) -->
+      <section class="space-y-3.5">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Sell Your Old Device</h2>
+            <p class="text-xs text-[#64748B]">One click into private verified dealer quotes — no spam, no bait cuts.</p>
+          </div>
+          <button data-goto="sell" type="button" class="text-xs font-bold text-[#0D9488] hover:underline cursor-pointer">See all 10 categories →</button>
+        </div>
+        <div id="homeSellRow" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"></div>
+      </section>
+
+      <!-- Buy Refurbished Devices Preview (Phones + Laptops + More) -->
+      <section class="space-y-3.5">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Buy Certified Refurbished</h2>
+            <p class="text-xs text-[#64748B]">32-point checked devices held locally — inspect battery &amp; screen before paying.</p>
+          </div>
+          <button data-goto="refurb" type="button" class="text-xs font-bold text-[#0D9488] hover:underline cursor-pointer">View all refurbished →</button>
+        </div>
+        <div id="homeRefurbPhones" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+      </section>
+
+      <!-- Hot Deals (Clean 4-card row matching Cashify Image 3) -->
+      <section class="space-y-3.5">
+        <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Featured Offers &amp; Programs</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <button data-goto="sell" class="text-left rounded-2xl p-5 bg-gradient-to-br from-[#FEF2F2] to-[#FFFFFF] border border-[#FECACA] card-hover cursor-pointer space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#B91C1C]">Buyback</span>
+            <div class="text-base font-extrabold text-[#0F172A]">Extra Exchange Value</div>
+            <div class="text-xs text-[#64748B]">Up to ₹5,000 bonus when upgrading locally →</div>
+          </button>
+          <button data-goto="finder" class="text-left rounded-2xl p-5 bg-gradient-to-br from-[#F0FDFA] to-[#FFFFFF] border border-[#99F6E4] card-hover cursor-pointer space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">New Launch</span>
+            <div class="text-base font-extrabold text-[#0F172A]">0% EMI &amp; Free Perks</div>
+            <div class="text-xs text-[#64748B]">Tempered glass, cover &amp; Bajaj/HDFC EMI →</div>
+          </button>
+          <button data-goto="refurb" class="text-left rounded-2xl p-5 bg-gradient-to-br from-[#EFF6FF] to-[#FFFFFF] border border-[#BFDBFE] card-hover cursor-pointer space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">Refurbished</span>
+            <div class="text-base font-extrabold text-[#0F172A]">6-Month Local Warranty</div>
+            <div class="text-xs text-[#64748B]">Certified phones &amp; laptops with GST bill →</div>
+          </button>
+          <button data-goto="repair" class="text-left rounded-2xl p-5 bg-gradient-to-br from-[#FFFBEB] to-[#FFFFFF] border border-[#FDE68A] card-hover cursor-pointer space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">Repair</span>
+            <div class="text-base font-extrabold text-[#0F172A]">Same-Day Screen Fix</div>
+            <div class="text-xs text-[#64748B]">OEM-grade parts from verified Vapi labs →</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Verified Local Stores Preview (Matches Cashify Image 2 — upgraded for multi-vendor!) -->
+      <section class="space-y-3.5">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Verified Stores in <span class="zone-label">Gunjan, Vapi</span></h2>
+            <p class="text-xs text-[#64748B]">Neighborhood-first visibility — supporting independent retailers fairly.</p>
+          </div>
+          <button data-goto="stores" type="button" class="text-xs font-bold text-[#0D9488] hover:underline cursor-pointer">Browse all stores &amp; pincode →</button>
+        </div>
+        <div id="homeStoresRow" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+      </section>
+
+      <!-- High-Contrast Dark Trust & Reviews Band (Inspired by Cashify Images 2 & 14) -->
+      <section class="rounded-3xl bg-[#0F172A] text-white p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="space-y-1.5 max-w-lg">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#2DD4BF]">Hyperlocal Trust Blueprint (Pilot Targets)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold leading-tight">Built so buyers feel safe and local shops keep their margin.</h2>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="rounded-2xl bg-white/5 border border-white/10 px-4 py-3">
+              <div class="text-xl font-extrabold text-[#2DD4BF]">90%+</div>
+              <div class="text-[11px] text-slate-300">Target stock accuracy</div>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 px-4 py-3">
+              <div class="text-xl font-extrabold text-[#2DD4BF]">&lt;10m</div>
+              <div class="text-[11px] text-slate-300">Stock confirmation SLA</div>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 px-4 py-3 col-span-2 sm:col-span-1">
+              <div class="text-xl font-extrabold text-[#2DD4BF]">4.8★</div>
+              <div class="text-[11px] text-slate-300">Demo store avg rating</div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="rounded-2xl bg-white text-[#0F172A] p-4 space-y-2">
+            <div class="text-xs font-bold text-[#D97706]">★★★★★</div>
+            <p class="text-xs text-[#334155] leading-relaxed">“Didn’t have to visit 5 shops in Gunjan. Checked iQOO 15 live stock, locked pickup code, verified sealed box &amp; got GST bill in 20 minutes.”</p>
+            <div class="text-[11px] font-bold text-[#64748B]">Rohan P. • Sample Buyer Story</div>
+          </div>
+          <div class="rounded-2xl bg-white text-[#0F172A] p-4 space-y-2">
+            <div class="text-xs font-bold text-[#D97706]">★★★★★</div>
+            <p class="text-xs text-[#334155] leading-relaxed">“The dealer Price Reliability Score saved me from a fake high quote. Got instant UPI payout right after a quick 5-minute check.”</p>
+            <div class="text-[11px] font-bold text-[#64748B]">Sneha M. • Sample Seller Story</div>
+          </div>
+          <div class="rounded-2xl bg-white text-[#0F172A] p-4 space-y-2">
+            <div class="text-xs font-bold text-[#D97706]">★★★★★</div>
+            <p class="text-xs text-[#334155] leading-relaxed">“No ugly price war against neighboring shops. Customers come with confirmed pickup codes — we compete on service, not cutting profit.”</p>
+            <div class="text-[11px] font-bold text-[#64748B]">Local Retailer • Sample Partner Story</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabbed FAQs (Matches Cashify Image 4 — Buying | Selling | Repair & Stores) -->
+      <section class="card-elevated rounded-3xl p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Frequently Asked Questions</h2>
+          <div class="flex gap-1.5 text-xs">
+            <button data-faq="buy" class="faq-tab px-3 py-1.5 rounded-lg font-semibold cursor-pointer">Buying</button>
+            <button data-faq="sell" class="faq-tab px-3 py-1.5 rounded-lg font-semibold cursor-pointer">Selling</button>
+            <button data-faq="repair" class="faq-tab px-3 py-1.5 rounded-lg font-semibold cursor-pointer">Repair &amp; Stores</button>
+          </div>
+        </div>
+        <div id="faqList" class="divide-y divide-[#EEF2F6]"></div>
+      </section>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- TAB 2: FIND NEW PHONE (Full Finder + Detail View)     -->
+    <!-- ===================================================== -->
+    <main id="view-finder" class="view-panel hidden space-y-6">
+      <!-- Finder List View -->
+      <div id="finderSection" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left: Multi-Facet Phone Finder (Upgraded Cashify Image 15!) -->
+          <div class="lg:col-span-9 space-y-5">
+            <div class="card-elevated rounded-3xl p-5 sm:p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">Find New Phone Near You</h1>
+                  <p class="text-xs text-[#64748B]">Filter by budget, brand &amp; usage — see real shelf stock in Vapi instantly (3 clicks, no redirects).</p>
+                </div>
+                <button id="resetFinderBtn" type="button" class="text-xs font-semibold text-[#0D9488] hover:underline cursor-pointer">Reset filters</button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2 border-t border-[#F1F5F9]">
+                <!-- Budget Slider + Quick Chips -->
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-[#0F172A]">Max Budget</span>
+                    <span id="budgetReadout" class="font-extrabold text-[#0D9488] tabular-nums">₹1,20,000+</span>
+                  </div>
+                  <input id="budgetSlider" type="range" min="10000" max="120000" step="5000" value="120000" class="w-full" />
+                  <div class="flex flex-wrap gap-1.5 text-[11px]">
+                    <button data-budget="20000" class="budget-chip px-2.5 py-1 rounded-lg border font-semibold cursor-pointer">Below ₹20k</button>
+                    <button data-budget="35000" class="budget-chip px-2.5 py-1 rounded-lg border font-semibold cursor-pointer">Below ₹35k</button>
+                    <button data-budget="70000" class="budget-chip px-2.5 py-1 rounded-lg border font-semibold cursor-pointer">Below ₹70k</button>
+                    <button data-budget="120000" class="budget-chip px-2.5 py-1 rounded-lg border font-semibold cursor-pointer">All Prices</button>
+                  </div>
+                </div>
+
+                <!-- Brand Grid -->
+                <div class="space-y-2.5">
+                  <div class="text-xs font-bold text-[#0F172A]">Brand</div>
+                  <div id="finderBrandGrid" class="flex flex-wrap gap-1.5 text-xs"></div>
+                </div>
+
+                <!-- Usage Chips -->
+                <div class="space-y-2.5">
+                  <div class="text-xs font-bold text-[#0F172A]">Best For (Usage)</div>
+                  <div id="finderUsageGrid" class="flex flex-wrap gap-1.5 text-xs"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Priority Chips (Anti-price-war!) -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="finderCountLabel" class="text-xs font-bold text-[#475569]">Showing 8 models</div>
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
+                <button data-priority="fair" class="priority-btn px-3 py-1 rounded-full border font-semibold cursor-pointer whitespace-nowrap">Best Fair Match</button>
+                <button data-priority="nearest" class="priority-btn px-3 py-1 rounded-full border font-semibold cursor-pointer whitespace-nowrap">Nearest</button>
+                <button data-priority="delivery" class="priority-btn px-3 py-1 rounded-full border font-semibold cursor-pointer whitespace-nowrap">Same-Day</button>
+                <button data-priority="exchange" class="priority-btn px-3 py-1 rounded-full border font-semibold cursor-pointer whitespace-nowrap">Exchange</button>
+                <button data-priority="emi" class="priority-btn px-3 py-1 rounded-full border font-semibold cursor-pointer whitespace-nowrap">0% EMI</button>
+              </div>
+            </div>
+
+            <!-- Filtered Grid -->
+            <div id="finderGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+
+          <!-- Right Sidebar: New Arrivals (Matches Cashify Image 15 right rail!) -->
+          <aside class="lg:col-span-3 card-elevated rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-[#0F172A]">New Launches</span>
+              <span class="px-2 py-0.5 rounded bg-[#0F172A] text-white text-[10px] font-bold">NEW</span>
+            </div>
+            <div id="newLaunchesRail" class="space-y-2.5"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Exact Model Detail & Fair Matches View -->
+      <div id="modelDetailSection" class="hidden space-y-5">
+        <button id="backToFinderBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:border-[#0D9488] cursor-pointer">
+          ← Back to phone finder
+        </button>
+
+        <div class="card-elevated rounded-3xl p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-3 flex items-center justify-center">
+            <div id="detailDeviceArt" class="w-full max-w-[190px] aspect-[4/5] rounded-2xl bg-[#F8FAFC] border border-[#EEF2F6] flex items-center justify-center p-4"></div>
+          </div>
+          <div class="md:col-span-9 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="detailBrand" class="text-xs font-bold uppercase tracking-wider text-[#0D9488]"></span>
+                  <span id="detailStockPill" class="text-xs font-semibold px-2.5 py-0.5 rounded-full border"></span>
+                </div>
+                <h1 id="detailName" class="text-2xl sm:text-3xl font-extrabold text-[#0F172A]"></h1>
+                <p id="detailSpecs" class="text-xs sm:text-sm text-[#64748B]"></p>
+              </div>
+              <div class="sm:text-right shrink-0">
+                <div class="text-[11px] font-medium uppercase tracking-wide text-[#64748B]">Standard Market Price</div>
+                <div id="detailPrice" class="text-2xl sm:text-3xl font-extrabold tabular-nums text-[#0F172A]"></div>
+                <div class="text-[11px] text-[#059669] font-semibold">MOP-safe • Same baseline</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#EEF2F6]">
+              <div class="space-y-1.5">
+                <div class="text-xs font-semibold text-[#64748B]">RAM / Storage</div>
+                <div id="detailVariants" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-xs font-semibold text-[#64748B]">Finish / Color</div>
+                <div id="detailColors" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-xs font-semibold text-[#64748B]">Fulfillment</div>
+                <div class="flex gap-1.5">
+                  <button data-fulfill="pickup" class="fulfill-btn flex-1 px-2.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer">Pickup</button>
+                  <button data-fulfill="delivery" class="fulfill-btn flex-1 px-2.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer">Same-Day</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#0F172A]">Fairly Matched Stores in Vapi</h2>
+            <p class="text-xs text-[#64748B]">Ranked by area, stock freshness, service &amp; fair rotation — never cheapest undercutting.</p>
+          </div>
+          <button id="rotateCustomerBtn" type="button" class="pitch-only px-3.5 py-2 rounded-xl bg-[#F0FDFA] border border-[#0D9488] text-xs font-bold text-[#0F766E] hover:bg-[#CCFBF1] cursor-pointer">
+            ↻ Simulate Next Customer (Fair Rotation)
+          </button>
+        </div>
+        <div id="rotationNote" class="hidden rounded-2xl bg-[#ECFDF5] border border-[#6EE7B7] px-4 py-2.5 text-xs font-medium text-[#065F46]"></div>
+        <div id="matchedShopsList" class="space-y-3.5"></div>
+      </div>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- TAB 3: CERTIFIED REFURBISHED (Phones/Laptops/Tabs/etc)-->
+    <!-- ===================================================== -->
+    <main id="view-refurb" class="view-panel hidden space-y-5">
+      <div class="hero-mesh card-elevated rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-xl">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold">32-Point Tested • Local Inspection</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">Certified Refurbished Devices</h2>
+          <p class="text-xs sm:text-sm text-[#64748B]">Phones, laptops, tablets &amp; smartwatches stocked at verified Vapi shops. Hold any unit, test it live, pay only if satisfied.</p>
+        </div>
+        <div id="refurbCatPills" class="flex flex-wrap gap-1.5 text-xs"></div>
+      </div>
+      <div id="refurbGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- TAB 4: SELL OLD (10 Categories + Top Table + Bids)    -->
+    <!-- ===================================================== -->
+    <main id="view-sell" class="view-panel hidden space-y-7">
+      <!-- Unified Sell Hero (Matches Cashify Images 11 + 12, cleaner!) -->
+      <section class="hero-mesh card-elevated rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] text-xs font-bold">Private Local Bidding • 10 Categories</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Sell your old gadget for instant verified payout</h1>
+            <p class="text-xs sm:text-sm text-[#64748B]">Select category &amp; condition → get private bids from GST-verified local dealers ranked by <strong class="text-[#0F172A]">Price Reliability Score</strong>.</p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-semibold text-[#0F172A] shrink-0">
+            <div class="rounded-xl bg-[#F0FDFA] border border-[#99F6E4] px-3 py-2">1. Check Quote</div>
+            <div class="rounded-xl bg-[#F0FDFA] border border-[#99F6E4] px-3 py-2">2. Pick Dealer</div>
+            <div class="rounded-xl bg-[#F0FDFA] border border-[#99F6E4] px-3 py-2">3. Instant Pay</div>
+          </div>
+        </div>
+
+        <!-- Unified 10-Category Switcher (Replaces duplicate Cashify menus!) -->
+        <div id="sellCatPills" class="flex flex-wrap gap-2 text-xs"></div>
+      </section>
+
+      <!-- Live Estimator -->
+      <section class="card-elevated rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-[#0F172A]">Instant Private Valuation — <span id="sellCatLabel" class="text-[#0D9488]">Phone</span></h2>
+          <span class="text-xs text-[#64748B]">Free to accept or decline at inspection</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+          <label class="space-y-1.5 block">
+            <span class="font-semibold text-[#475569]">Device Model</span>
+            <select id="sellModel" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0D9488] px-3 text-sm font-medium text-[#0F172A]"></select>
+          </label>
+          <label class="space-y-1.5 block">
+            <span class="font-semibold text-[#475569]">Working / Battery Health</span>
+            <select id="sellBattery" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0D9488] px-3 text-sm font-medium text-[#0F172A]">
+              <option value="good">Great (85%+ / smooth)</option>
+              <option value="mid">Average (75–84%)</option>
+              <option value="low">Weak (needs service)</option>
+            </select>
+          </label>
+          <label class="space-y-1.5 block">
+            <span class="font-semibold text-[#475569]">Physical Condition</span>
+            <select id="sellCondition" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0D9488] px-3 text-sm font-medium text-[#0F172A]">
+              <option value="flawless">Flawless (No scratches)</option>
+              <option value="minor">Minor normal wear</option>
+              <option value="crack">Cracked glass / dent</option>
+            </select>
+          </label>
+          <label class="space-y-1.5 block">
+            <span class="font-semibold text-[#475569]">Original Box &amp; Bill</span>
+            <select id="sellBill" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0D9488] px-3 text-sm font-medium text-[#0F172A]">
+              <option value="yes">Yes, bill available</option>
+              <option value="no">No bill available</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="calcBidsBtn" type="button" class="px-6 py-2.5 rounded-xl btn-brand text-xs sm:text-sm font-bold cursor-pointer">
+          Get Private Dealer Offers →
+        </button>
+
+        <div id="sellBidsSection" class="space-y-3 pt-2 border-t border-[#EEF2F6]"></div>
+      </section>
+
+      <!-- Top Selling Price List Table (Matches Cashify Image 13 — 1-click Sell Now!) -->
+      <section class="card-elevated rounded-3xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-[#EEF2F6] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-[#0F172A]">Popular Resale Price Guide (Phones)</h2>
+            <p class="text-xs text-[#64748B]">Click “Sell Now” to jump straight into private dealer offers.</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[#F8FAFC] text-[#64748B] border-b border-[#EEF2F6]">
+              <tr>
+                <th class="px-5 py-3 font-semibold">Device</th>
+                <th class="px-5 py-3 font-semibold">Est. Up To</th>
+                <th class="px-5 py-3 font-semibold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="topSellTableBody" class="divide-y divide-[#EEF2F6]"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Why Us 6-item Trust Grid (Matches Cashify Image 12!) -->
+      <section class="rounded-3xl bg-[#F0FDFA] border border-[#99F6E4] p-5 sm:p-7 space-y-4">
+        <h2 class="text-lg font-extrabold text-[#0F172A]">Why Sell Locally on LocalHub?</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+          <div><strong class="text-[#0F172A] block mb-0.5">Competing Private Bids</strong>4+ verified dealers quote privately — higher fairness than one fixed algorithm.</div>
+          <div><strong class="text-[#0F172A] block mb-0.5">Price Reliability Score</strong>Dealers who routinely deduct unfair amounts after visits get flagged automatically.</div>
+          <div><strong class="text-[#0F172A] block mb-0.5">Instant UPI / Cash Payout</strong>Get paid on the spot at store drop-off or doorstep inspection.</div>
+          <div><strong class="text-[#0F172A] block mb-0.5">Free Factory Data Wipe</strong>Guided reset before handover so your personal data stays 100% safe.</div>
+          <div><strong class="text-[#0F172A] block mb-0.5">Valid Sale Receipt</strong>Proper digital invoice protecting both buyer and seller.</div>
+          <div><strong class="text-[#0F172A] block mb-0.5">Zero Obligation</strong>Not happy with revised offer? Walk away anytime for free.</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- TAB 5: REPAIR, REQUEST MODEL, RECYCLE & B2B           -->
+    <!-- ===================================================== -->
+    <main id="view-repair" class="view-panel hidden space-y-6">
+      <!-- Interactive Repair Booking Flow (3 clicks!) -->
+      <section class="card-elevated rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#F3E8FF] text-[#7E22CE] text-xs font-bold">Phase 2 Ready • Interactive Demo</span>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">Book Trusted Device Repair Nearby</h1>
+          <p class="text-xs sm:text-sm text-[#64748B]">Pick device &amp; issue → see upfront estimate &amp; verified Vapi repair labs with warranty.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-[#475569]">1. Device Type</div>
+            <div id="repairDevicePills" class="flex flex-wrap gap-2 text-xs"></div>
+          </div>
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-[#475569]">2. What needs fixing?</div>
+            <div id="repairIssuePills" class="flex flex-wrap gap-2 text-xs"></div>
+          </div>
+        </div>
+
+        <div id="repairLabsList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2 border-t border-[#EEF2F6]"></div>
+      </section>
+
+      <!-- Request Any Phone / Variant -->
+      <section id="requestPhoneSection" class="card-elevated rounded-3xl p-5 sm:p-7 space-y-4">
+        <div class="space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E] text-xs font-bold">Zero Dead Ends</span>
+          <h2 class="text-lg font-extrabold text-[#0F172A]">Request Any Unavailable Model / Variant</h2>
+          <p class="text-xs text-[#64748B]">Submit once — verified Vapi stores who can source it today reply privately within ~10 minutes.</p>
+        </div>
+        <form id="requestForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <input id="reqModel" type="text" required placeholder="e.g. Pixel 9 Pro • 256GB • Obsidian"
+            class="h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0D9488] px-3.5 text-sm text-[#0F172A] focus:outline-none" />
+          <select id="reqArea" class="h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0D9488] px-3 text-sm text-[#0F172A]">
+            <option>Gunjan, Vapi</option><option>Chala, Vapi</option><option>GIDC, Vapi</option><option>Anywhere in Vapi</option>
+          </select>
+          <input id="reqNotes" type="text" placeholder="Optional: GST bill, 0% EMI, exchange device..."
+            class="sm:col-span-2 h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0D9488] px-3.5 text-sm text-[#0F172A] focus:outline-none" />
+          <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-5 py-2.5 rounded-xl btn-brand text-xs font-bold cursor-pointer">Send Request to Verified Shops</button>
+            <span id="reqConfirmation" class="text-xs font-semibold text-[#059669]"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Recycle & B2B Spare Parts Hub -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card-elevated rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold text-[#0F172A]">Safe E-Waste Recycling</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-[11px] font-bold">Eco Drop-Off</span>
+          </div>
+          <p class="text-xs text-[#64748B] leading-relaxed">Dead phones, old batteries, chargers &amp; broken laptops? Drop them safely at partner Vapi recycling points instead of landfills.</p>
+        </div>
+        <div class="card-elevated rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold text-[#0F172A]">B2B Spare Parts Hub</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#F1F5F9] text-[#475569] text-[11px] font-bold">Phase 3 Portal</span>
+          </div>
+          <p class="text-xs text-[#64748B] leading-relaxed">Connects Vapi wholesale distributors with technicians in Daman, Silvassa &amp; Valsad for displays, batteries &amp; flex parts (uses your existing B2B workflow).</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- TAB 6: STORES DIRECTORY (Matches Cashify Image 2!)    -->
+    <!-- ===================================================== -->
+    <main id="view-stores" class="view-panel hidden space-y-5">
+      <div class="card-elevated rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">Verified Partner Stores in Vapi</h1>
+          <p class="text-xs sm:text-sm text-[#64748B]">Search by pincode or area — discover independent mobile shops near you.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <input id="pincodeInput" type="text" placeholder="Area or pincode (e.g. 396195)"
+            class="h-10 px-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0D9488] text-xs font-medium text-[#0F172A] focus:outline-none w-56" />
+          <div id="storeAreaFilters" class="flex gap-1 text-xs"></div>
+        </div>
+      </div>
+
+      <div id="storesDirectoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="pt-5 pb-8 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
+      <div><strong class="text-[#0F172A]">LocalHub</strong> — Complete Hyperlocal Electronics Marketplace Prototype (Vapi, Gujarat)</div>
+      <div>Illustrative demo shops, devices &amp; pricing • Designed for customer validation &amp; merchant demos</div>
+    </footer>
+  </div>
+
+  <!-- MODAL: PICKUP / INSPECTION / REPAIR PASS -->
+  <div id="passModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+    <div class="bg-white border border-[#E2E8F0] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div id="modalBadge" class="text-xs font-bold text-[#059669]">Confirmed</div>
+          <h3 id="modalTitle" class="text-lg font-extrabold text-[#0F172A]">Pass Ready</h3>
+        </div>
+        <button id="closePassModal" type="button" class="px-2.5 py-1 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#64748B] cursor-pointer">Close</button>
+      </div>
+      <div class="rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] p-4 text-center space-y-1">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-[#0F766E]">Unique Verification Code</div>
+        <div id="modalCode" class="text-3xl font-mono font-extrabold tracking-widest text-[#0F172A]">VR-4829</div>
+        <div class="text-xs text-[#115E59]">Valid for <span id="modalTimer" class="font-mono font-bold text-[#0F172A]">01:59:59</span></div>
+      </div>
+      <div id="modalDetails" class="space-y-2 text-xs"></div>
+      <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-semibold text-[#334155]">
+        <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] py-2">GST Invoice</div>
+        <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] py-2">IMEI / Check</div>
+        <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] py-2">Pay at Store</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 1-TO-1 PRIVATE QUOTE -->
+  <div id="privateQuoteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+    <div class="bg-white border border-[#E2E8F0] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="text-xs font-bold text-[#0D9488]">1-to-1 Private Offer</div>
+          <h3 id="pqShopName" class="text-base font-extrabold text-[#0F172A]"></h3>
+        </div>
+        <button id="closePqModal" type="button" class="px-2.5 py-1 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#64748B] cursor-pointer">Close</button>
+      </div>
+      <p class="text-xs text-[#64748B]">Strictly private between you and this store — competitors never see this quote.</p>
+      <div id="pqItemSummary" class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 text-xs font-semibold text-[#0F172A]"></div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <label class="flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 cursor-pointer"><input type="checkbox" checked class="accent-[#0D9488]" /> Exchange bonus</label>
+        <label class="flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 cursor-pointer"><input type="checkbox" checked class="accent-[#0D9488]" /> Card/EMI cashback</label>
+        <label class="flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 cursor-pointer"><input type="checkbox" class="accent-[#0D9488]" /> Accessories</label>
+      </div>
+      <button id="sendPqBtn" type="button" class="w-full py-2.5 rounded-xl btn-brand text-xs font-bold cursor-pointer">Send Private Offer Request</button>
+      <div id="pqDoneMsg" class="hidden text-xs font-semibold text-[#059669] text-center"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ACTIVE HOLDS -->
+  <div id="holdsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+    <div class="bg-white border border-[#E2E8F0] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#0F172A]">My Active Holds &amp; Bookings</h3>
+        <button id="closeHoldsModal" type="button" class="px-2.5 py-1 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#64748B] cursor-pointer">Close</button>
+      </div>
+      <div id="holdsList" class="space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA ====================
+    const zoneLabels = { gunjan: 'Gunjan, Vapi', chala: 'Chala, Vapi', gidc: 'GIDC, Vapi' };
+
+    const shops = [
+      { id: 's1', name: 'Gunjan Mobile Hub', zone: 'gunjan', pin: '396195', addr: 'Shop 4, Gunjan Chokdi, Vapi', hours: '10:00 AM – 9:30 PM', dist: { gunjan: '0.7 km', chala: '2.9 km', gidc: '3.6 km' }, rating: 4.8, reviews: 312, replyMins: 4, confirmed: '5m ago', accuracy: '98%', sameDay: true, exchange: true, emi: true, services: ['New Phones', 'Used', 'Buyback'], perks: ['Free Tempered Glass', '0% Bajaj EMI', 'Instant Exchange Bonus'], fairNote: 'High stock accuracy & fast reply' },
+      { id: 's2', name: 'Shreeji Telecom', zone: 'gunjan', pin: '396195', addr: 'Opp. Gunjan Garden, Vapi', hours: '10:30 AM – 9:00 PM', dist: { gunjan: '1.1 km', chala: '3.1 km', gidc: '3.3 km' }, rating: 4.7, reviews: 184, replyMins: 6, confirmed: '11m ago', accuracy: '96%', sameDay: true, exchange: true, emi: false, services: ['New Phones', 'Used', 'Repair'], perks: ['Free Back Cover + Glass', 'Live Demo Ready', 'Same-Day Delivery'], fairNote: 'Eligible in local rotation slot' },
+      { id: 's3', name: 'Chala Tech Gallery', zone: 'chala', pin: '396191', addr: 'Main Chala-Daman Rd, Vapi', hours: '10:00 AM – 10:00 PM', dist: { gunjan: '2.7 km', chala: '0.6 km', gidc: '4.1 km' }, rating: 4.9, reviews: 428, replyMins: 3, confirmed: '4m ago', accuracy: '99%', sameDay: true, exchange: true, emi: true, services: ['New Phones', 'Refurbished', 'Buyback'], perks: ['Authorized Brand Care', '0% HDFC / Bajaj EMI', '45-min Pickup'], fairNote: 'Top response speed in Chala' },
+      { id: 's4', name: 'Vapi Digital Point', zone: 'chala', pin: '396191', addr: 'Near Chala Circle, Vapi', hours: '10:30 AM – 9:30 PM', dist: { gunjan: '3.0 km', chala: '1.2 km', gidc: '3.8 km' }, rating: 4.6, reviews: 159, replyMins: 7, confirmed: '14m ago', accuracy: '95%', sameDay: false, exchange: true, emi: true, services: ['New Phones', 'Used', 'Accessories'], perks: ['Data Transfer Free', 'Screen Guard Included', 'GST Invoice'], fairNote: 'Fair rotation keeps orders balanced' },
+      { id: 's5', name: 'GIDC Gadget Square', zone: 'gidc', pin: '396195', addr: 'Phase 2 Char Rasta, GIDC Vapi', hours: '9:30 AM – 9:30 PM', dist: { gunjan: '3.8 km', chala: '4.2 km', gidc: '0.8 km' }, rating: 4.8, reviews: 246, replyMins: 5, confirmed: '8m ago', accuracy: '97%', sameDay: true, exchange: false, emi: true, services: ['New Phones', 'Laptops', 'Repair'], perks: ['Easy Parking', '0% EMI Available', 'Open till 9:30 PM'], fairNote: 'GIDC neighborhood priority shop' },
+      { id: 's6', name: 'National Mobile Care', zone: 'gidc', pin: '396195', addr: 'Near GIDC Bus Stop, Vapi', hours: '10:00 AM – 9:00 PM', dist: { gunjan: '4.1 km', chala: '4.5 km', gidc: '1.4 km' }, rating: 4.6, reviews: 132, replyMins: 6, confirmed: '12m ago', accuracy: '94%', sameDay: true, exchange: true, emi: false, services: ['New Phones', 'Buyback', 'Repair'], perks: ['Free Original Case', 'Same-Day Local Drop', 'Old Data Backup'], fairNote: 'Consistent verified fulfillment' }
+    ];
+
+    const catalog = [
+      { id: 'iqoo15', brand: 'iQOO', name: 'iQOO 15', specs: 'Snapdragon Flagship • 144Hz AMOLED • 50MP Triple', variants: [{ label: '12GB / 256GB', price: 68990 }, { label: '16GB / 512GB', price: 74990 }], colors: ['Alpha', 'Legend'], swatches: ['#1E293B', '#E2E8F0'], camLayout: 'grid', usage: ['Gaming', 'Flagship', 'Performer'], isNew: true, stockShops: ['s1', 's2', 's3', 's5'], tags: ['sameDay', 'exchange', 'emi'] },
+      { id: 'iphone16', brand: 'Apple', name: 'iPhone 16', specs: 'A18 Chip • 6.1" Super Retina • Camera Control', variants: [{ label: '128GB', price: 74900 }, { label: '256GB', price: 84900 }], colors: ['Black', 'Teal', 'White'], swatches: ['#0F172A', '#0D9488', '#F1F5F9'], camLayout: 'dual', usage: ['Camera', 'Flagship', 'Great UI'], isNew: false, stockShops: ['s1', 's3', 's4', 's5', 's6'], tags: ['sameDay', 'exchange', 'emi'] },
+      { id: 's25', brand: 'Samsung', name: 'Galaxy S25', specs: 'Galaxy AI • Dynamic AMOLED 2X • 7-Yr Updates', variants: [{ label: '12GB / 256GB', price: 74999 }, { label: '12GB / 512GB', price: 84999 }], colors: ['Navy', 'Silver'], swatches: ['#1E3A8A', '#94A3B8'], camLayout: 'triple', usage: ['Camera', 'Flagship', 'Great UI'], isNew: true, stockShops: ['s2', 's3', 's4', 's6'], tags: ['sameDay', 'exchange', 'emi'] },
+      { id: 'oneplus13', brand: 'OnePlus', name: 'OnePlus 13', specs: 'Hasselblad Triple Cam • 100W Charge • IP69', variants: [{ label: '12GB / 256GB', price: 69999 }, { label: '16GB / 512GB', price: 76999 }], colors: ['Midnight', 'Arctic'], swatches: ['#1E40AF', '#CBD5E1'], camLayout: 'ring', usage: ['Gaming', 'Battery', 'Performer'], isNew: true, stockShops: ['s1', 's2', 's5', 's6'], tags: ['sameDay', 'emi'] },
+      { id: 'vivox200', brand: 'vivo', name: 'vivo X200', specs: 'ZEISS Optics • Dimensity 9400 • 5800mAh', variants: [{ label: '12GB / 256GB', price: 65999 }, { label: '16GB / 512GB', price: 71999 }], colors: ['Black', 'Green'], swatches: ['#18181B', '#166534'], camLayout: 'ring', usage: ['Camera', 'Battery'], isNew: false, stockShops: ['s2', 's3', 's5'], tags: ['exchange', 'emi'] },
+      { id: 'redminote14', brand: 'Xiaomi', name: 'Redmi Note 14 Pro', specs: '120Hz OLED • 5500mAh • IP68 Value Pick', variants: [{ label: '8GB / 128GB', price: 24999 }, { label: '8GB / 256GB', price: 27999 }], colors: ['Purple', 'Black'], swatches: ['#6D28D9', '#111827'], camLayout: 'grid', usage: ['Budget', 'Battery'], isNew: false, stockShops: ['s1', 's2', 's4', 's6'], tags: ['sameDay', 'emi'] },
+      { id: 'motoedge50', brand: 'Motorola', name: 'Moto Edge 50 Fusion', specs: 'Clean UI • pOLED 144Hz • 68W TurboPower', variants: [{ label: '8GB / 128GB', price: 19999 }, { label: '12GB / 256GB', price: 23999 }], colors: ['Teal', 'Pink'], swatches: ['#0F766E', '#DB2777'], camLayout: 'dual', usage: ['Budget', 'Great UI'], isNew: false, stockShops: ['s1', 's3', 's5'], tags: ['sameDay', 'exchange'] },
+      { id: 'pixel9pro', brand: 'Google', name: 'Pixel 9 Pro', specs: 'Tensor G4 • Pro Triple Cam • Scarce locally', variants: [{ label: '16GB / 256GB', price: 99999 }], colors: ['Obsidian', 'Porcelain'], swatches: ['#27272A', '#E7E5E4'], camLayout: 'visor', usage: ['Camera', 'Flagship', 'Great UI'], isNew: true, stockShops: [], tags: [] }
+    ];
+
+    const refurbItems = [
+      { id: 'r1', cat: 'Phones', name: 'iPhone 14', spec: '128GB • Battery 89%', mrp: 69900, price: 34500, grade: 'Grade A', shop: 'Chala Tech Gallery', zone: 'chala', color: '#334155', kind: 'phone', cam: 'dual', warranty: '3-mo warranty' },
+      { id: 'r2', cat: 'Phones', name: 'Galaxy S23 Ultra', spec: '256GB • Battery 92%', mrp: 124999, price: 48900, grade: 'Like New', shop: 'Gunjan Mobile Hub', zone: 'gunjan', color: '#1F2937', kind: 'phone', cam: 'triple', warranty: '6-mo warranty' },
+      { id: 'r3', cat: 'Phones', name: 'OnePlus 12R', spec: '256GB • Battery 95%', mrp: 45999, price: 27900, grade: 'Grade A+', shop: 'GIDC Gadget Square', zone: 'gidc', color: '#1D4ED8', kind: 'phone', cam: 'ring', warranty: '4-mo warranty' },
+      { id: 'r4', cat: 'Laptops', name: 'MacBook Air M1', spec: '8GB / 256GB • Cycle 140', mrp: 89900, price: 41900, grade: 'Grade A', shop: 'GIDC Gadget Square', zone: 'gidc', color: '#475569', kind: 'laptop', warranty: '6-mo warranty' },
+      { id: 'r5', cat: 'Laptops', name: 'Dell Latitude 5420', spec: 'i5 11th Gen • 16/512GB', mrp: 78000, price: 26500, grade: 'Refurb Pro', shop: 'Chala Tech Gallery', zone: 'chala', color: '#334155', kind: 'laptop', warranty: '6-mo warranty' },
+      { id: 'r6', cat: 'Tablets', name: 'iPad 10th Gen', spec: '64GB Wi-Fi • Original Box', mrp: 39900, price: 22900, grade: 'Like New', shop: 'Gunjan Mobile Hub', zone: 'gunjan', color: '#0D9488', kind: 'tablet', warranty: '3-mo warranty' },
+      { id: 'r7', cat: 'Smartwatches', name: 'Apple Watch SE 2', spec: '44mm GPS • Battery 94%', mrp: 29900, price: 14900, grade: 'Grade A', shop: 'Shreeji Telecom', zone: 'gunjan', color: '#0F172A', kind: 'watch', warranty: '3-mo warranty' },
+      { id: 'r8', cat: 'Phones', name: 'iPhone 13', spec: '128GB • Battery 84%', mrp: 59900, price: 27500, grade: 'Good', shop: 'Shreeji Telecom', zone: 'gunjan', color: '#0F172A', kind: 'phone', cam: 'dual', warranty: '2-mo warranty' }
+    ];
+
+    const sellCategories = [
+      { id: 'Phone', models: [{ n: 'iPhone 16 (128GB)', v: 53950 }, { n: 'iPhone 15 (128GB)', v: 42600 }, { n: 'iPhone 14 (128GB)', v: 29500 }, { n: 'iPhone 13 (128GB)', v: 24400 }, { n: 'OnePlus 11 (256GB)', v: 22800 }, { n: 'Galaxy S22 (128GB)', v: 20500 }] },
+      { id: 'Laptop', models: [{ n: 'MacBook Air M2 (256GB)', v: 52000 }, { n: 'MacBook Air M1 (256GB)', v: 36500 }, { n: 'Dell Inspiron i5 12th', v: 24000 }, { n: 'HP Pavilion Gaming', v: 28000 }] },
+      { id: 'Tablet', models: [{ n: 'iPad Air M1 (64GB)', v: 26500 }, { n: 'iPad 10th Gen', v: 18500 }, { n: 'Galaxy Tab S9 FE', v: 19500 }] },
+      { id: 'Smartwatch', models: [{ n: 'Apple Watch Series 9', v: 18500 }, { n: 'Galaxy Watch 6', v: 11500 }, { n: 'Apple Watch SE 2', v: 11000 }] },
+      { id: 'TV', models: [{ n: 'Sony Bravia 55" 4K', v: 28000 }, { n: 'Samsung Crystal 43"', v: 14500 }, { n: 'Mi TV 43" Smart', v: 9500 }] },
+      { id: 'Console', models: [{ n: 'PS5 Disc Edition', v: 31000 }, { n: 'Xbox Series X', v: 28500 }, { n: 'PS4 Slim 1TB', v: 12500 }] },
+      { id: 'Speakers', models: [{ n: 'JBL Charge 5', v: 7500 }, { n: 'Marshall Emberton II', v: 8500 }, { n: 'Sony SRS-XB33', v: 6000 }] },
+      { id: 'Earbuds', models: [{ n: 'AirPods Pro 2', v: 10500 }, { n: 'Sony WF-1000XM5', v: 9500 }, { n: 'OnePlus Buds Pro 2', v: 4500 }] },
+      { id: 'DSLR', models: [{ n: 'Canon EOS 200D II', v: 27000 }, { n: 'Sony Alpha ZV-E10', v: 32000 }, { n: 'Nikon D5600', v: 22500 }] },
+      { id: 'AC', models: [{ n: 'LG 1.5T 5-Star Split', v: 18500 }, { n: 'Daikin 1.5T Inverter', v: 20500 }, { n: 'Voltas 1.5T Split', v: 15000 }] }
+    ];
+
+    const repairDevices = ['Phone', 'Laptop', 'Tablet', 'Smartwatch'];
+    const repairIssues = [
+      { id: 'Screen', label: 'Screen / Display', est: [2400, 4800] },
+      { id: 'Battery', label: 'Battery Replacement', est: [1100, 2600] },
+      { id: 'Charging', label: 'Charging Port', est: [650, 1400] },
+      { id: 'Speaker', label: 'Speaker / Mic', est: [550, 1200] },
+      { id: 'Board', label: 'Motherboard / IC', est: [2200, 5500] }
+    ];
+
+    const repairLabs = [
+      { id: 'l1', name: 'QuickFix Chip-Level Lab', zone: 'chala', rating: 4.9, warranty: '90-day warranty', time: 'Same-day (2 hrs)', priceFactor: 1.0 },
+      { id: 'l2', name: 'Shreeji Mobile & Laptop Care', zone: 'gunjan', rating: 4.7, warranty: '60-day warranty', time: 'Same-day (3 hrs)', priceFactor: 0.95 },
+      { id: 'l3', name: 'GIDC Tech Clinic', zone: 'gidc', rating: 4.8, warranty: '90-day warranty', time: 'Within 24 hrs', priceFactor: 0.98 }
+    ];
+
+    const faqData = {
+      buy: [
+        { q: 'Are prices different across Vapi shops on this platform?', a: 'No ugly public price war. Verified stores display the standard MOP baseline price and differentiate through genuine value perks — free tempered glass, 0% EMI, faster pickup, and exchange bonuses.' },
+        { q: 'Do I have to pay online before visiting the shop?', a: 'Never forced. Reserve for free with a VR-XXXX pickup code, verify sealed box, IMEI & GST invoice in person, then pay at the store.' },
+        { q: 'What if the phone variant I want is out of stock locally?', a: 'Use “Request Any Unavailable Model” — we broadcast your exact RAM, storage & color privately to verified Vapi stores who reply within ~10 minutes.' }
+      ],
+      sell: [
+        { q: 'How is this better than a single-price buyback website?', a: 'Instead of one fixed offer, 4+ GST-verified local dealers send private bids — AND each carries a Price Reliability Score showing if they actually honor quotes at inspection.' },
+        { q: 'Can I reject the final offer after physical inspection?', a: '100% yes. Zero compulsion or pickup penalty if the revised quote does not match your expectation.' },
+        { q: 'What other devices can I sell besides phones?', a: 'Laptops, tablets, smartwatches, TVs, gaming consoles, speakers, earbuds, DSLR cameras, and ACs — all under the Sell Old tab.' }
+      ],
+      repair: [
+        { q: 'Do local repair labs provide warranty?', a: 'Partner repair labs display clear warranty windows (60–90 days) and upfront estimated price bands before you book.' },
+        { q: 'How are orders shared fairly among Vapi stores?', a: 'Area-first priority surfaces shops inside your locality first, and equally eligible stores share spotlight slots via automatic rotation.' },
+        { q: 'Where does the B2B Spare Parts Hub fit in?', a: 'Phase 3 plugs wholesale parts suppliers from Vapi directly into repair shops across Daman, Silvassa & Valsad using the existing B2B workflow.' }
+      ]
+    };
+
+    // ==================== STATE ====================
+    const state = {
+      nav: 'home',
+      zone: 'gunjan',
+      pitchHints: true,
+      maxBudget: 120000,
+      finderBrand: 'All',
+      finderUsage: 'All',
+      priority: 'fair',
+      selectedModelId: null,
+      selectedVariantIdx: 0,
+      selectedColorIdx: 0,
+      fulfillment: 'pickup',
+      rotationOffset: 0,
+      expandedWhy: {},
+      refurbCat: 'All',
+      sellCat: 'Phone',
+      repairDevice: 'Phone',
+      repairIssue: 'Screen',
+      storeZoneFilter: 'all',
+      storeQuery: '',
+      faqTab: 'buy',
+      holds: [],
+      timerInterval: null,
+      modalSecondsLeft: 7199
+    };
+
+    const fmtINR = n => '₹' + Number(n).toLocaleString('en-IN');
+
+    // Minimal crisp device art helper
+    function renderDeviceArt(hex, kind = 'phone', camLayout = 'grid', size = 'md') {
+      if (kind === 'laptop') {
+        return `<div class="flex flex-col items-center">
+          <div class="device-shadow rounded-t-lg border-2 border-slate-700" style="width:${size==='sm'?'68px':'96px'};height:${size==='sm'?'44px':'62px'};background:linear-gradient(135deg,${hex},#0f172a);"></div>
+          <div class="rounded-b-md bg-slate-300" style="width:${size==='sm'?'82px':'112px'};height:6px;"></div>
+        </div>`;
+      }
+      if (kind === 'tablet') {
+        return `<div class="device-shadow relative" style="width:${size==='sm'?'54px':'74px'};height:${size==='sm'?'68px':'94px'};border-radius:10px;background:linear-gradient(145deg,${hex},#0f172a33);border:2px solid rgba(15,23,42,0.2);">
+          <span style="position:absolute;top:6px;left:6px;width:9px;height:9px;border-radius:999px;background:#09090b;"></span>
+        </div>`;
+      }
+      if (kind === 'watch') {
+        return `<div class="flex flex-col items-center">
+          <div class="w-6 h-3 rounded-t-md bg-slate-700"></div>
+          <div class="device-shadow rounded-2xl border-2 border-slate-600" style="width:42px;height:46px;background:linear-gradient(145deg,${hex},#09090b);"></div>
+          <div class="w-6 h-3 rounded-b-md bg-slate-700"></div>
+        </div>`;
+      }
+      const scale = size === 'sm' ? 0.65 : size === 'lg' ? 1.0 : 0.8;
+      const w = size === 'sm' ? 40 : size === 'lg' ? 86 : 58;
+      const h = size === 'sm' ? 72 : size === 'lg' ? 158 : 108;
+      let cam = '';
+      if (camLayout === 'dual') cam = `<div style="position:absolute;top:10%;left:12%;width:${24*scale}px;height:${44*scale}px;border-radius:999px;background:rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:2px;"><span style="width:${12*scale}px;height:${12*scale}px;border-radius:999px;background:#09090b;"></span><span style="width:${12*scale}px;height:${12*scale}px;border-radius:999px;background:#09090b;"></span></div>`;
+      else if (camLayout === 'triple') cam = `<div style="position:absolute;top:10%;left:14%;display:flex;flex-direction:column;gap:${4*scale}px;"><span style="width:${13*scale}px;height:${13*scale}px;border-radius:999px;background:#09090b;"></span><span style="width:${13*scale}px;height:${13*scale}px;border-radius:999px;background:#09090b;"></span><span style="width:${13*scale}px;height:${13*scale}px;border-radius:999px;background:#09090b;"></span></div>`;
+      else if (camLayout === 'ring') cam = `<div style="position:absolute;top:11%;left:50%;transform:translateX(-50%);width:${40*scale}px;height:${40*scale}px;border-radius:999px;background:rgba(0,0,0,.48);border:1.5px solid rgba(255,255,255,.3);display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:${5*scale}px;"><span style="width:${10*scale}px;height:${10*scale}px;border-radius:999px;background:#09090b;"></span><span style="width:${10*scale}px;height:${10*scale}px;border-radius:999px;background:#09090b;"></span><span style="width:${10*scale}px;height:${10*scale}px;border-radius:999px;background:#09090b;"></span><span style="width:${6*scale}px;height:${6*scale}px;border-radius:999px;background:#fde68a;"></span></div>`;
+      else if (camLayout === 'visor') cam = `<div style="position:absolute;top:15%;left:8%;right:8%;height:${22*scale}px;border-radius:999px;background:rgba(0,0,0,.5);display:flex;align-items:center;gap:3px;padding:0 5px;"><span style="width:${9*scale}px;height:${9*scale}px;border-radius:999px;background:#09090b;"></span><span style="width:${9*scale}px;height:${9*scale}px;border-radius:999px;background:#09090b;"></span></div>`;
+      else cam = `<div style="position:absolute;top:10%;left:12%;width:${34*scale}px;height:${34*scale}px;border-radius:${8*scale}px;background:rgba(0,0,0,.4);display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:3px;"><span style="width:${10*scale}px;height:${10*scale}px;border-radius:999px;background:#09090b;"></span><span style="width:${10*scale}px;height:${10*scale}px;border-radius:999px;background:#09090b;"></span><span style="width:${10*scale}px;height:${10*scale}px;border-radius:999px;background:#09090b;"></span><span style="width:${6*scale}px;height:${6*scale}px;border-radius:999px;background:#fef3c7;"></span></div>`;
+      return `<div class="device-shadow relative shrink-0" style="width:${w}px;height:${h}px;border-radius:${size==='sm'?'10px':size==='lg'?'20px':'13px'};background:linear-gradient(145deg,${hex},${hex}cc 60%,#0f172a25);border:1.5px solid rgba(15,23,42,.18);">${cam}</div>`;
+    }
+
+    // ==================== FAIR MATCH ENGINE ====================
+    function getRankedShops(shopIds, priority) {
+      let list = shops.filter(s => shopIds.includes(s.id));
+      if (priority === 'delivery') list = list.filter(s => s.sameDay).concat(list.filter(s => !s.sameDay));
+      else if (priority === 'exchange') list = list.filter(s => s.exchange).concat(list.filter(s => !s.exchange));
+      else if (priority === 'emi') list = list.filter(s => s.emi).concat(list.filter(s => !s.emi));
+
+      const local = list.filter(s => s.zone === state.zone);
+      const others = list.filter(s => s.zone !== state.zone);
+      others.sort((a, b) => parseFloat(a.dist[state.zone]) - parseFloat(b.dist[state.zone]));
+
+      if (priority === 'nearest') {
+        local.sort((a, b) => parseFloat(a.dist[state.zone]) - parseFloat(b.dist[state.zone]));
+        return local.concat(others);
+      }
+      if (local.length > 1) {
+        const shift = state.rotationOffset % local.length;
+        return local.slice(shift).concat(local.slice(0, shift)).concat(others);
+      }
+      if (local.length === 0 && others.length > 1) {
+        const shift = state.rotationOffset % others.length;
+        return others.slice(shift).concat(others.slice(0, shift));
+      }
+      return local.concat(others);
+    }
+
+    // ==================== NAV & SYNC ====================
+    function goTo(nav, scrollToTop = true) {
+      state.nav = nav;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === nav;
+        btn.className = `nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+          active ? 'bg-[#F0FDFA] text-[#0F766E] ring-1 ring-[#99F6E4]' : 'text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
+        }`;
+      });
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('hidden', p.id !== `view-${nav}`));
+      if (nav === 'finder') {
+        document.getElementById('finderSection').classList.remove('hidden');
+        document.getElementById('modelDetailSection').classList.add('hidden');
+        renderFinder();
+      }
+      if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncZone(z) {
+      state.zone = z;
+      document.getElementById('zoneSelect').value = z;
+      document.getElementById('zoneSelectMobile').value = z;
+      document.querySelectorAll('.zone-label').forEach(el => el.textContent = zoneLabels[z]);
+      document.querySelectorAll('.zone-short').forEach(el => el.textContent = zoneLabels[z].split(',')[0]);
+      renderHome();
+      renderFinder();
+      renderRefurb();
+      renderRepair();
+      renderStores();
+      if (!document.getElementById('modelDetailSection').classList.contains('hidden')) renderModelDetail();
+    }
+
+    function renderPitchHints() {
+      document.getElementById('pitchBanner').classList.toggle('hidden', !state.pitchHints);
+      document.querySelectorAll('.pitch-only').forEach(el => el.classList.toggle('hidden', !state.pitchHints));
+      document.getElementById('pitchDot').className = `w-2 h-2 rounded-full ${state.pitchHints ? 'bg-[#059669]' : 'bg-[#94A3B8]'}`;
+    }
+
+    // ==================== HOME ====================
+    function renderHome() {
+      // Hero snapshot
+      const picks = [catalog[0], catalog[1], catalog[7]];
+      document.getElementById('heroSnapshotList').innerHTML = picks.map(m => {
+        const localCount = shops.filter(s => m.stockShops.includes(s.id) && s.zone === state.zone).length;
+        const badge = m.stockShops.length === 0
+          ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A]">Request</span>`
+          : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857]">${localCount > 0 ? localCount + ' local' : m.stockShops.length + ' ready'}</span>`;
+        return `<button data-open-model="${m.id}" type="button" class="w-full flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#F0FDFA] border border-[#EEF2F6] hover:border-[#99F6E4] cursor-pointer text-left transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            ${renderDeviceArt(m.swatches[0], 'phone', m.camLayout, 'sm')}
+            <div class="min-w-0"><div class="text-xs font-bold text-[#0F172A] truncate">${m.name}</div><div class="text-[11px] text-[#64748B] tabular-nums">${m.variants[0].label} • ${fmtINR(m.variants[0].price)}</div></div>
+          </div>${badge}
+        </button>`;
+      }).join('');
+      document.querySelectorAll('[data-open-model]').forEach(b => b.addEventListener('click', () => openModelDetail(b.dataset.openModel)));
+
+      // Sell 8-tile row
+      document.getElementById('homeSellRow').innerHTML = sellCategories.slice(0, 8).map(c => `
+        <button data-sell-cat-jump="${c.id}" type="button" class="card-elevated card-hover rounded-2xl p-3 text-center space-y-1 cursor-pointer">
+          <div class="w-8 h-8 mx-auto rounded-lg bg-[#F0FDFA] text-[#0F766E] text-xs font-extrabold flex items-center justify-center">${c.id.slice(0,2).toUpperCase()}</div>
+          <div class="text-xs font-bold text-[#0F172A]">${c.id}</div>
+          <div class="text-[10px] text-[#64748B]">Up to ${fmtINR(c.models[0].v)}</div>
+        </button>
+      `).join('');
+      document.querySelectorAll('[data-sell-cat-jump]').forEach(b => b.addEventListener('click', () => {
+        state.sellCat = b.dataset.sellCatJump;
+        renderSell();
+        goTo('sell');
+      }));
+
+      // Refurb preview
+      document.getElementById('homeRefurbPhones').innerHTML = refurbItems.slice(0, 4).map(r => refurbCardHtml(r)).join('');
+      bindRefurbButtons();
+
+      // Local stores preview
+      const ordered = shops.slice().sort((a, b) => (a.zone === state.zone ? 0 : 1) - (b.zone === state.zone ? 0 : 1)).slice(0, 3);
+      document.getElementById('homeStoresRow').innerHTML = ordered.map(s => storeCardHtml(s)).join('');
+      renderFaqs();
+    }
+
+    function renderFaqs() {
+      document.querySelectorAll('.faq-tab').forEach(btn => {
+        const active = btn.dataset.faq === state.faqTab;
+        btn.className = `faq-tab px-3 py-1.5 rounded-lg font-semibold cursor-pointer ${active ? 'bg-[#0F172A] text-white' : 'bg-[#F1F5F9] text-[#475569] hover:text-[#0F172A]'}`;
+      });
+      document.getElementById('faqList').innerHTML = faqData[state.faqTab].map((item, i) => `
+        <details class="group py-3" ${i === 0 ? 'open' : ''}>
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-bold text-[#0F172A]">
+            <span>${item.q}</span>
+            <span class="text-[#0D9488] text-lg leading-none group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-xs text-[#64748B] leading-relaxed pt-2 pr-6">${item.a}</p>
+        </details>
+      `).join('');
+    }
+
+    // ==================== FINDER & DETAIL ====================
+    function renderFinder() {
+      document.getElementById('budgetReadout').textContent = state.maxBudget >= 120000 ? '₹1,20,000+' : `Up to ${fmtINR(state.maxBudget)}`;
+      document.getElementById('budgetSlider').value = state.maxBudget;
+
+      document.querySelectorAll('.budget-chip').forEach(btn => {
+        const active = Number(btn.dataset.budget) === state.maxBudget;
+        btn.className = `budget-chip px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${active ? 'bg-[#0D9488] text-white border-[#0D9488]' : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]'}`;
+      });
+
+      const brands = ['All', 'Apple', 'Samsung', 'iQOO', 'OnePlus', 'vivo', 'Xiaomi', 'Motorola', 'Google'];
+      document.getElementById('finderBrandGrid').innerHTML = brands.map(b => `
+        <button data-fb="${b}" type="button" class="px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${b === state.finderBrand ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]'}">${b}</button>
+      `).join('');
+      document.querySelectorAll('[data-fb]').forEach(b => b.addEventListener('click', () => { state.finderBrand = b.dataset.fb; renderFinder(); }));
+
+      const usages = ['All', 'Gaming', 'Camera', 'Battery', 'Budget', 'Flagship', 'Great UI'];
+      document.getElementById('finderUsageGrid').innerHTML = usages.map(u => `
+        <button data-fu="${u}" type="button" class="px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${u === state.finderUsage ? 'bg-[#0D9488] text-white border-[#0D9488]' : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]'}">${u}</button>
+      `).join('');
+      document.querySelectorAll('[data-fu]').forEach(b => b.addEventListener('click', () => { state.finderUsage = b.dataset.fu; renderFinder(); }));
+
+      document.querySelectorAll('.priority-btn').forEach(btn => {
+        const active = btn.dataset.priority === state.priority;
+        btn.className = `priority-btn px-3 py-1 rounded-full border font-semibold cursor-pointer whitespace-nowrap ${active ? 'bg-[#0D9488] text-white border-[#0D9488]' : 'bg-white text-[#475569] border-[#E2E8F0]'}`;
+      });
+
+      let list = catalog.filter(m =>
+        m.variants[0].price <= state.maxBudget &&
+        (state.finderBrand === 'All' || m.brand === state.finderBrand) &&
+        (state.finderUsage === 'All' || m.usage.includes(state.finderUsage))
+      );
+      if (['delivery', 'exchange', 'emi'].includes(state.priority)) {
+        const k = state.priority === 'delivery' ? 'sameDay' : state.priority;
+        list = list.filter(m => m.tags.includes(k)).concat(list.filter(m => !m.tags.includes(k)));
+      }
+
+      document.getElementById('finderCountLabel').textContent = `Showing ${list.length} model${list.length === 1 ? '' : 's'}`;
+      const grid = document.getElementById('finderGrid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 card-elevated rounded-2xl p-6 text-center space-y-2"><div class="text-sm font-bold text-[#0F172A]">No model matches these filters</div><button id="emptyResetBtn" class="px-4 py-2 rounded-xl btn-brand text-xs font-bold cursor-pointer">Show all phones</button></div>`;
+        document.getElementById('emptyResetBtn').addEventListener('click', resetFinder);
+      } else {
+        grid.innerHTML = list.map(m => {
+          const localCount = shops.filter(s => m.stockShops.includes(s.id) && s.zone === state.zone).length;
+          const badge = m.stockShops.length === 0
+            ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A]">Request Only</span>`
+            : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857]">${localCount > 0 ? localCount + ' in ' + zoneLabels[state.zone].split(',')[0] : m.stockShops.length + ' ready'}</span>`;
+          return `<article data-model="${m.id}" class="model-card card-elevated card-hover rounded-3xl p-4 flex flex-col justify-between gap-3 cursor-pointer">
+            <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">${m.brand}</span>${badge}</div>
+            <div class="rounded-2xl bg-[#F8FAFC] border border-[#EEF2F6] py-4 flex items-center justify-center relative">
+              ${renderDeviceArt(m.swatches[0], 'phone', m.camLayout, 'md')}
+              <div class="absolute bottom-2 right-2.5 flex gap-1">${m.swatches.map(sw => `<span class="w-2.5 h-2.5 rounded-full border border-slate-300" style="background:${sw};"></span>`).join('')}</div>
+            </div>
+            <div class="space-y-1"><div class="text-base font-extrabold text-[#0F172A]">${m.name}</div><div class="text-xs text-[#64748B]">${m.specs}</div></div>
+            <div class="flex items-end justify-between pt-2.5 border-t border-[#EEF2F6]">
+              <div><div class="text-[10px] text-[#64748B]">Standard (MOP)</div><div class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(m.variants[0].price)}</div></div>
+              <span class="text-xs font-bold text-[#0D9488]">${m.stockShops.length === 0 ? 'Request →' : 'See shops →'}</span>
+            </div>
+          </article>`;
+        }).join('');
+        grid.querySelectorAll('.model-card').forEach(c => c.addEventListener('click', () => openModelDetail(c.dataset.model)));
+      }
+
+      document.getElementById('newLaunchesRail').innerHTML = catalog.filter(m => m.isNew).map(m => `
+        <button data-rail="${m.id}" type="button" class="w-full flex items-center gap-3 p-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F0FDFA] border border-[#EEF2F6] text-left cursor-pointer">
+          ${renderDeviceArt(m.swatches[0], 'phone', m.camLayout, 'sm')}
+          <div class="min-w-0"><div class="text-xs font-bold text-[#0F172A] truncate">${m.name}</div><div class="text-[11px] font-semibold text-[#0D9488] tabular-nums">${fmtINR(m.variants[0].price)}</div></div>
+        </button>`).join('');
+      document.querySelectorAll('[data-rail]').forEach(b => b.addEventListener('click', () => openModelDetail(b.dataset.rail)));
+    }
+
+    function resetFinder() {
+      state.maxBudget = 120000;
+      state.finderBrand = 'All';
+      state.finderUsage = 'All';
+      state.priority = 'fair';
+      renderFinder();
+    }
+
+    function openModelDetail(modelId) {
+      state.nav = 'finder';
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === 'finder';
+        btn.className = `nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer ${active ? 'bg-[#F0FDFA] text-[#0F766E] ring-1 ring-[#99F6E4]' : 'text-[#475569] hover:text-[#0F172A]'}`;
+      });
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'view-finder'));
+      state.selectedModelId = modelId;
+      state.selectedVariantIdx = 0;
+      state.selectedColorIdx = 0;
+      state.expandedWhy = {};
+      document.getElementById('searchDropdown').classList.add('hidden');
+      document.getElementById('rotationNote').classList.add('hidden');
+      document.getElementById('finderSection').classList.add('hidden');
+      document.getElementById('modelDetailSection').classList.remove('hidden');
+      renderModelDetail();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderModelDetail() {
+      const m = catalog.find(x => x.id === state.selectedModelId);
+      if (!m) return;
+      const v = m.variants[state.selectedVariantIdx];
+      const color = m.colors[state.selectedColorIdx];
+      document.getElementById('detailDeviceArt').innerHTML = renderDeviceArt(m.swatches[state.selectedColorIdx], 'phone', m.camLayout, 'lg');
+      document.getElementById('detailBrand').textContent = m.brand;
+      document.getElementById('detailName').textContent = m.name;
+      document.getElementById('detailSpecs').textContent = m.specs;
+      document.getElementById('detailPrice').textContent = fmtINR(v.price);
+
+      const pill = document.getElementById('detailStockPill');
+      if (m.stockShops.length > 0) {
+        pill.textContent = `${m.stockShops.length} verified stores ready`;
+        pill.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857]';
+      } else {
+        pill.textContent = 'Request mode • Not on shelf';
+        pill.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#B45309]';
+      }
+
+      document.getElementById('detailVariants').innerHTML = m.variants.map((vr, i) => `<button data-v="${i}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${i === state.selectedVariantIdx ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0]'}">${vr.label}</button>`).join('');
+      document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { state.selectedVariantIdx = Number(b.dataset.v); renderModelDetail(); }));
+
+      document.getElementById('detailColors').innerHTML = m.colors.map((c, i) => `<button data-c="${i}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border flex items-center gap-1.5 cursor-pointer ${i === state.selectedColorIdx ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0]'}"><span class="w-2.5 h-2.5 rounded-full border border-slate-300" style="background:${m.swatches[i]};"></span>${c}</button>`).join('');
+      document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { state.selectedColorIdx = Number(b.dataset.c); renderModelDetail(); }));
+
+      document.querySelectorAll('.fulfill-btn').forEach(btn => {
+        const active = btn.dataset.fulfill === state.fulfillment;
+        btn.className = `fulfill-btn flex-1 px-2.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${active ? 'bg-[#0D9488] text-white border-[#0D9488]' : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0]'}`;
+      });
+
+      const listEl = document.getElementById('matchedShopsList');
+      if (m.stockShops.length === 0) {
+        listEl.innerHTML = `<div class="rounded-3xl bg-[#FFFBEB] border border-[#FDE68A] p-6 space-y-3">
+          <div class="text-base font-extrabold text-[#0F172A]">${m.name} (${v.label} • ${color}) is not in local shelf stock right now.</div>
+          <p class="text-xs text-[#78350F]">Broadcast this exact requirement once — verified Vapi stores reply privately.</p>
+          <button onclick="openRequestForm('${m.name} • ${v.label} • ${color}')" class="px-5 py-2.5 rounded-xl btn-dark text-xs font-bold cursor-pointer">Request from All Verified Shops →</button>
+        </div>`;
+        return;
+      }
+
+      const ranked = getRankedShops(m.stockShops, state.priority);
+      const fee = state.fulfillment === 'delivery' ? 99 : 0;
+      listEl.innerHTML = ranked.map((s, idx) => {
+        const isLocal = s.zone === state.zone;
+        const open = !!state.expandedWhy[s.id];
+        return `<div class="bg-white rounded-3xl p-4 sm:p-5 space-y-3 ${idx === 0 ? 'border-2 border-[#0D9488] shadow-md shadow-teal-900/5' : 'border border-[#E2E8F0]'}">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-base font-extrabold text-[#0F172A]">${s.name}</span>
+                ${idx === 0 ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F0FDFA] border border-[#0D9488] text-[#0F766E]">Fair Spotlight</span>` : ''}
+                ${isLocal ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#475569]">Your Area</span>` : ''}
+              </div>
+              <div class="text-xs text-[#64748B]"><strong>${s.dist[state.zone]}</strong> • ${s.rating}★ (${s.reviews}) • Stock confirmed <strong class="text-[#059669]">${s.confirmed}</strong> • ~${s.replyMins}m reply</div>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">${s.perks.map(p => `<span class="text-xs px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#334155]">${p}</span>`).join('')}</div>
+            </div>
+            <div class="sm:text-right shrink-0">
+              <div class="text-[11px] text-[#64748B]">Standard Market Price</div>
+              <div class="text-xl font-extrabold tabular-nums text-[#0F172A]">${fmtINR(v.price)}</div>
+              <div class="text-[11px] font-medium text-[#059669]">${fee ? '+ ₹99 same-day drop' : 'Free store pickup'}</div>
+            </div>
+          </div>
+          ${open ? `<div class="rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] p-3 text-xs text-[#115E59]"><strong class="text-[#0F172A]">Why matched:</strong> ${isLocal ? 'Inside ' + zoneLabels[state.zone] : 'Nearby verified fallback'}. Accuracy <strong>${s.accuracy}</strong>. ${s.fairNote}. <strong>Not sorted by lowest price.</strong></div>` : ''}
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#EEF2F6]">
+            <div class="flex items-center gap-4">
+              <button data-why="${s.id}" class="text-xs font-semibold text-[#0D9488] hover:underline cursor-pointer">${open ? 'Hide reason' : 'Why this shop?'}</button>
+              <button data-pq="${s.id}" class="text-xs font-semibold text-[#475569] hover:text-[#0F172A] cursor-pointer">Request Private Offer</button>
+            </div>
+            <button data-res="${s.id}" class="px-5 py-2 rounded-xl btn-brand text-xs font-bold cursor-pointer">${fee ? 'Book Same-Day Drop' : 'Reserve for Pickup'}</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      listEl.querySelectorAll('[data-why]').forEach(b => b.addEventListener('click', () => { state.expandedWhy[b.dataset.why] = !state.expandedWhy[b.dataset.why]; renderModelDetail(); }));
+      listEl.querySelectorAll('[data-pq]').forEach(b => b.addEventListener('click', () => { const s = shops.find(x => x.id === b.dataset.pq); openPrivateQuote(s, `${m.name} • ${v.label} • ${color}`); }));
+      listEl.querySelectorAll('[data-res]').forEach(b => b.addEventListener('click', () => {
+        const s = shops.find(x => x.id === b.dataset.res);
+        createPass({ type: fee ? 'Same-Day Delivery' : 'Store Pickup Hold', item: `${m.name} (${v.label} • ${color})`, shop: s.name, area: zoneLabels[s.zone], price: v.price + fee, note: s.perks.slice(0, 2).join(' + ') });
+      }));
+    }
+
+    // ==================== REFURBISHED ====================
+    function refurbCardHtml(r) {
+      const off = Math.round(((r.mrp - r.price) / r.mrp) * 100);
+      return `<article class="card-elevated card-hover rounded-3xl p-4 flex flex-col justify-between gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-[10px] font-bold">VERIFIED • ${r.grade}</span>
+          <span class="text-[11px] font-bold text-[#059669]">-${off}%</span>
+        </div>
+        <div class="rounded-2xl bg-[#F8FAFC] border border-[#EEF2F6] h-28 flex items-center justify-center">${renderDeviceArt(r.color, r.kind, r.cam || 'dual', 'sm')}</div>
+        <div class="space-y-1">
+          <div class="text-sm font-extrabold text-[#0F172A]">${r.name}</div>
+          <div class="text-[11px] text-[#64748B]">${r.spec} • ${r.warranty}</div>
+          <div class="text-[11px] text-[#475569] font-medium">${r.shop} (${zoneLabels[r.zone].split(',')[0]})</div>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#EEF2F6]">
+          <div>
+            <div class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(r.price)}</div>
+            <div class="text-[10px] text-[#94A3B8] line-through tabular-nums">${fmtINR(r.mrp)}</div>
+          </div>
+          <button data-refurb-id="${r.id}" class="px-3 py-1.5 rounded-xl btn-brand text-xs font-bold cursor-pointer">Hold &amp; Inspect</button>
+        </div>
+      </article>`;
+    }
+    function bindRefurbButtons() {
+      document.querySelectorAll('[data-refurb-id]').forEach(btn => btn.addEventListener('click', () => {
+        const r = refurbItems.find(x => x.id === btn.dataset.refurbId);
+        createPass({ type: 'Refurbished Inspection Hold', item: `${r.name} (${r.spec})`, shop: r.shop, area: zoneLabels[r.zone], price: r.price, note: `${r.grade} • ${r.warranty}` });
+      }));
+    }
+    function renderRefurb() {
+      const cats = ['All', 'Phones', 'Laptops', 'Tablets', 'Smartwatches'];
+      document.getElementById('refurbCatPills').innerHTML = cats.map(c => `<button data-rc="${c}" class="px-3.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${c === state.refurbCat ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-[#475569] border-[#E2E8F0]'}">${c}</button>`).join('');
+      document.querySelectorAll('[data-rc]').forEach(b => b.addEventListener('click', () => { state.refurbCat = b.dataset.rc; renderRefurb(); }));
+      const list = refurbItems.filter(r => state.refurbCat === 'All' || r.cat === state.refurbCat)
+        .sort((a, b) => (a.zone === state.zone ? 0 : 1) - (b.zone === state.zone ? 0 : 1));
+      document.getElementById('refurbGrid').innerHTML = list.map(refurbCardHtml).join('');
+      bindRefurbButtons();
+    }
+
+    // ==================== SELL OLD ====================
+    function renderSell() {
+      document.getElementById('sellCatPills').innerHTML = sellCategories.map(c => `<button data-sc="${c.id}" class="px-3.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${c.id === state.sellCat ? 'bg-[#0D9488] text-white border-[#0D9488]' : 'bg-white text-[#475569] border-[#E2E8F0] hover:border-[#0D9488]'}">${c.id}</button>`).join('');
+      document.querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => { state.sellCat = b.dataset.sc; renderSell(); }));
+
+      const catObj = sellCategories.find(c => c.id === state.sellCat);
+      document.getElementById('sellCatLabel').textContent = catObj.id;
+      document.getElementById('sellModel').innerHTML = catObj.models.map((m, i) => `<option value="${i}">${m.n}</option>`).join('');
+
+      // Top selling table (Phones)
+      document.getElementById('topSellTableBody').innerHTML = sellCategories[0].models.map((m, i) => `
+        <tr class="hover:bg-[#F8FAFC]">
+          <td class="px-5 py-3 font-bold text-[#0F172A]">${m.n}</td>
+          <td class="px-5 py-3"><span class="text-[11px] text-[#64748B] block">Get up to</span><span class="text-sm font-extrabold text-[#DC2626] tabular-nums">${fmtINR(m.v)}</span></td>
+          <td class="px-5 py-3 text-right"><button data-quick-sell="${i}" class="px-3.5 py-1.5 rounded-lg btn-brand text-xs font-bold cursor-pointer">Sell Now</button></td>
+        </tr>`).join('');
+      document.querySelectorAll('[data-quick-sell]').forEach(b => b.addEventListener('click', () => {
+        state.sellCat = 'Phone';
+        renderSell();
+        document.getElementById('sellModel').value = b.dataset.quickSell;
+        renderSellBids();
+        document.getElementById('sellBidsSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }));
+
+      renderSellBids();
+    }
+
+    function renderSellBids() {
+      const catObj = sellCategories.find(c => c.id === state.sellCat);
+      const modelIdx = Number(document.getElementById('sellModel').value) || 0;
+      const model = catObj.models[modelIdx] || catObj.models[0];
+      let base = model.v;
+      const bat = document.getElementById('sellBattery').value;
+      const cond = document.getElementById('sellCondition').value;
+      const bill = document.getElementById('sellBill').value;
+      if (bat === 'mid') base *= 0.92;
+      if (bat === 'low') base *= 0.80;
+      if (cond === 'minor') base *= 0.91;
+      if (cond === 'crack') base *= 0.72;
+      if (bill === 'no') base *= 0.93;
+      base = Math.max(Math.round(base / 100) * 100, 1500);
+
+      const offers = [
+        { shop: 'Chala Tech Gallery', amt: base + 500, rel: 97, badge: 'Best Trusted Offer', safe: true, note: 'Avg variance ₹100' },
+        { shop: 'Gunjan Mobile Hub', amt: base + 200, rel: 95, safe: true, note: 'Instant UPI payout' },
+        { shop: 'GIDC Gadget Square', amt: base, rel: 93, safe: true, note: 'Transparent checklist' },
+        { shop: 'Unverified Reseller (Demo)', amt: base + 1300, rel: 72, safe: false, note: 'Caution: frequent cuts after visit' }
+      ];
+
+      document.getElementById('sellBidsSection').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-[#0F172A]">4 Private Dealer Offers for ${model.n}</h3>
+          <span class="text-xs text-[#64748B]">Ranked by trust + reliability score</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${offers.map(o => `<div class="rounded-2xl p-4 flex items-center justify-between gap-3 ${o.badge ? 'bg-white border-2 border-[#0D9488]' : o.safe ? 'bg-white border border-[#E2E8F0]' : 'bg-[#FFFBEB] border border-[#FDE68A]'}">
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-extrabold text-[#0F172A] truncate">${o.shop}</span>
+                ${o.badge ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E]">${o.badge}</span>` : ''}
+                ${!o.safe ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#B45309] border border-[#FDE68A]">Low Reliability</span>` : ''}
+              </div>
+              <div class="text-[11px] text-[#64748B]">Reliability <strong>${o.rel}%</strong> • ${o.note}</div>
+            </div>
+            <div class="text-right shrink-0 space-y-1">
+              <div class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(o.amt)}</div>
+              <button data-lock-sell="${o.shop}" data-lock-amt="${o.amt}" data-lock-item="${model.n}" class="px-3 py-1 rounded-lg ${o.safe ? 'btn-brand' : 'btn-dark'} text-[11px] font-bold cursor-pointer">Lock Visit</button>
+            </div>
+          </div>`).join('')}
+        </div>`;
+
+      document.querySelectorAll('[data-lock-sell]').forEach(b => b.addEventListener('click', () => {
+        createPass({ type: 'Sell Inspection Pass', item: `Sell ${b.dataset.lockItem}`, shop: b.dataset.lockSell, area: zoneLabels[state.zone], price: Number(b.dataset.lockAmt), note: 'Accept or reject freely after inspection' });
+      }));
+    }
+
+    // ==================== REPAIR ====================
+    function renderRepair() {
+      document.getElementById('repairDevicePills').innerHTML = repairDevices.map(d => `<button data-rd="${d}" class="px-3.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${d === state.repairDevice ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]'}">${d}</button>`).join('');
+      document.querySelectorAll('[data-rd]').forEach(b => b.addEventListener('click', () => { state.repairDevice = b.dataset.rd; renderRepair(); }));
+
+      document.getElementById('repairIssuePills').innerHTML = repairIssues.map(i => `<button data-ri="${i.id}" class="px-3 py-1.5 rounded-xl border font-semibold cursor-pointer ${i.id === state.repairIssue ? 'bg-[#0D9488] text-white border-[#0D9488]' : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]'}">${i.label}</button>`).join('');
+      document.querySelectorAll('[data-ri]').forEach(b => b.addEventListener('click', () => { state.repairIssue = b.dataset.ri; renderRepair(); }));
+
+      const issue = repairIssues.find(x => x.id === state.repairIssue);
+      const mult = state.repairDevice === 'Laptop' ? 1.8 : state.repairDevice === 'Tablet' ? 1.35 : 1.0;
+      const sorted = repairLabs.slice().sort((a, b) => (a.zone === state.zone ? 0 : 1) - (b.zone === state.zone ? 0 : 1));
+
+      document.getElementById('repairLabsList').innerHTML = sorted.map(lab => {
+        const low = Math.round((issue.est[0] * mult * lab.priceFactor) / 50) * 50;
+        const high = Math.round((issue.est[1] * mult * lab.priceFactor) / 50) * 50;
+        return `<div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-sm font-extrabold text-[#0F172A]">${lab.name}</div>
+            <div class="text-xs text-[#64748B]">${zoneLabels[lab.zone]} • ${lab.rating}★ • ${lab.warranty} • ${lab.time}</div>
+          </div>
+          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+            <div class="text-sm font-extrabold text-[#0F172A] tabular-nums">${fmtINR(low)} – ${fmtINR(high)}</div>
+            <button data-book-lab="${lab.name}" data-book-est="${low}" class="px-3.5 py-1.5 rounded-xl btn-brand text-xs font-bold cursor-pointer">Book Slot</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('[data-book-lab]').forEach(b => b.addEventListener('click', () => {
+        createPass({ type: 'Repair Slot Booking', item: `${state.repairDevice} — ${issue.label}`, shop: b.dataset.bookLab, area: zoneLabels[state.zone], price: Number(b.dataset.bookEst), note: 'Final quote confirmed before work starts' });
+      }));
+    }
+
+    // ==================== STORES DIRECTORY ====================
+    function storeCardHtml(s) {
+      return `<article class="card-elevated card-hover rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded bg-[#0F172A] text-white text-[10px] font-bold uppercase tracking-wide mb-1">${s.zone} • ${s.pin}</span>
+            <h3 class="text-sm font-extrabold text-[#0F172A]">${s.name}</h3>
+          </div>
+          <span class="px-2 py-0.5 rounded-lg bg-[#ECFDF5] text-[#047857] text-xs font-bold shrink-0">${s.rating}★</span>
+        </div>
+        <div class="text-xs text-[#64748B] leading-relaxed">${s.addr}<br/>Hours: ${s.hours}</div>
+        <div class="flex flex-wrap gap-1">${s.services.map(sv => `<span class="text-[11px] px-2 py-0.5 rounded bg-[#F0FDFA] border border-[#99F6E4] text-[#0F766E] font-medium">${sv}</span>`).join('')}</div>
+        <div class="pt-2 border-t border-[#EEF2F6] flex items-center justify-between text-[11px]">
+          <span class="text-[#64748B]">Stock ${s.confirmed} • ${s.accuracy} accurate</span>
+          <span class="font-bold text-[#0D9488]">${s.dist[state.zone]}</span>
+        </div>
+      </article>`;
+    }
+
+    function renderStores() {
+      const filters = ['all', 'gunjan', 'chala', 'gidc'];
+      document.getElementById('storeAreaFilters').innerHTML = filters.map(f => `<button data-sf="${f}" class="px-3 py-2 rounded-xl border font-semibold capitalize cursor-pointer ${f === state.storeZoneFilter ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-[#475569] border-[#E2E8F0]'}">${f}</button>`).join('');
+      document.querySelectorAll('[data-sf]').forEach(b => b.addEventListener('click', () => { state.storeZoneFilter = b.dataset.sf; renderStores(); }));
+
+      const q = state.storeQuery.trim().toLowerCase();
+      const filtered = shops.filter(s =>
+        (state.storeZoneFilter === 'all' || s.zone === state.storeZoneFilter) &&
+        (!q || s.name.toLowerCase().includes(q) || s.pin.includes(q) || s.zone.includes(q) || s.addr.toLowerCase().includes(q))
+      );
+      document.getElementById('storesDirectoryGrid').innerHTML = filtered.length
+        ? filtered.map(storeCardHtml).join('')
+        : `<div class="md:col-span-3 card-elevated rounded-2xl p-6 text-center text-xs text-[#64748B]">No stores matched “${state.storeQuery}”. Try pincode 396195 or 396191.</div>`;
+    }
+
+    // ==================== GLOBAL SEARCH ====================
+    function renderSearchDropdown(query) {
+      const dd = document.getElementById('searchDropdown');
+      const q = query.trim().toLowerCase();
+      if (!q) { dd.classList.add('hidden'); return; }
+
+      const newHits = catalog.filter(m => m.name.toLowerCase().includes(q) || m.brand.toLowerCase().includes(q)).slice(0, 4);
+      const refHits = refurbItems.filter(r => r.name.toLowerCase().includes(q) || r.cat.toLowerCase().includes(q)).slice(0, 2);
+
+      let html = '';
+      if (newHits.length) {
+        html += `<div class="px-4 py-1.5 bg-[#F8FAFC] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Buy New</div>`;
+        html += newHits.map(m => `<button data-sd-new="${m.id}" class="w-full px-4 py-2 flex items-center justify-between hover:bg-[#F0FDFA] text-left cursor-pointer border-b border-[#F1F5F9]"><div><div class="text-xs font-bold text-[#0F172A]">${m.name}</div><div class="text-[11px] text-[#64748B]">${m.variants[0].label} • ${fmtINR(m.variants[0].price)}</div></div><span class="text-[11px] font-semibold ${m.stockShops.length ? 'text-[#059669]' : 'text-[#B45309]'}">${m.stockShops.length ? m.stockShops.length + ' stores' : 'Request'}</span></button>`).join('');
+      }
+      if (refHits.length) {
+        html += `<div class="px-4 py-1.5 bg-[#F8FAFC] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Certified Refurbished</div>`;
+        html += refHits.map(r => `<button data-sd-ref="${r.cat}" class="w-full px-4 py-2 flex items-center justify-between hover:bg-[#F0FDFA] text-left cursor-pointer border-b border-[#F1F5F9]"><div><div class="text-xs font-bold text-[#0F172A]">${r.name}</div><div class="text-[11px] text-[#64748B]">${r.cat} • ${fmtINR(r.price)}</div></div><span class="text-[11px] font-semibold text-[#1D4ED8]">Refurb</span></button>`).join('');
+      }
+      html += `<button data-sd-req="1" class="w-full px-4 py-2.5 flex items-center justify-between hover:bg-[#F8FAFC] text-left cursor-pointer text-xs font-bold text-[#0D9488]"><span>Request “${query.trim()}” from all Vapi stores</span><span>→</span></button>`;
+
+      dd.innerHTML = html;
+      dd.classList.remove('hidden');
+      dd.querySelectorAll('[data-sd-new]').forEach(b => b.addEventListener('click', () => openModelDetail(b.dataset.sdNew)));
+      dd.querySelectorAll('[data-sd-ref]').forEach(b => b.addEventListener('click', () => { dd.classList.add('hidden'); state.refurbCat = b.dataset.sdRef; renderRefurb(); goTo('refurb'); }));
+      dd.querySelector('[data-sd-req]').addEventListener('click', () => { dd.classList.add('hidden'); openRequestForm(query.trim()); });
+    }
+
+    // ==================== MODALS ====================
+    function createPass(hold) {
+      const code = 'VR-' + Math.floor(1000 + Math.random() * 9000);
+      state.holds.unshift({ ...hold, code, createdAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) });
+      document.getElementById('holdsCount').textContent = state.holds.length;
+      document.getElementById('modalBadge').textContent = hold.type;
+      document.getElementById('modalTitle').textContent = hold.shop;
+      document.getElementById('modalCode').textContent = code;
+      document.getElementById('modalDetails').innerHTML = `
+        <div class="flex justify-between py-1.5 border-b border-[#F1F5F9]"><span class="text-[#64748B]">Item</span><span class="font-bold text-[#0F172A] text-right">${hold.item}</span></div>
+        <div class="flex justify-between py-1.5 border-b border-[#F1F5F9]"><span class="text-[#64748B]">Area</span><span class="font-semibold text-[#0F172A]">${hold.area}</span></div>
+        <div class="flex justify-between py-1.5 border-b border-[#F1F5F9]"><span class="text-[#64748B]">${hold.type.includes('Sell') ? 'Est. Payout' : 'Price / Est.'}</span><span class="font-extrabold tabular-nums text-[#0F172A]">${fmtINR(hold.price)}</span></div>
+        <div class="flex justify-between py-1.5"><span class="text-[#64748B]">Note</span><span class="font-medium text-[#0F766E] text-right">${hold.note}</span></div>`;
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      state.modalSecondsLeft = 7199;
+      const tick = () => {
+        const h = String(Math.floor(state.modalSecondsLeft / 3600)).padStart(2, '0');
+        const m = String(Math.floor((state.modalSecondsLeft % 3600) / 60)).padStart(2, '0');
+        const s = String(state.modalSecondsLeft % 60).padStart(2, '0');
+        document.getElementById('modalTimer').textContent = `${h}:${m}:${s}`;
+        if (state.modalSecondsLeft > 0) state.modalSecondsLeft--;
+      };
+      tick();
+      state.timerInterval = setInterval(tick, 1000);
+      document.getElementById('passModal').classList.remove('hidden');
+    }
+
+    function openPrivateQuote(shop, text) {
+      document.getElementById('pqShopName').textContent = shop.name;
+      document.getElementById('pqItemSummary').textContent = text;
+      document.getElementById('pqDoneMsg').classList.add('hidden');
+      document.getElementById('privateQuoteModal').classList.remove('hidden');
+    }
+
+    function openRequestForm(prefill = '') {
+      goTo('repair', false);
+      if (prefill) document.getElementById('reqModel').value = prefill;
+      document.getElementById('reqConfirmation').textContent = '';
+      setTimeout(() => document.getElementById('requestPhoneSection').scrollIntoView({ behavior: 'smooth' }), 60);
+    }
+
+    // ==================== EVENTS ====================
+    document.getElementById('brandHomeBtn').addEventListener('click', () => goTo('home'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => goTo(b.dataset.nav)));
+    document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.scrollReq) openRequestForm('');
+      else goTo(b.dataset.goto);
+    }));
+    document.querySelectorAll('.faq-tab').forEach(b => b.addEventListener('click', () => { state.faqTab = b.dataset.faq; renderFaqs(); }));
+    document.getElementById('zoneSelect').addEventListener('change', e => syncZone(e.target.value));
+    document.getElementById('zoneSelectMobile').addEventListener('change', e => syncZone(e.target.value));
+    document.getElementById('pitchToggleBtn').addEventListener('click', () => { state.pitchHints = !state.pitchHints; renderPitchHints(); });
+    document.getElementById('globalSearch').addEventListener('input', e => renderSearchDropdown(e.target.value));
+    document.addEventListener('click', e => { if (!e.target.closest('#globalSearch') && !e.target.closest('#searchDropdown')) document.getElementById('searchDropdown').classList.add('hidden'); });
+    document.getElementById('budgetSlider').addEventListener('input', e => { state.maxBudget = Number(e.target.value); renderFinder(); });
+    document.querySelectorAll('.budget-chip').forEach(b => b.addEventListener('click', () => { state.maxBudget = Number(b.dataset.budget); renderFinder(); }));
+    document.getElementById('resetFinderBtn').addEventListener('click', resetFinder);
+    document.querySelectorAll('.priority-btn').forEach(b => b.addEventListener('click', () => { state.priority = b.dataset.priority; renderFinder(); }));
+    document.getElementById('backToFinderBtn').addEventListener('click', () => { document.getElementById('modelDetailSection').classList.add('hidden'); document.getElementById('finderSection').classList.remove('hidden'); });
+    document.querySelectorAll('.fulfill-btn').forEach(b => b.addEventListener('click', () => { state.fulfillment = b.dataset.fulfill; renderModelDetail(); }));
+    document.getElementById('rotateCustomerBtn').addEventListener('click', () => {
+      state.rotationOffset += 1;
+      renderModelDetail();
+      const n = document.getElementById('rotationNote');
+      n.textContent = `Fair rotation simulated (Customer #${state.rotationOffset + 1}) — next eligible store in ${zoneLabels[state.zone]} moved into the spotlight slot!`;
+      n.classList.remove('hidden');
+    });
+    document.getElementById('calcBidsBtn').addEventListener('click', renderSellBids);
+    document.getElementById('sellModel').addEventListener('change', renderSellBids);
+    document.getElementById('pincodeInput').addEventListener('input', e => { state.storeQuery = e.target.value; renderStores(); });
+    document.getElementById('requestForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('reqConfirmation').textContent = `Request sent privately for “${document.getElementById('reqModel').value.trim()}” — stores reply in ~10m.`;
+      e.target.reset();
+    });
+    document.getElementById('closePassModal').addEventListener('click', () => document.getElementById('passModal').classList.add('hidden'));
+    document.getElementById('closePqModal').addEventListener('click', () => document.getElementById('privateQuoteModal').classList.add('hidden'));
+    document.getElementById('sendPqBtn').addEventListener('click', () => { const m = document.getElementById('pqDoneMsg'); m.textContent = 'Sent! Private reply arrives within ~10 minutes.'; m.classList.remove('hidden'); });
+    document.getElementById('openHoldsBtn').addEventListener('click', () => {
+      const el = document.getElementById('holdsList');
+      el.innerHTML = state.holds.length
+        ? state.holds.map(h => `<div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 space-y-1"><div class="flex justify-between"><span class="font-mono font-extrabold text-[#0D9488]">${h.code}</span><span class="text-[11px] text-[#64748B]">${h.createdAt}</span></div><div class="font-bold text-[#0F172A]">${h.item}</div><div class="text-[#64748B]">${h.shop} • ${fmtINR(h.price)}</div></div>`).join('')
+        : `<div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 text-center text-[#64748B]">No active bookings yet. Reserve a phone, inspect a refurbished unit, lock a sell quote, or book a repair slot.</div>`;
+      document.getElementById('holdsModal').classList.remove('hidden');
+    });
+    document.getElementById('closeHoldsModal').addEventListener('click', () => document.getElementById('holdsModal').classList.add('hidden'));
+
+    // ==================== INIT ====================
+    goTo('home', false);
+    renderPitchHints();
+    renderSell();
+    syncZone('gunjan');
+  </script>
+</body>
+</html>
