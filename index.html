@@ -592,42 +592,132 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- TAB 3: SELL PHONE (C2B BIDDING)                       -->
+    <!-- TAB 3: SELL PHONE (AI BASE PRICE + C2B BIDDING)       -->
     <!-- ===================================================== -->
     <section id="view-sell" class="view-panel hidden space-y-6">
-      <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-8 space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- LEFT: INTERACTIVE FORM -->
+        <div class="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-3xl p-5 sm:p-7 space-y-5">
           <div class="space-y-1.5">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-xs font-bold">Direct C2B Bidding • Platform Buys Nothing</span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Sell your used phone to the right local shop</h1>
-            <p class="text-xs sm:text-sm text-[#64748B]">Shops bid directly for your device — ranked with a <strong>Price Reliability Score</strong> to stop unfair inspection cuts.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-[11px] font-bold">✨ Smart Price Estimator (AI Preview)</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-[11px] font-bold">Direct C2B • Zero Warehouse</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Best Base Price nikalo, phir bidding start karo</h1>
+            <p class="text-xs sm:text-sm text-[#64748B]">Apne used phone ki purchase price, age, condition aur bill/box details bharo — instant fair starting bid &amp; deduction breakdown mil jayega.</p>
           </div>
+
+          <!-- Quick Presets -->
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span class="font-bold text-[#475569] mr-1">Quick try:</span>
+            <button type="button" data-sell-preset="moto" class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] border border-[#93C5FD] text-[#1D4ED8] font-bold cursor-pointer">Motorola G86 Power (₹17k, 11m)</button>
+            <button type="button" data-sell-preset="ip15" class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1D4ED8] font-semibold cursor-pointer">iPhone 15</button>
+            <button type="button" data-sell-preset="ip13" class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1D4ED8] font-semibold cursor-pointer">iPhone 13</button>
+            <button type="button" data-sell-preset="s22" class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1D4ED8] font-semibold cursor-pointer">Galaxy S22</button>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
-            <label class="space-y-1.5 block"><span class="font-bold text-[#475569]">Phone Model</span>
-              <select id="sellModel" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium">
-                <option value="42000">iPhone 15 (128GB)</option><option value="29500">iPhone 14 (128GB)</option><option value="24000">iPhone 13 (128GB)</option><option value="22500">OnePlus 11 (256GB)</option><option value="20000">Galaxy S22 (128GB)</option><option value="13500">Redmi Note 13 Pro</option>
+            <label class="space-y-1.5 block sm:col-span-2">
+              <span class="font-bold text-[#475569]">Phone Model (koi bhi model likho ya select karo)</span>
+              <input id="sellModelName" list="sellCatalogList" type="text" value="Motorola G86 Power" placeholder="e.g. Motorola G86 Power, iPhone 15, Redmi Note 13 Pro"
+                class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-semibold focus:outline-none focus:border-[#1D4ED8] focus:bg-white" />
+              <datalist id="sellCatalogList"></datalist>
+            </label>
+
+            <label class="space-y-1.5 block">
+              <span class="font-bold text-[#475569]">Naya Kitne Ka Kharida Tha (₹)</span>
+              <input id="sellNewPrice" type="number" min="1000" max="300000" step="500" value="17000"
+                class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-bold tabular-nums focus:outline-none focus:border-[#1D4ED8] focus:bg-white" />
+            </label>
+
+            <label class="space-y-1.5 block">
+              <div class="flex justify-between">
+                <span class="font-bold text-[#475569]">Kitna Purana Hai?</span>
+                <strong id="sellAgeLabel" class="text-[#1D4ED8]">11 months</strong>
+              </div>
+              <input id="sellAge" type="range" min="1" max="48" value="11" class="w-full accent-[#1D4ED8] mt-2 cursor-pointer" />
+              <div class="flex justify-between text-[10px] text-[#94A3B8]"><span>1m</span><span>12m</span><span>24m</span><span>48m</span></div>
+            </label>
+
+            <label class="space-y-1.5 block">
+              <span class="font-bold text-[#475569]">Body &amp; Screen Condition</span>
+              <select id="sellCondition" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium cursor-pointer">
+                <option value="flawless" selected>Zero dent, zero scratch (Flawless)</option>
+                <option value="good">Light micro-marks only (Good)</option>
+                <option value="fair">Visible scratches / minor dent</option>
+                <option value="damaged">Cracked glass / display issue</option>
               </select>
             </label>
-            <label class="space-y-1.5 block"><span class="font-bold text-[#475569]">Battery Health</span>
-              <select id="sellBattery" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium"><option value="1">85% or above</option><option value="0.92">75% – 84%</option><option value="0.8">Below 75%</option></select>
+
+            <label class="space-y-1.5 block">
+              <span class="font-bold text-[#475569]">Phone Khula / Repair Hua Hai?</span>
+              <select id="sellRepair" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium cursor-pointer">
+                <option value="sealed" selected>Nahi khula • Sab original hai</option>
+                <option value="serviced">Minor original service</option>
+                <option value="replaced">Screen / back / part replaced</option>
+              </select>
             </label>
-            <label class="space-y-1.5 block"><span class="font-bold text-[#475569]">Condition</span>
-              <select id="sellCondition" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium"><option value="1">Flawless</option><option value="0.9">Minor wear</option><option value="0.72">Cracked glass / dent</option></select>
+
+            <label class="space-y-1.5 block">
+              <span class="font-bold text-[#475569]">Battery Health</span>
+              <select id="sellBattery" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium cursor-pointer">
+                <option value="90+" selected>90% or above (Strong)</option>
+                <option value="80-89">80% – 89% (Normal)</option>
+                <option value="below80">Below 80% (Weak)</option>
+              </select>
             </label>
-            <label class="space-y-1.5 block"><span class="font-bold text-[#475569]">Box &amp; Bill</span>
-              <select id="sellBill" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium"><option value="1">Yes, bill available</option><option value="0.92">No bill available</option></select>
-            </label>
+
+            <div class="space-y-1.5">
+              <span class="font-bold text-[#475569] block">Available Accessories</span>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold cursor-pointer">
+                  <input id="sellHasBill" type="checkbox" checked class="accent-[#1D4ED8]" /> GST Bill
+                </label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold cursor-pointer">
+                  <input id="sellHasBox" type="checkbox" checked class="accent-[#1D4ED8]" /> Original Box
+                </label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold cursor-pointer">
+                  <input id="sellHasCharger" type="checkbox" checked class="accent-[#1D4ED8]" /> Original Charger
+                </label>
+              </div>
+            </div>
           </div>
-          <button id="calcBidsBtn" type="button" class="px-6 py-2.5 rounded-xl btn-blue text-xs sm:text-sm font-bold cursor-pointer">View Shop Bids →</button>
+
+          <button id="calcBidsBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl btn-blue text-xs sm:text-sm font-extrabold cursor-pointer">List for Direct Shop Bidding →</button>
         </div>
-        <aside class="lg:col-span-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-2.5 text-xs">
-          <div class="font-extrabold text-[#0F172A]">Transparent Deal Structure</div>
-          <div class="flex justify-between py-1 border-b border-[#E2E8F0]"><span>Platform buys phone?</span><strong class="text-[#047857]">No (₹0)</strong></div>
-          <div class="flex justify-between py-1 border-b border-[#E2E8F0]"><span>Customer fee</span><strong>₹199</strong></div>
-          <div class="flex justify-between py-1 border-b border-[#E2E8F0]"><span>Shop fee (Wallet)</span><strong>₹199</strong></div>
-          <p class="text-[11px] text-[#64748B] pt-1">Deal happens directly at the chosen shop. Free to walk away after inspection.</p>
+
+        <!-- RIGHT: LIVE AI VALUATION & BASE PRICE CARD -->
+        <aside id="aiValuationCard" class="lg:col-span-5 space-y-4">
+          <div class="hero-navy rounded-3xl p-5 sm:p-6 text-white space-y-4 shadow-lg">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-[10px] font-bold uppercase tracking-wider text-[#93C5FD]">AI Suggested Base Bid</span>
+              <span id="aiRetainedBadge" class="px-2 py-0.5 rounded-full bg-[#10B981]/20 text-[#6EE7B7] text-[10px] font-bold">66% retained</span>
+            </div>
+            <div class="space-y-1">
+              <div id="aiBasePrice" class="text-3xl sm:text-4xl font-extrabold tabular-nums tracking-tight">₹11,200</div>
+              <div class="text-xs text-slate-300">Expected Vapi shop bids: <strong id="aiBidRange" class="text-white">₹11,500 – ₹13,000</strong></div>
+            </div>
+            <div class="space-y-1">
+              <div class="h-2 rounded-full bg-white/15 overflow-hidden"><div id="aiMeterBar" class="h-full rounded-full bg-[#34D399] transition-all duration-300" style="width:66%;"></div></div>
+              <div class="flex justify-between text-[10px] text-slate-300"><span>Starting Base Bid</span><span id="aiFairValueLabel">Fair Value: ₹12,400</span></div>
+            </div>
+            <p id="aiAdviceText" class="text-xs text-slate-200 bg-white/10 border border-white/10 rounded-2xl p-3 leading-relaxed"></p>
+          </div>
+
+          <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="text-xs font-extrabold text-[#0F172A] uppercase tracking-wider">Transparent Price Breakdown</div>
+              <span class="text-[10px] font-semibold text-[#64748B]">Formula preview</span>
+            </div>
+            <div id="aiBreakdownList" class="space-y-1.5 text-xs"></div>
+            <div class="pt-2.5 border-t border-[#F1F5F9] space-y-1 text-[11px] text-[#64748B]">
+              <div>• <strong>Deal fee:</strong> ₹199 customer + ₹199 shop wallet on close (platform buys nothing).</div>
+              <div>• <strong>Next phase (Live Backend):</strong> Gemini Vision photo scan se dent/scratch auto-verify hoga.</div>
+            </div>
+          </div>
         </aside>
       </div>
+
       <div id="sellBidsList" class="space-y-3"></div>
     </section>
 
@@ -1330,7 +1420,22 @@
         return;
       }
       if (act.go === 'sell') {
-        if (act.sellValue) document.getElementById('sellModel').value = act.sellValue;
+        if (act.sellValue) {
+          const mapByVal = {
+            '42000': { name: 'Apple iPhone 15 (128GB)', price: 69900, age: 12 },
+            '29500': { name: 'Apple iPhone 14 (128GB)', price: 59900, age: 18 },
+            '24000': { name: 'Apple iPhone 13 (128GB)', price: 52900, age: 24 },
+            '22500': { name: 'OnePlus 11 (256GB)', price: 56999, age: 24 },
+            '20000': { name: 'Samsung Galaxy S22 (128GB)', price: 52999, age: 24 },
+            '13500': { name: 'Redmi Note 13 Pro', price: 25999, age: 18 }
+          };
+          const pr = mapByVal[act.sellValue];
+          if (pr) {
+            document.getElementById('sellModelName').value = pr.name;
+            document.getElementById('sellNewPrice').value = pr.price;
+            document.getElementById('sellAge').value = pr.age;
+          }
+        }
         goTo('sell');
         renderSellBids();
         return;
@@ -2373,40 +2478,162 @@
       document.querySelectorAll('[data-hub-used]').forEach(b => b.addEventListener('click', () => openDetail('used', b.dataset.hubUsed)));
     }
 
-    // ==================== TAB 3: SELL PHONE ====================
+    // ==================== TAB 3: AI BASE PRICE ESTIMATOR + C2B BIDDING ====================
+    const sellPresets = {
+      moto: { name: 'Motorola G86 Power', price: 17000, age: 11, cond: 'flawless', repair: 'sealed', bat: '90+', bill: true, box: true, chg: true },
+      ip15: { name: 'Apple iPhone 15 (128GB)', price: 69900, age: 12, cond: 'flawless', repair: 'sealed', bat: '90+', bill: true, box: true, chg: true },
+      ip13: { name: 'Apple iPhone 13 (128GB)', price: 52900, age: 24, cond: 'good', repair: 'sealed', bat: '80-89', bill: true, box: true, chg: false },
+      s22: { name: 'Samsung Galaxy S22 (128GB)', price: 52999, age: 24, cond: 'good', repair: 'sealed', bat: '80-89', bill: true, box: false, chg: true }
+    };
+
+    function populateSellCatalogList() {
+      const dl = document.getElementById('sellCatalogList');
+      if (!dl) return;
+      const items = ['Motorola G86 Power', ...newPhones.map(p => p.name)];
+      dl.innerHTML = Array.from(new Set(items)).map(n => `<option value="${esc(n)}"></option>`).join('');
+    }
+
+    function computeAiValuation() {
+      const name = (document.getElementById('sellModelName').value || 'Used Smartphone').trim();
+      const newPrice = Math.max(1000, Number(document.getElementById('sellNewPrice').value) || 17000);
+      const age = Math.min(48, Math.max(1, Number(document.getElementById('sellAge').value) || 11));
+      const cond = document.getElementById('sellCondition').value;
+      const repair = document.getElementById('sellRepair').value;
+      const bat = document.getElementById('sellBattery').value;
+      const hasBill = document.getElementById('sellHasBill').checked;
+      const hasBox = document.getElementById('sellHasBox').checked;
+      const hasCharger = document.getElementById('sellHasCharger').checked;
+
+      // Realistic Indian smartphone depreciation curve
+      let depRate = 0.14;
+      if (age <= 3) depRate = 0.12 + age * 0.02;
+      else if (age <= 6) depRate = 0.18 + (age - 3) * 0.02;
+      else if (age <= 12) depRate = 0.24 + (age - 6) * 0.016;
+      else if (age <= 24) depRate = 0.336 + (age - 12) * 0.012;
+      else if (age <= 36) depRate = 0.48 + (age - 24) * 0.011;
+      else depRate = Math.min(0.72, 0.612 + (age - 36) * 0.009);
+
+      const ageCut = Math.round(newPrice * depRate);
+      let val = newPrice - ageCut;
+      const rows = [
+        { label: `New purchase price (${name})`, amt: newPrice, kind: 'base' },
+        { label: `Age depreciation (${age} mo • -${Math.round(depRate * 100)}%)`, amt: -ageCut, kind: 'cut' }
+      ];
+
+      // Brand resale demand bonus
+      const lower = name.toLowerCase();
+      if (lower.includes('iphone') || lower.includes('apple')) {
+        const b = Math.round(val * 0.07); val += b;
+        rows.push({ label: 'Brand resale bonus (Apple demand)', amt: b, kind: 'plus' });
+      } else if (lower.includes('samsung') || lower.includes('oneplus') || lower.includes('pixel')) {
+        const b = Math.round(val * 0.02); val += b;
+        rows.push({ label: 'Brand resale bonus (High demand)', amt: b, kind: 'plus' });
+      }
+
+      // Condition
+      const condMult = { flawless: 1.0, good: 0.92, fair: 0.81, damaged: 0.62 }[cond] || 1;
+      if (condMult < 1) {
+        const cut = Math.round(val * (1 - condMult)); val -= cut;
+        const lbl = { good: 'Light marks deduction (-8%)', fair: 'Scratches/dent deduction (-19%)', damaged: 'Damage/glass deduction (-38%)' }[cond];
+        rows.push({ label: lbl, amt: -cut, kind: 'cut' });
+      } else {
+        rows.push({ label: 'Body condition (Zero dent/scratch)', amt: 0, kind: 'ok' });
+      }
+
+      // Open / Repair originality
+      const repMult = { sealed: 1.03, serviced: 0.96, replaced: 0.82 }[repair] || 1;
+      const repDelta = Math.round(val * (repMult - 1));
+      val += repDelta;
+      if (repair === 'sealed') rows.push({ label: 'Never opened • All original bonus (+3%)', amt: repDelta, kind: 'plus' });
+      else if (repair === 'serviced') rows.push({ label: 'Minor service history (-4%)', amt: repDelta, kind: 'cut' });
+      else rows.push({ label: 'Replaced part deduction (-18%)', amt: repDelta, kind: 'cut' });
+
+      // Battery health
+      const batMult = { '90+': 1.0, '80-89': 0.95, below80: 0.86 }[bat] || 1;
+      if (batMult < 1) {
+        const cut = Math.round(val * (1 - batMult)); val -= cut;
+        rows.push({ label: `Battery health (${bat === 'below80' ? '<80%' : '80–89%'})`, amt: -cut, kind: 'cut' });
+      }
+
+      // Accessories & Warranty
+      if (!hasBill) {
+        const cut = Math.min(800, Math.round(newPrice * 0.08)); val -= cut;
+        rows.push({ label: 'Missing GST bill', amt: -cut, kind: 'cut' });
+      }
+      if (!hasBox) {
+        val -= 300;
+        rows.push({ label: 'Missing original box', amt: -300, kind: 'cut' });
+      }
+      if (!hasCharger) {
+        val -= 400;
+        rows.push({ label: 'Missing original charger', amt: -400, kind: 'cut' });
+      }
+      if (hasBill && hasBox && hasCharger) {
+        rows.push({ label: 'Full kit (Bill + Box + Charger)', amt: 0, kind: 'ok' });
+      }
+      if (age <= 11 && hasBill && repair === 'sealed') {
+        const wb = Math.min(600, Math.round(newPrice * 0.03)); val += wb;
+        rows.push({ label: 'Active warranty bonus', amt: wb, kind: 'plus' });
+      }
+
+      const round100 = n => Math.max(1500, Math.round(n / 100) * 100);
+      const fairValue = round100(val);
+      const baseBid = round100(fairValue * 0.9);
+      const rangeLow = round100(baseBid + 300);
+      const rangeHigh = round100(fairValue + Math.max(400, newPrice * 0.04));
+      const retained = Math.min(95, Math.max(15, Math.round((fairValue / newPrice) * 100)));
+
+      return { name, newPrice, age, hasBill, hasBox, hasCharger, cond, repair, fairValue, baseBid, rangeLow, rangeHigh, retained, rows };
+    }
+
     function renderSellBids() {
-      const mEl = document.getElementById('sellModel');
-      const mName = mEl.selectedOptions[0].text;
-      let base = Number(mEl.value) * Number(document.getElementById('sellBattery').value) * Number(document.getElementById('sellCondition').value) * Number(document.getElementById('sellBill').value);
-      base = Math.max(Math.round(base / 100) * 100, 3500);
+      document.getElementById('sellAgeLabel').textContent = `${document.getElementById('sellAge').value} months`;
+      const v = computeAiValuation();
+
+      document.getElementById('aiBasePrice').textContent = fmtINR(v.baseBid);
+      document.getElementById('aiBidRange').textContent = `${fmtINR(v.rangeLow)} – ${fmtINR(v.rangeHigh)}`;
+      document.getElementById('aiRetainedBadge').textContent = `${v.retained}% value retained`;
+      document.getElementById('aiMeterBar').style.width = `${v.retained}%`;
+      document.getElementById('aiFairValueLabel').textContent = `Fair Value: ${fmtINR(v.fairValue)}`;
+
+      const kitList = [v.hasBill ? 'Bill' : null, v.hasBox ? 'Box' : null, v.hasCharger ? 'Charger' : null].filter(Boolean);
+      const kitStr = kitList.length ? kitList.join(' + ') : 'Phone only';
+      document.getElementById('aiAdviceText').innerHTML = `<strong>Advisor Note:</strong> <strong>${esc(v.name)}</strong> (${v.age}m, ${kitStr}) ke liye bidding <strong>${fmtINR(v.baseBid)}</strong> se start karna best hai — fair market se ~10% neeche start karne par Vapi ki zyada shops compete karengi aur offer <strong>${fmtINR(v.rangeLow)}–${fmtINR(v.rangeHigh)}</strong> tak jayega.`;
+
+      document.getElementById('aiBreakdownList').innerHTML = v.rows.map(r => {
+        const valText = r.kind === 'base' ? fmtINR(r.amt) : r.kind === 'ok' ? '₹0 (Best)' : r.amt > 0 ? `+${fmtINR(r.amt)}` : `−${fmtINR(Math.abs(r.amt))}`;
+        const color = r.kind === 'plus' || r.kind === 'ok' ? 'text-[#047857]' : r.kind === 'cut' ? 'text-[#DC2626]' : 'text-[#0F172A]';
+        return `<div class="flex justify-between gap-2 py-1 border-b border-[#F1F5F9] last:border-b-0"><span class="text-[#475569]">${esc(r.label)}</span><strong class="${color} tabular-nums shrink-0">${valText}</strong></div>`;
+      }).join('') + `<div class="flex justify-between gap-2 pt-2 text-sm border-t border-[#E2E8F0]"><span class="font-extrabold text-[#0F172A]">Recommended Base Bid</span><strong class="text-[#1D4ED8] tabular-nums">${fmtINR(v.baseBid)}</strong></div>`;
+
       const bids = [
-        { shop: 'Chala Tech Gallery', amt: base + 500, rel: 97, badge: 'Top Reliable Bid', safe: true, note: 'Avg deduction ₹100 • Direct UPI' },
-        { shop: 'Gunjan Mobile Hub', amt: base + 200, rel: 95, safe: true, note: 'Transparent checklist check' },
-        { shop: 'GIDC Gadget Square', amt: base, rel: 93, safe: true, note: 'On-spot counter payout' },
-        { shop: 'New Bidder (Demo)', amt: base + 1200, rel: 72, safe: false, note: 'Caution: frequent inspection cuts' }
+        { shop: 'Chala Tech Gallery', amt: v.rangeHigh - 200, rel: 97, badge: 'Top Reliable Bid', safe: true, note: 'Avg deduction ₹100 • Direct UPI' },
+        { shop: 'Gunjan Mobile Hub', amt: v.fairValue, rel: 95, safe: true, note: 'Transparent checklist check' },
+        { shop: 'GIDC Gadget Square', amt: v.baseBid + 300, rel: 93, safe: true, note: 'On-spot counter payout' },
+        { shop: 'New Bidder (Demo)', amt: v.rangeHigh + 700, rel: 72, safe: false, note: 'Caution: frequent inspection cuts' }
       ];
       document.getElementById('sellBidsList').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-extrabold text-[#0F172A]">4 Direct Shop Bids for ${mName}</h2>
+          <h2 class="text-base font-extrabold text-[#0F172A]">4 Direct Shop Bids starting from ${fmtINR(v.baseBid)} — ${esc(v.name)}</h2>
           <span class="text-xs text-[#64748B]">₹199 customer + ₹199 shop fee on close</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">${bids.map(b => `
           <div class="bg-white rounded-2xl p-4 flex items-center justify-between gap-3 ${b.badge ? 'border-2 border-[#1D4ED8]' : b.safe ? 'border border-[#E2E8F0]' : 'border border-[#FDE68A] bg-[#FFFBEB]'}">
             <div class="space-y-1 min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-sm font-extrabold truncate">${b.shop}</span>
-                ${b.badge ? `<span class="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold">${b.badge}</span>` : ''}
+                <span class="text-sm font-extrabold truncate">${esc(b.shop)}</span>
+                ${b.badge ? `<span class="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold">${esc(b.badge)}</span>` : ''}
                 ${!b.safe ? `<span class="px-2 py-0.5 rounded-full bg-white text-[#B45309] border border-[#FDE68A] text-[10px] font-bold">Low Reliability</span>` : ''}
               </div>
-              <div class="text-xs text-[#64748B]">Reliability <strong>${b.rel}%</strong> • ${b.note}</div>
+              <div class="text-xs text-[#64748B]">Reliability <strong>${b.rel}%</strong> • ${esc(b.note)}</div>
             </div>
             <div class="text-right shrink-0 space-y-1">
               <div class="text-lg font-extrabold tabular-nums">${fmtINR(b.amt)}</div>
-              <button data-sb="${b.shop}" data-sa="${b.amt}" class="px-3.5 py-1.5 rounded-xl ${b.safe ? 'btn-blue' : 'btn-navy'} text-xs font-bold cursor-pointer">Accept Bid</button>
+              <button data-sb="${esc(b.shop)}" data-sa="${b.amt}" class="px-3.5 py-1.5 rounded-xl ${b.safe ? 'btn-blue' : 'btn-navy'} text-xs font-bold cursor-pointer">Accept Bid</button>
             </div>
           </div>`).join('')}</div>`;
       document.querySelectorAll('[data-sb]').forEach(btn => btn.addEventListener('click', () => {
-        createPass({ type: 'C2B Direct Sell Deal', item: `Sell ${mName}`, shop: btn.dataset.sb, area: zoneLabels[state.zone], price: Number(btn.dataset.sa), fee: 199, isSell: true });
+        createPass({ type: 'C2B Direct Sell Deal', item: `Sell ${v.name} (Base ${fmtINR(v.baseBid)}, ${v.age}m, ${kitStr})`, shop: btn.dataset.sb, area: zoneLabels[state.zone], price: Number(btn.dataset.sa), fee: 199, isSell: true });
       }));
     }
 
@@ -2640,7 +2867,29 @@
     });
     document.getElementById('usedBrandFilter').addEventListener('change', e => { state.usedBrand = e.target.value; renderUsed(); });
     document.getElementById('usedPriceFilter').addEventListener('change', e => { state.usedPrice = e.target.value; renderUsed(); });
-    document.getElementById('calcBidsBtn').addEventListener('click', renderSellBids);
+    ['sellModelName', 'sellNewPrice', 'sellAge', 'sellCondition', 'sellRepair', 'sellBattery', 'sellHasBill', 'sellHasBox', 'sellHasCharger'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(el.type === 'text' || el.type === 'number' || el.type === 'range' ? 'input' : 'change', renderSellBids);
+    });
+    document.querySelectorAll('[data-sell-preset]').forEach(btn => btn.addEventListener('click', () => {
+      const p = sellPresets[btn.dataset.sellPreset];
+      if (!p) return;
+      document.getElementById('sellModelName').value = p.name;
+      document.getElementById('sellNewPrice').value = p.price;
+      document.getElementById('sellAge').value = p.age;
+      document.getElementById('sellCondition').value = p.cond;
+      document.getElementById('sellRepair').value = p.repair;
+      document.getElementById('sellBattery').value = p.bat;
+      document.getElementById('sellHasBill').checked = p.bill;
+      document.getElementById('sellHasBox').checked = p.box;
+      document.getElementById('sellHasCharger').checked = p.chg;
+      renderSellBids();
+    }));
+    document.getElementById('calcBidsBtn').addEventListener('click', () => {
+      renderSellBids();
+      const el = document.getElementById('sellBidsList');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     document.getElementById('clearCmpBtn').addEventListener('click', () => { state.compareIds = []; document.getElementById('compareBar').classList.add('hidden'); renderNew(); });
     document.getElementById('openCmpBtn').addEventListener('click', () => {
       const items = state.compareIds.map(id => newPhones.find(x => x.id === id)).filter(Boolean);
@@ -2678,6 +2927,7 @@
     // ==================== INIT ====================
     initMegaNav();
     populateBrandDropdown();
+    populateSellCatalogList();
     renderAllHub();
     renderNew();
     renderUsed();
