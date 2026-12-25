@@ -81,9 +81,6 @@
         </button>
 
         <div class="flex items-center gap-2 shrink-0">
-          <button data-goto="offers" type="button" class="hidden md:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-[11px] font-bold text-[#B45309] cursor-pointer hover:bg-[#FEF3C7]">
-            Advertise Here
-          </button>
           <label class="flex items-center gap-1.5 h-9 px-3 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold text-[#0F172A] cursor-pointer hover:border-[#1D4ED8]">
             <svg class="w-3.5 h-3.5 text-[#1D4ED8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
             <select id="zoneSelect" class="bg-transparent focus:outline-none cursor-pointer">
@@ -98,14 +95,13 @@
         </div>
       </div>
 
-      <!-- Dedicated Tabs -->
+      <!-- Pure Customer-Facing Tabs (B2B Ads/Plans kept out of buyer UI) -->
       <nav class="flex items-center gap-1.5 py-2 border-t border-[#F1F5F9] overflow-x-auto no-scrollbar" role="tablist">
         <button data-nav="new" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">New phones</button>
         <button data-nav="used" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Used phones</button>
         <button data-nav="sell" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Sell phone</button>
         <button data-nav="accessories" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Accessories</button>
-        <button data-nav="offers" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Ads &amp; offers</button>
-        <button data-nav="directory" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Directory &amp; plans</button>
+        <button data-nav="directory" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Shops</button>
       </nav>
     </div>
   </header>
@@ -147,7 +143,7 @@
           </div>
         </div>
 
-        <!-- BRAND ADVERTISEMENT BANNER (Monetization Slot #1) -->
+        <!-- CUSTOMER-FACING SPONSORED BRAND BANNER (no B2B booking clutter) -->
         <div class="brand-ad-grad rounded-2xl p-4 sm:p-5 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 border border-white/10">
           <div class="flex items-center gap-4">
             <div class="w-16 h-20 rounded-xl bg-white p-1.5 shrink-0 flex items-center justify-center shadow-lg">
@@ -155,16 +151,15 @@
             </div>
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-white/15 border border-white/25 text-[10px] font-bold uppercase tracking-wider text-[#6EE7B7]">Sponsored Brand Banner</span>
-                <span class="text-[11px] text-slate-300">Launch Spotlight • Vapi Authorized Stores</span>
+                <span class="px-2 py-0.5 rounded bg-white/15 border border-white/25 text-[10px] font-bold uppercase tracking-wider text-[#6EE7B7]">Sponsored</span>
+                <span class="text-[11px] text-slate-300">Flagship Launch • Authorized Vapi Stores</span>
               </div>
-              <div class="text-base sm:text-lg font-extrabold">iQOO 15 Flagship Week — Live Demo Ready in Gunjan &amp; Chala</div>
-              <div class="text-xs text-slate-300">Example of paid brand campaign slot: brands &amp; distributors can promote flagship launches directly to local buyers.</div>
+              <div class="text-base sm:text-lg font-extrabold">iQOO 15 Launch Week — Live Demo Ready in Gunjan &amp; Chala</div>
+              <div class="text-xs text-slate-300">Check sealed-box availability, full specs &amp; same-day pickup near you.</div>
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button data-open-ad-model="n9" type="button" class="px-4 py-2 rounded-xl bg-white text-[#0F172A] text-xs font-extrabold cursor-pointer hover:bg-slate-100">View Specs &amp; Shops</button>
-            <button data-open-ad-book="Brand Launch Banner" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/25 text-white text-xs font-semibold cursor-pointer hover:bg-white/20">Book Ad Slot</button>
           </div>
         </div>
 
@@ -221,17 +216,17 @@
         <!-- 4-Column Product Grid (Real Photos!) -->
         <div id="newGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
-        <!-- LOCAL SHOP ADVERTISEMENT BANNER (Monetization Slot #2) -->
+        <!-- CUSTOMER-FACING LOCAL PROMO BANNER -->
         <div class="rounded-2xl bg-gradient-to-r from-[#FFF7ED] via-white to-[#EFF6FF] border border-[#FED7AA] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-[#0F172A] text-white text-[10px] font-bold uppercase tracking-wider">Sponsored Shop Ad</span>
-              <span class="text-[11px] font-bold text-[#EA580C]">Gunjan, Vapi • Festive Exchange Offer</span>
+              <span class="px-2 py-0.5 rounded bg-[#0F172A] text-white text-[10px] font-bold uppercase tracking-wider">Featured Offer</span>
+              <span class="text-[11px] font-bold text-[#EA580C]">Gunjan, Vapi • Exchange Special</span>
             </div>
             <div class="text-sm sm:text-base font-extrabold text-[#0F172A]">Gunjan Mobile Hub — Extra ₹3,000 Exchange Bonus + Free Tempered Glass &amp; Cover</div>
-            <div class="text-xs text-[#64748B]">Want your shop’s Diwali or weekend deal featured right here? Book a local ad slot in seconds.</div>
+            <div class="text-xs text-[#64748B]">Bring your old phone when upgrading to eligible 5G flagships &amp; get in-store bonus perks.</div>
           </div>
-          <button data-open-ad-book="Shop Sponsored Banner" type="button" class="px-4 py-2 rounded-xl btn-navy text-xs font-bold shrink-0 cursor-pointer">Advertise Your Shop →</button>
+          <button data-goto="sell" type="button" class="px-4 py-2 rounded-xl btn-navy text-xs font-bold shrink-0 cursor-pointer">Check Exchange Value →</button>
         </div>
 
         <!-- Subtle Used Phone Cross-Link CTA -->
@@ -417,126 +412,28 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- TAB 5: ADVERTISEMENT & OFFERS MODULE                  -->
+    <!-- TAB 5: SHOPS DIRECTORY (Pure Customer View)           -->
     <!-- ===================================================== -->
-    <section id="view-offers" class="view-panel hidden space-y-6">
-      <!-- Hero Banner -->
-      <div class="hero-navy rounded-3xl p-6 sm:p-8 text-white grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-        <div class="lg:col-span-8 space-y-2.5">
-          <div class="text-[11px] font-bold uppercase tracking-widest text-[#FCD34D]">Advertisement Module • Brands, Shops &amp; Local Campaigns</div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold">Live Sponsored Ads &amp; Festival Offers</h1>
-          <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">Dedicated ad placements for <strong>phone brands</strong> (launch weeks), <strong>local shops</strong> (Diwali, EMI weekends, clearance), and <strong>partner businesses</strong> — reaching high-intent Vapi phone buyers.</p>
-        </div>
-        <div class="lg:col-span-4 flex lg:justify-end">
-          <button data-open-ad-book="Custom Campaign" type="button" class="px-5 py-2.5 rounded-xl bg-white text-[#0F172A] text-xs font-extrabold cursor-pointer hover:bg-slate-100">Book an Advertisement →</button>
-        </div>
-      </div>
-
-      <!-- Filter Pills -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div id="adFilterPills" class="flex flex-wrap gap-1.5 text-xs"></div>
-        <span class="text-xs text-[#64748B]">All ads clearly marked “Sponsored” for buyer trust</span>
-      </div>
-
-      <!-- Active Ad & Offer Cards -->
-      <div id="offersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
-      <!-- Transparent Ad Placement Rate Card -->
-      <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 sm:p-7 space-y-5">
-        <div>
-          <h2 class="text-xl font-extrabold text-[#0F172A]">Advertisement Placements &amp; Sample Rate Card</h2>
-          <p class="text-xs text-[#64748B]">Built for mobile shops, smartphone brands (Samsung, Apple, vivo, iQOO) &amp; finance/accessory partners.</p>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
-          <div class="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-2">
-            <span class="px-2 py-0.5 rounded bg-[#0F172A] text-white text-[10px] font-bold uppercase">Brand Slot</span>
-            <div class="text-sm font-extrabold text-[#0F172A]">Brand Launch Banner</div>
-            <div class="text-xl font-extrabold text-[#1D4ED8]">₹4,000<span class="text-xs font-normal text-[#64748B]"> / week</span></div>
-            <p class="text-[#64748B]">Full-width hero spotlight directly on New phones tab.</p>
-            <button data-open-ad-book="Brand Launch Banner" class="w-full py-2 rounded-lg btn-navy text-xs font-bold cursor-pointer">Request Slot</button>
-          </div>
-          <div class="rounded-2xl border border-[#FED7AA] bg-[#FFF7ED] p-4 space-y-2">
-            <span class="px-2 py-0.5 rounded bg-[#EA580C] text-white text-[10px] font-bold uppercase">Shop Ad</span>
-            <div class="text-sm font-extrabold text-[#0F172A]">Sponsored Shop Banner</div>
-            <div class="text-xl font-extrabold text-[#C2410C]">₹1,500<span class="text-xs font-normal text-[#64748B]"> / week</span></div>
-            <p class="text-[#64748B]">Promote store offers, weekends &amp; instant exchange bonus.</p>
-            <button data-open-ad-book="Shop Sponsored Banner" class="w-full py-2 rounded-lg btn-blue text-xs font-bold cursor-pointer">Request Slot</button>
-          </div>
-          <div class="rounded-2xl border border-[#FCD34D] bg-[#FFFBEB] p-4 space-y-2">
-            <span class="px-2 py-0.5 rounded bg-[#B45309] text-white text-[10px] font-bold uppercase">Festival</span>
-            <div class="text-sm font-extrabold text-[#0F172A]">Diwali / Festive Pack</div>
-            <div class="text-xl font-extrabold text-[#B45309]">₹2,500<span class="text-xs font-normal text-[#64748B]"> / campaign</span></div>
-            <p class="text-[#64748B]">Pinned festive tie-up card + offer badge on shop listings.</p>
-            <button data-open-ad-book="Diwali / Festive Pack" class="w-full py-2 rounded-lg btn-blue text-xs font-bold cursor-pointer">Request Slot</button>
-          </div>
-          <div class="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-2">
-            <span class="px-2 py-0.5 rounded bg-[#1D4ED8] text-white text-[10px] font-bold uppercase">Partner</span>
-            <div class="text-sm font-extrabold text-[#0F172A]">Finance / Accessories Ad</div>
-            <div class="text-xl font-extrabold text-[#0F172A]">₹999<span class="text-xs font-normal text-[#64748B]"> / week</span></div>
-            <p class="text-[#64748B]">EMI providers, insurance &amp; local accessory brand promos.</p>
-            <button data-open-ad-book="Finance / Accessories Ad" class="w-full py-2 rounded-lg btn-navy text-xs font-bold cursor-pointer">Request Slot</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================== -->
-    <!-- TAB 6: DIRECTORY & PLANS / WALLET                     -->
-    <!-- ===================================================== -->
-    <section id="view-directory" class="view-panel hidden space-y-7">
+    <section id="view-directory" class="view-panel hidden space-y-6">
       <div class="space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 class="text-2xl font-extrabold text-[#0F172A]">Real Vapi Shop Directory</h1>
-            <p class="text-xs sm:text-sm text-[#64748B]">Every partner shop gets its own ready-made storefront + local audience.</p>
+            <h1 class="text-2xl font-extrabold text-[#0F172A]">Verified Mobile Shops in Vapi</h1>
+            <p class="text-xs sm:text-sm text-[#64748B]">Explore trusted physical mobile stores near your area with live stock confirmation &amp; timings.</p>
           </div>
           <div id="dirFilterPills" class="flex gap-1.5 text-xs"></div>
         </div>
         <div id="dirGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
-
-      <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 sm:p-7 space-y-5">
-        <div class="space-y-1">
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold">Merchant Revenue Model</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">Listing Pack, Fixed Commission &amp; Wallet</h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div class="rounded-2xl border-2 border-[#1D4ED8] bg-[#EFF6FF]/40 p-5 space-y-2">
-            <div class="font-bold uppercase text-[#1D4ED8]">Listing Pack</div>
-            <div class="text-2xl font-extrabold">₹1,000<span class="text-xs font-medium text-[#64748B]"> / mo</span></div>
-            <p class="text-[#334155]">10 active listings/month + ready storefront + local audience.</p>
-          </div>
-          <div class="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 space-y-2">
-            <div class="font-bold uppercase text-[#047857]">Fixed Commission</div>
-            <div class="text-2xl font-extrabold">₹199 + ₹199</div>
-            <p class="text-[#334155]">₹199 customer + ₹199 shop on closed phone deals (fixed, zero % cut).</p>
-          </div>
-          <div class="rounded-2xl border border-[#E2E8F0] bg-[#FFF7ED] p-5 space-y-2">
-            <div class="font-bold uppercase text-[#C2410C]">Sponsored Ads</div>
-            <div class="text-2xl font-extrabold">₹999 – ₹4,000</div>
-            <p class="text-[#334155]">Dedicated placements for shops, brands &amp; festival campaigns.</p>
-          </div>
-        </div>
-        <div class="rounded-2xl bg-[#0F172A] text-white p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="text-xs font-bold uppercase tracking-wider text-[#60A5FA]">Interactive Shop Wallet Demo</div>
-            <div class="text-xs sm:text-sm text-slate-300">Direct counter sale? ₹199 deducts automatically into Wallet (goes negative until settled).</div>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <div class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-center">
-              <div class="text-[10px] text-slate-300 uppercase">Balance</div>
-              <div id="walletBal" class="text-lg font-mono font-extrabold text-[#34D399]">₹0</div>
-            </div>
-            <button id="simDealBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-[#1D4ED8] text-xs font-bold cursor-pointer">Direct Deal (−₹199)</button>
-            <button id="simSettleBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white text-[#0F172A] text-xs font-bold cursor-pointer">Settle +₹1,000</button>
-          </div>
-        </div>
-      </div>
     </section>
 
     <footer class="pt-5 pb-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
       <div><strong class="text-[#0F172A]">Vapi Market</strong> — Direct Bridge Between Customers &amp; Local Mobile Shops</div>
-      <div>Real reference phone imagery • Sample shop prices &amp; stock • Zero inventory</div>
+      <div class="flex items-center gap-3">
+        <span>Sample shop prices &amp; stock</span>
+        <span class="text-[#CBD5E1]">•</span>
+        <span class="text-[#64748B]">Ads, listing packs &amp; wallet live inside the separate B2B Shop Portal</span>
+      </div>
     </footer>
   </main>
 
@@ -576,42 +473,6 @@
         <div class="text-xs text-[#1E3A8A]">Valid for <span id="modalTimer" class="font-mono font-bold">01:59:59</span></div>
       </div>
       <div id="modalDetails" class="space-y-2 text-xs"></div>
-    </div>
-  </div>
-
-  <!-- MODAL: ADVERTISE BOOKING -->
-  <div id="adBookModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <div>
-          <div class="text-xs font-bold text-[#1D4ED8]">Advertisement Module</div>
-          <h3 class="text-base font-extrabold text-[#0F172A]">Book an Ad Slot on Vapi Market</h3>
-        </div>
-        <button id="closeAdModal" type="button" class="px-2.5 py-1 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#64748B] cursor-pointer">Close</button>
-      </div>
-      <form id="adForm" class="space-y-3 text-xs">
-        <label class="space-y-1 block"><span class="font-bold text-[#475569]">Who is advertising?</span>
-          <select id="adType" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium">
-            <option>Local Mobile Shop</option>
-            <option>Smartphone Brand / Distributor</option>
-            <option>Accessories / EMI / Local Business</option>
-          </select>
-        </label>
-        <label class="space-y-1 block"><span class="font-bold text-[#475569]">Placement</span>
-          <select id="adSlot" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium">
-            <option>Brand Launch Banner (₹4,000/wk)</option>
-            <option>Shop Sponsored Banner (₹1,500/wk)</option>
-            <option>Diwali / Festive Pack (₹2,500)</option>
-            <option>Finance / Accessories Ad (₹999/wk)</option>
-            <option>Custom Campaign</option>
-          </select>
-        </label>
-        <input id="adBizName" type="text" required placeholder="Shop / Brand Name (e.g. Gunjan Mobile Hub)" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm focus:outline-none focus:border-[#1D4ED8]" />
-        <input id="adHeadline" type="text" required placeholder="Offer Headline (e.g. Diwali ₹3,000 Exchange Bonus)" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm focus:outline-none focus:border-[#1D4ED8]" />
-        <input id="adContact" type="text" required placeholder="Phone or WhatsApp number" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm focus:outline-none focus:border-[#1D4ED8]" />
-        <button type="submit" class="w-full py-2.5 rounded-xl btn-blue text-xs font-bold cursor-pointer">Submit Ad Request</button>
-        <div id="adConfirmMsg" class="hidden text-center font-semibold text-[#047857]"></div>
-      </form>
     </div>
   </div>
 
@@ -1032,26 +893,7 @@
       }));
     }
 
-    // ==================== TAB 5: ADS & OFFERS ====================
-    function renderOffers() {
-      const filters = ['All', 'Brand Ads', 'Shop Festival', 'Partner / Bundle'];
-      document.getElementById('adFilterPills').innerHTML = filters.map(f => `<button data-af="${f}" class="px-3.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${f === state.adFilter ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-[#475569] border-[#E2E8F0]'}">${f}</button>`).join('');
-      document.querySelectorAll('[data-af]').forEach(b => b.addEventListener('click', () => { state.adFilter = b.dataset.af; renderOffers(); }));
-
-      const list = adsData.filter(a => state.adFilter === 'All' || a.kind === state.adFilter);
-      document.getElementById('offersGrid').innerHTML = list.map(o => `<article class="rounded-3xl bg-gradient-to-br ${o.accent} border p-6 space-y-3">
-        <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-bold uppercase">${o.tag}</span><span class="text-[11px] font-semibold text-[#475569]">${o.valid}</span></div>
-        <h3 class="text-lg font-extrabold text-[#0F172A]">${o.title}</h3>
-        <p class="text-xs text-[#334155] leading-relaxed">${o.desc}</p>
-        <div class="pt-3 border-t border-black/10 flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-[#0F172A]">${o.sponsor}</span>
-          <button data-goto-new="1" class="px-3 py-1.5 rounded-xl btn-navy text-xs font-bold cursor-pointer">Browse Phones</button>
-        </div>
-      </article>`).join('');
-      document.querySelectorAll('[data-goto-new]').forEach(b => b.addEventListener('click', () => goTo('new')));
-    }
-
-    // ==================== TAB 6: DIRECTORY & WALLET ====================
+    // ==================== TAB 5: SHOPS DIRECTORY ====================
     function renderDir() {
       const filters = ['all', 'gunjan', 'chala', 'gidc'];
       document.getElementById('dirFilterPills').innerHTML = filters.map(f => `<button data-df="${f}" class="px-3 py-1.5 rounded-xl border font-semibold capitalize cursor-pointer ${f === state.dirFilter ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-[#475569] border-[#E2E8F0]'}">${f}</button>`).join('');
@@ -1063,14 +905,9 @@
           <span class="px-2 py-0.5 rounded-lg bg-[#ECFDF5] text-[#047857] text-xs font-bold">${s.rating}★</span>
         </div>
         <div class="text-xs text-[#64748B]">${s.addr} • ${s.hours}</div>
-        <div class="pt-2 border-t border-[#F1F5F9] flex justify-between text-[11px]"><span class="text-[#64748B]">Pack: <strong>${s.listings}</strong></span><span class="font-bold text-[#047857]">${s.accuracy} accurate</span></div>
+        <div class="flex flex-wrap gap-1">${s.perks.slice(0, 2).map(pk => `<span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-semibold">${pk}</span>`).join('')}</div>
+        <div class="pt-2 border-t border-[#F1F5F9] flex justify-between text-[11px]"><span class="text-[#64748B]">Verified physical store</span><span class="font-bold text-[#047857]">${s.accuracy} stock accuracy</span></div>
       </article>`).join('');
-    }
-
-    function renderWallet() {
-      const el = document.getElementById('walletBal');
-      el.textContent = (state.wallet < 0 ? '−₹' : '₹') + Math.abs(state.wallet).toLocaleString('en-IN');
-      el.className = `text-lg font-mono font-extrabold ${state.wallet < 0 ? 'text-[#F87171]' : 'text-[#34D399]'}`;
     }
 
     // ==================== COMPARE ====================
@@ -1092,7 +929,7 @@
       const code = 'VM-' + Math.floor(1000 + Math.random() * 9000);
       state.orders.unshift({ ...h, code, time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) });
       document.getElementById('ordersCount').textContent = state.orders.length;
-      if (h.fee > 0) { state.wallet -= h.fee; renderWallet(); }
+      if (h.fee > 0) { state.wallet -= h.fee; }
       document.getElementById('modalBadge').textContent = h.type;
       document.getElementById('modalTitle').textContent = h.shop;
       document.getElementById('modalCode').textContent = code;
@@ -1115,23 +952,11 @@
       document.getElementById('passModal').classList.remove('hidden');
     }
 
-    function openAdBookModal(slotName = '') {
-      document.getElementById('adConfirmMsg').classList.add('hidden');
-      if (slotName) {
-        const sel = document.getElementById('adSlot');
-        for (const opt of sel.options) {
-          if (opt.text.toLowerCase().includes(slotName.toLowerCase())) { sel.value = opt.text; break; }
-        }
-      }
-      document.getElementById('adBookModal').classList.remove('hidden');
-    }
-
     // ==================== EVENTS ====================
     document.getElementById('brandHomeBtn').addEventListener('click', () => goTo('new'));
     document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => goTo(b.dataset.nav)));
     document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => goTo(b.dataset.goto)));
     document.querySelectorAll('[data-open-ad-model]').forEach(b => b.addEventListener('click', () => openDetail('new', b.dataset.openAdModel)));
-    document.querySelectorAll('[data-open-ad-book]').forEach(b => b.addEventListener('click', () => openAdBookModal(b.dataset.openAdBook)));
     document.getElementById('zoneSelect').addEventListener('change', e => {
       state.zone = e.target.value;
       if (!document.getElementById('detailSection').classList.contains('hidden')) renderDetail();
@@ -1167,8 +992,6 @@
     document.getElementById('usedBrandFilter').addEventListener('change', e => { state.usedBrand = e.target.value; renderUsed(); });
     document.getElementById('usedPriceFilter').addEventListener('change', e => { state.usedPrice = e.target.value; renderUsed(); });
     document.getElementById('calcBidsBtn').addEventListener('click', renderSellBids);
-    document.getElementById('simDealBtn').addEventListener('click', () => { state.wallet -= 199; renderWallet(); });
-    document.getElementById('simSettleBtn').addEventListener('click', () => { state.wallet += 1000; renderWallet(); });
     document.getElementById('clearCmpBtn').addEventListener('click', () => { state.compareIds = []; document.getElementById('compareBar').classList.add('hidden'); renderNew(); });
     document.getElementById('openCmpBtn').addEventListener('click', () => {
       const items = state.compareIds.map(id => newPhones.find(x => x.id === id)).filter(Boolean);
@@ -1182,14 +1005,6 @@
     });
     document.getElementById('closeCmpModal').addEventListener('click', () => document.getElementById('cmpModal').classList.add('hidden'));
     document.getElementById('closePassModal').addEventListener('click', () => document.getElementById('passModal').classList.add('hidden'));
-    document.getElementById('closeAdModal').addEventListener('click', () => document.getElementById('adBookModal').classList.add('hidden'));
-    document.getElementById('adForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const msg = document.getElementById('adConfirmMsg');
-      msg.textContent = `Ad request submitted for “${document.getElementById('adBizName').value.trim()}” — team will confirm placement shortly!`;
-      msg.classList.remove('hidden');
-      e.target.reset();
-    });
     document.getElementById('openReqBtn').addEventListener('click', () => { document.getElementById('reqMsg').classList.add('hidden'); document.getElementById('reqModal').classList.remove('hidden'); });
     document.getElementById('closeReqModal').addEventListener('click', () => document.getElementById('reqModal').classList.add('hidden'));
     document.getElementById('reqForm').addEventListener('submit', e => { e.preventDefault(); const m = document.getElementById('reqMsg'); m.textContent = `Sent to Vapi shops for “${document.getElementById('reqModel').value.trim()}”!`; m.classList.remove('hidden'); e.target.reset(); });
@@ -1207,9 +1022,7 @@
     renderUsed();
     renderSellBids();
     renderAcc();
-    renderOffers();
     renderDir();
-    renderWallet();
   </script>
 </body>
 </html>
