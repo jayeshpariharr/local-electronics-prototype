@@ -86,7 +86,7 @@ window.PHONE_CATALOG = [
     "seg": "tba",
     "spec": "256 / 512 GB",
     "status": "Model listed on Croma; variant price to verify",
-    "img": "https://www.sathya.store/img/product/iWgOJbP5YTuUcroA.png",
+    "img": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro.jpg",
     "searchPhotoUrl": "https://www.google.com/search?tbm=isch&q=Apple%20iPhone%2017%20Pro%20phone%20product%20photo",
     "needs": [
       "5G Budget",
@@ -346,7 +346,7 @@ window.PHONE_CATALOG = [
     "seg": "25-50k",
     "spec": "8 GB • 256 GB • Berry, Fog, Lavender, Obsidian",
     "status": "Store-only in surfaced listing",
-    "img": "https://cdn.beebom.com/mobile/google-pixel-10a-front-back-1.png",
+    "img": "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-10a.jpg",
     "searchPhotoUrl": "https://www.google.com/search?tbm=isch&q=Google%20Pixel%2010A%20phone%20product%20photo",
     "needs": [
       "Performance",
@@ -2785,7 +2785,7 @@ window.PHONE_CATALOG = [
     "seg": "50k+",
     "spec": "12 GB • 256 GB • Velvet Red",
     "status": "Retailer-listed",
-    "img": "https://www.mistermobile.com.sg/wp-content/uploads/2025/10/Oppo-Find-X9-Titanium-Grey-1.png",
+    "img": "https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x9.jpg",
     "searchPhotoUrl": "https://www.google.com/search?tbm=isch&q=OPPO%20Find%20X9%205G%20phone%20product%20photo",
     "needs": [
       "Flagship",
@@ -2896,7 +2896,7 @@ window.PHONE_CATALOG = [
     "seg": "50k+",
     "spec": "12 GB, 8 GB • 256 GB • Glacier White, Twilight Blue",
     "status": "Retailer-listed",
-    "img": "https://darlingretail.com/cdn/shop/files/1_bb96565e-f192-4991-9be4-d2dc05c1be47.webp?v=1767959304",
+    "img": "https://fdn2.gsmarena.com/vv/bigpic/oppo-reno15.jpg",
     "searchPhotoUrl": "https://www.google.com/search?tbm=isch&q=OPPO%20Reno15%205G%20phone%20product%20photo",
     "needs": [
       "Flagship",
@@ -3007,7 +3007,7 @@ window.PHONE_CATALOG = [
     "seg": "50k+",
     "spec": "12 GB • 256 GB • Black Velvet",
     "status": "Retailer-listed",
-    "img": "https://www.bigcmobiles.com/media/catalog/product/cache/e19e56cdd4cf1b4ec073d4305f5db95a/o/n/oneplus_13s-black_velvet-1.png",
+    "img": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-13s-.jpg",
     "searchPhotoUrl": "https://www.google.com/search?tbm=isch&q=OnePlus%2013s%205G%20phone%20product%20photo",
     "needs": [
       "Flagship",
@@ -3044,7 +3044,7 @@ window.PHONE_CATALOG = [
     "seg": "50k+",
     "spec": "12 GB, 16 GB • 256 GB, 512 GB • Charcoal Black",
     "status": "Retailer-listed",
-    "img": "https://api.thechennaimobiles.com/1766116818429.jpg",
+    "img": "https://fdn2.gsmarena.com/vv/bigpic/oneplus-15r.jpg",
     "searchPhotoUrl": "https://www.google.com/search?tbm=isch&q=OnePlus%2015R%205G%20phone%20product%20photo",
     "needs": [
       "Flagship",
