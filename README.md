@@ -1,20 +1,13 @@
-# LocalHub — Complete Hyperlocal Electronics Marketplace Prototype
+# Vapi Market — Direct Local Phone & Electronics Marketplace
 
-Customer-facing interactive prototype covering **every major Cashify segment** in half the clicks — upgraded for independent local retailers in **Vapi, Gujarat** with fair, anti-price-war order distribution.
+A zero-inventory **bridge marketplace** connecting Vapi customers directly with real physical mobile shops — **strictly separated, dedicated tabs** with clean product windows inspired by the `Vapi Market` visual direction.
 
-## Segments Covered (6 Clean Tabs)
-1. **Home:** Action-first split hero, live local shelf snapshot, 8-category Sell Old row, Certified Refurbished preview, Featured Offers, Verified Local Stores, Dark Trust & Reviews band, and Tabbed FAQs.
-2. **Find New:** Multi-facet Phone Finder (Budget slider + quick chips, Brand filter, Usage filter, New Launches rail) → Exact Variant → **MOP-safe fair shop matches** with live **Fair Rotation simulator**, `Why this shop?`, `1-to-1 Private Offer`, and `VR-XXXX` hold pass.
-3. **Refurbished:** Phones, Laptops, Tablets & Smartwatches with grade, warranty & `Hold & Inspect Locally` flow.
-4. **Sell Old (10 Categories):** Phone, Laptop, Tablet, Smartwatch, TV, Console, Speakers, Earbuds, DSLR & AC — unified category pills, instant condition estimator, **Popular Resale Price Guide table** (`Sell Now` 1-click), and **4 private local dealer bids with Price Reliability Score**.
-5. **Repair & B2B:** Interactive local repair booking (Device → Issue → upfront estimate range & local lab slot), **Request Any Unavailable Model** form, Safe E-Waste Recycling, and Phase 3 B2B Spare Parts Hub overview.
-6. **Stores:** Searchable Vapi partner stores directory with area/pincode filtering (`396195`, `396191`), ratings, timings, and services offered.
+## Dedicated Tabs
+1. **New phones** — 100% shop-listed new phones only (discovered by **Price Segment** `₹10k–₹15k`, `₹15k–₹25k`, `₹25k–₹50k`, `₹50k+`, **Brand**, and **Need** `5G Budget`, `Gaming & Power`, `Best Camera`, `Long Battery`, `Clean UI`) + `+ Compare (max 3)`, fair rotation (`↻ Simulate Next Customer`), and one small promotional strip linking to Used/Sell.
+2. **Used phones** — 100% direct shop-listed used phones (zero warehouse/refurbished claim).
+3. **Sell phone** — C2B bidding directly to local shops with **Price Reliability Score** (₹0 platform purchase).
+4. **Accessories** — Cases, chargers, earbuds, tempered glass, power banks & cables stocked locally.
+5. **Shop offers** — Festival tie-ups (Diwali/Weekend EMI) & sponsored shop campaigns.
+6. **Directory & plans** — Real Vapi shop directory + transparent monetization (**₹1,000/mo = 10 listings**, **₹199 Customer + ₹199 Shop** fixed commission, and live **Shop Wallet** supporting negative balance until settled).
 
-## Anti-Price-War Fairness Rules
-- No public "Lowest Price" sort button
-- MOP-safe standard baseline price; shops differentiate on perks, speed & trust
-- Micro-zone priority (`Gunjan`, `Chala`, `GIDC`)
-- Automatic spotlight rotation across equally eligible local stores
-- Unique `VR-XXXX` codes for verified offline walk-in attribution
-
-*Note: All shop names, prices, reviews & stock figures are illustrative demo data.*
+*All shop names, prices & stock are illustrative demo data.*
