@@ -178,6 +178,18 @@
         </div>
       </div>
 
+      <!-- Flipkart-Style Top Offer Banner Carousel (Live Local Picks) -->
+      <div id="allOffersCarousel" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-1 scroll-smooth"></div>
+
+      <!-- 2-Row Visual Brand Icon Grid (19 Real Brands!) -->
+      <div class="bg-white border border-[#E2E8F0] rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-baseline justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A]">Shop Phones by Brand (19)</h2>
+          <button data-goto="new" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer">View all 133 →</button>
+        </div>
+        <div id="allBrandStrip" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-10 gap-2.5"></div>
+      </div>
+
       <!-- Category Tiles Grid -->
       <div class="space-y-3">
         <div class="flex items-baseline justify-between gap-2">
@@ -1390,7 +1402,11 @@
         btn.addEventListener('mouseenter', () => openMega(key));
         btn.addEventListener('click', () => {
           const m = megaMenus.find(x => x.key === key);
-          if (m && m.directGo) { goTo(m.directGo); return; }
+          if (m && m.nav) {
+            closeMega();
+            goTo(m.nav);
+            return;
+          }
           if (megaOpenKey === key) closeMega();
           else openMega(key);
         });
@@ -2188,14 +2204,50 @@
 
     // ==================== TAB 0: ALL CATEGORIES HUB ====================
     function renderAllHub() {
+      // 1. Top Offer Banner Carousel (Flipkart-style 3-card strip with real photos!)
+      const pickPhone = (re) => newPhones.find(p => re.test(p.name) && p.img && p.price > 0) || newPhones.find(p => p.img && p.price > 0);
+      const promoCards = [
+        { p: pickPhone(/galaxy s25/i), tag: '4.8 ★', title: 'Galaxy S25 5G', sub: 'Local sealed-box stock • 0% EMI', pill: 'Flagship Pick', grad: 'from-[#EFF6FF] via-[#DBEAFE] to-[#BFDBFE] border-[#93C5FD]' },
+        { p: pickPhone(/iqoo 15\b/i), tag: '4.9 ★', title: 'iQOO 15 5G', sub: 'Live demo ready • Gunjan & Chala', pill: 'Launch Week', grad: 'from-[#F5F3FF] via-[#EDE9FE] to-[#DDD6FE] border-[#C4B5FD]' },
+        { p: pickPhone(/iphone 16/i), tag: '4.8 ★', title: 'Apple iPhone 16', sub: 'Authorized Vapi stores • Bill ready', pill: 'Best Seller', grad: 'from-[#ECFDF5] via-[#D1FAE5] to-[#A7F3D0] border-[#6EE7B7]' }
+      ].filter(c => c.p);
+      document.getElementById('allOffersCarousel').innerHTML = promoCards.map(c => `
+        <button data-hub-new="${esc(c.p.id)}" type="button" class="shrink-0 w-[300px] sm:w-[370px] rounded-2xl bg-gradient-to-r ${c.grad} border p-4 flex items-center justify-between gap-3 text-left cursor-pointer hover:shadow-lg transition-all relative overflow-hidden">
+          <div class="space-y-1.5 min-w-0 z-10">
+            <span class="inline-block px-2 py-0.5 rounded-full bg-[#4C1D95] text-white text-[10px] font-bold">${c.tag}</span>
+            <div class="text-base sm:text-lg font-extrabold text-[#0F172A] leading-tight">${esc(c.title)}</div>
+            <div class="text-sm sm:text-base font-extrabold text-[#1E3A8A] tabular-nums">From ${esc(fmtINR(c.p.price))}</div>
+            <div class="text-[11px] font-medium text-[#334155] truncate">${esc(c.sub)}</div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-bold">${esc(c.pill)}</span>
+          </div>
+          <div class="w-24 h-28 rounded-xl bg-white/95 p-1.5 shadow-md flex items-center justify-center shrink-0">
+            <img referrerpolicy="no-referrer" src="${esc(c.p.img)}" alt="${esc(c.title)}" class="max-h-full max-w-full object-contain" />
+          </div>
+        </button>`).join('');
+
+      // 2. Visual Brand Icon Grid (all 19 real brands!)
+      document.getElementById('allBrandStrip').innerHTML = allBrands.map(b => {
+        const sample = newPhones.find(p => p.brand === b && p.img);
+        return `<button data-hub-brand="${esc(b)}" type="button" class="flex flex-col items-center gap-1.5 group cursor-pointer">
+          <div class="w-full h-14 rounded-2xl bg-[#F8FAFC] group-hover:bg-[#EFF6FF] border border-[#E2E8F0] group-hover:border-[#1D4ED8] flex items-center justify-center p-1.5 overflow-hidden transition-colors">
+            ${sample ? `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(sample.img)}" alt="${esc(b)}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform" />` : `<span class="text-xs font-extrabold text-[#1D4ED8]">${esc(monogram(b))}</span>`}
+          </div>
+          <span class="text-[11px] font-bold text-[#0F172A] group-hover:text-[#1D4ED8] truncate w-full text-center">${esc(b)}</span>
+        </button>`;
+      }).join('');
+      document.querySelectorAll('[data-hub-brand]').forEach(btn => btn.addEventListener('click', () => {
+        runMegaAction({ go: 'new', brand: btn.dataset.hubBrand });
+      }));
+
+      // 3. Category Tiles Grid (explicitly includes Earphones / Audio!)
       const tiles = [
         { icon: '📲', title: 'New Phones', sub: `${newPhones.length} models`, act: { go: 'new', resetNew: true } },
         { icon: '🔁', title: 'Used Phones', sub: `${usedPhones.length} + Reels`, act: { go: 'used' } },
         { icon: '💰', title: 'Sell Phone', sub: 'C2B Bids', act: { go: 'sell' } },
-        { icon: '🎧', title: 'Accessories', sub: `${accessories.length} items`, act: { go: 'accessories', accCat: 'All' } },
+        { icon: '🔌', title: 'Accessories', sub: `${accessories.length} items`, act: { go: 'accessories', accCat: 'All' } },
+        { icon: '🎧', title: 'Earphones', sub: 'Audio & Buds', act: { go: 'accessories', accCat: 'Audio' } },
         { icon: '💻', title: 'Laptops', sub: `${laptops.length} pilot`, act: { go: 'laptops', cond: 'All' } },
         { icon: '📟', title: 'Tablets', sub: `${tablets.length} pilot`, act: { go: 'tablets', cond: 'All' } },
-        { icon: '🛠️', title: 'Repairs', sub: 'Local shops', act: { go: 'directory', belt: 'all', cat: 'repair' } },
         { icon: '🏪', title: 'All Shops', sub: `${(window.REAL_SHOPS || []).length} listed`, act: { go: 'directory', belt: 'all', cat: 'all' } }
       ];
       document.getElementById('allCatTiles').innerHTML = tiles.map((t, i) => `
@@ -2229,12 +2281,12 @@
         <!-- USED PHONES PREVIEW -->
         <section class="space-y-3">
           <div class="flex items-end justify-between gap-2">
-            <div><h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Used Phones — Direct Shop Stock</h2><p class="text-xs text-[#64748B]">Zero warehouse • One-by-one reels inside Used Phones tab</p></div>
+            <div><h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Used Phones — Direct Shop Stock (6 Videos)</h2><p class="text-xs text-[#64748B]">Zero warehouse • One-by-one reels inside Used Phones tab</p></div>
             <button data-hub-go="used" type="button" class="text-xs font-extrabold text-[#0F766E] hover:underline cursor-pointer shrink-0">Watch all reels →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             ${usedPick.map(u => `<article class="product-win p-3.5 flex flex-col gap-2.5">
-              <button data-hub-used="${esc(u.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-40 ${u.video ? 'p-0' : 'p-2.5'} flex items-center justify-center relative overflow-hidden cursor-pointer">
+              <button data-hub-used="${esc(u.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-44 ${u.video ? 'p-0' : 'p-2.5'} flex items-center justify-center relative overflow-hidden cursor-pointer">
                 ${u.video ? `<video muted playsinline preload="metadata" src="${esc(u.video)}#t=0.5" class="w-full h-full object-cover"></video><span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#0F766E] text-white text-[10px] font-bold">Real Video ${esc(u.videoDuration || '')}</span>` : `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(u.img)}" alt="${esc(u.name)}" class="max-h-full max-w-full object-contain" />`}
               </button>
               <div class="text-sm font-extrabold text-[#0F172A] truncate">${esc(u.name)}</div>
@@ -2243,10 +2295,29 @@
           </div>
         </section>
 
-        <!-- ACCESSORIES PREVIEW -->
+        <!-- LOCAL SHOP OFFERS & DEALS STRIP (BUYER-FACING) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="rounded-2xl bg-gradient-to-br from-[#FFF7ED] to-white border border-[#FED7AA] p-4 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#EA580C] text-white text-[10px] font-bold uppercase">Shop Offer</span>
+            <div class="text-sm font-extrabold text-[#0F172A]">Extra ₹3,000 Exchange Bonus</div>
+            <div class="text-xs text-[#64748B]">Gunjan Mobile Hub • Free glass &amp; cover on eligible upgrades.</div>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-[#ECFDF5] to-white border border-[#6EE7B7] p-4 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#0F766E] text-white text-[10px] font-bold uppercase">EMI Days</span>
+            <div class="text-sm font-extrabold text-[#0F172A]">Zero Down-Payment Approvals</div>
+            <div class="text-xs text-[#64748B]">Chala Tech Gallery • Instant Bajaj &amp; HDFC EMI at counter.</div>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-[#F5F3FF] to-white border border-[#C4B5FD] p-4 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-[#6D28D9] text-white text-[10px] font-bold uppercase">Combo Deal</span>
+            <div class="text-sm font-extrabold text-[#0F172A]">25% Off Charger + Case + Glass</div>
+            <div class="text-xs text-[#64748B]">GIDC Gadget Square • With every phone purchase.</div>
+          </div>
+        </section>
+
+        <!-- EARPHONES / AUDIO & ACCESSORIES PREVIEW -->
         <section class="space-y-3">
           <div class="flex items-end justify-between gap-2">
-            <div><h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Accessories</h2><p class="text-xs text-[#64748B]">Chargers, covers, earbuds, glass &amp; cables at Vapi counters</p></div>
+            <div><h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Earphones, Audio &amp; Accessories</h2><p class="text-xs text-[#64748B]">Chargers, covers, earbuds, neckbands, glass &amp; cables at Vapi counters</p></div>
             <button data-hub-go="accessories" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer shrink-0">View all ${accessories.length} →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
