@@ -62,7 +62,9 @@
     }
     .reel-card {
       position: relative;
-      aspect-ratio: 9 / 15;
+      display: block;
+      height: 312px;
+      min-height: 312px;
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid #E2E8F0;
@@ -1265,29 +1267,33 @@
         'from-[#450A0A] via-[#991B1B] to-[#0F172A]',
         'from-[#2E1065] via-[#6D28D9] to-[#0F172A]'
       ];
-      row.innerHTML = usedPhones.map((u, i) => {
+      // Show real uploaded shop videos first so they are immediately visible without horizontal scrolling
+      const orderedReels = usedPhones
+        .map((u, i) => ({ u, i }))
+        .sort((a, b) => (b.u.video ? 1 : 0) - (a.u.video ? 1 : 0));
+      row.innerHTML = orderedReels.map(({ u, i }) => {
         const s = shops.find(sh => sh.id === u.shops[0]) || shops[0];
         const hasVid = !!u.video;
         const stageHtml = hasVid
-          ? `<video muted loop playsinline preload="metadata" src="${esc(u.video)}" poster="${esc(u.img)}" class="reel-card-video absolute inset-0 w-full h-full object-cover"></video>`
+          ? `<video muted loop playsinline preload="auto" src="${esc(u.video)}#t=0.5" class="reel-card-video absolute inset-0 w-full h-full object-cover"></video>`
           : `<div class="absolute inset-0 flex items-center justify-center px-5 pb-12 pt-8">
               <div class="bg-white/95 rounded-2xl p-2.5 shadow-xl w-full h-44 flex items-center justify-center overflow-hidden">
                 <img referrerpolicy="no-referrer" loading="lazy" src="${esc(u.img)}" alt="${esc(u.name)}" class="reel-card-img max-h-full max-w-full object-contain transition-transform duration-700 ease-out" />
               </div>
             </div>`;
         return `
-          <button data-reel-idx="${i}" type="button" class="reel-card shrink-0 w-44 sm:w-48 bg-gradient-to-b ${bgs[i % bgs.length]} text-left cursor-pointer group">
+          <div role="button" tabindex="0" data-reel-idx="${i}" class="reel-card shrink-0 w-44 sm:w-48 bg-gradient-to-b ${bgs[i % bgs.length]} text-left cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]">
             <!-- Live hover progress bar -->
             <div class="reel-hover-bar hidden absolute top-0 left-0 right-0 h-1 bg-white/30 z-20"><div class="reel-hover-fill h-full bg-[#2DD4BF] transition-all duration-300" style="width:${hasVid ? '0%' : '25%'};"></div></div>
-            <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-10">
+            <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-10 pointer-events-none">
               <span class="reel-card-badge px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#0F766E]' : 'bg-[#1D4ED8]'} text-white text-[10px] font-bold">${hasVid ? 'Real Video' : 'Shop Reel'}</span>
               <span class="px-1.5 py-0.5 rounded-md bg-white/95 text-[#0F172A] text-[10px] font-bold">${s.rating}★</span>
             </div>
             ${stageHtml}
-            <div class="reel-play-icon absolute inset-0 flex items-center justify-center pb-10 z-10 transition-opacity">
+            <div class="reel-play-icon absolute inset-0 flex items-center justify-center pb-10 z-10 transition-opacity pointer-events-none">
               <span class="w-12 h-12 rounded-full bg-white/90 text-[#0F172A] shadow-xl flex items-center justify-center text-base pl-0.5 group-hover:scale-110 transition-transform">▶</span>
             </div>
-            <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/95 via-black/75 to-transparent text-white space-y-0.5 z-10">
+            <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/95 via-black/75 to-transparent text-white space-y-0.5 z-10 pointer-events-none">
               <div class="text-xs font-extrabold truncate">${esc(u.name)}</div>
               <div class="text-[10px] text-slate-200 truncate">${esc(u.shop)} • ${zoneLabels[u.zone].split(',')[0]}</div>
               <div class="flex items-center justify-between pt-0.5">
@@ -1295,7 +1301,7 @@
                 <span class="text-[10px] px-1.5 py-0.5 rounded ${hasVid ? 'bg-[#CCFBF1] text-[#0F766E]' : 'bg-[#FDE68A] text-[#78350F]'} font-bold">${esc(u.videoDuration || '0:15')}</span>
               </div>
             </div>
-          </button>`;
+          </div>`;
       }).join('');
       row.querySelectorAll('[data-reel-idx]').forEach(card => {
         let hoverTimer = null;
@@ -1351,6 +1357,9 @@
         });
         card.addEventListener('mouseleave', stopPreview);
         card.addEventListener('click', () => { stopPreview(); openReel(Number(card.dataset.reelIdx)); });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stopPreview(); openReel(Number(card.dataset.reelIdx)); }
+        });
       });
     }
 
@@ -1446,7 +1455,7 @@
       const list = usedPhones.filter(u =>
         (state.usedBrand === 'all' || u.brand === state.usedBrand) &&
         (state.usedPrice === 'all' || (state.usedPrice === '60000' ? u.price >= 35000 : u.price <= Number(state.usedPrice)))
-      );
+      ).sort((a, b) => (b.video ? 1 : 0) - (a.video ? 1 : 0));
       document.getElementById('usedCountLabel').textContent = `${list.length} shop-listed used phone${list.length === 1 ? '' : 's'}`;
       document.getElementById('usedGrid').innerHTML = list.map(u => {
         const rIdx = usedPhones.findIndex(x => x.id === u.id);
