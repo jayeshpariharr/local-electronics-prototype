@@ -62,17 +62,19 @@
     }
     .reel-card {
       position: relative;
-      display: block;
-      height: 312px;
-      min-height: 312px;
-      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid #E2E8F0;
-      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
     }
     .reel-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 18px 34px -16px rgba(15, 23, 42, 0.28);
+      border-color: #93C5FD;
+      box-shadow: 0 14px 28px -16px rgba(15, 23, 42, 0.22);
     }
     .reel-stage-img {
       transition: transform 2.8s ease-out, filter .4s ease;
@@ -170,7 +172,7 @@
         </div>
         <div class="hidden lg:grid lg:col-span-4 grid-cols-2 gap-2.5 text-center text-xs">
           <button data-goto="new" type="button" class="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-3.5 cursor-pointer"><div class="text-2xl font-extrabold text-[#93C5FD]">133</div><div class="text-slate-200">New Phones</div></button>
-          <button data-goto="used" type="button" class="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-3.5 cursor-pointer"><div class="text-2xl font-extrabold text-[#6EE7B7]">6</div><div class="text-slate-200">Used + Reels</div></button>
+          <button data-goto="used" type="button" class="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-3.5 cursor-pointer"><div class="text-2xl font-extrabold text-[#6EE7B7]">11</div><div class="text-slate-200">Used + Reels</div></button>
           <button data-goto="directory" type="button" class="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-3.5 cursor-pointer"><div class="text-2xl font-extrabold text-[#FCD34D]">173</div><div class="text-slate-200">Local Shops</div></button>
           <button data-goto="sell" type="button" class="rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 p-3.5 cursor-pointer"><div class="text-2xl font-extrabold text-white">C2B</div><div class="text-slate-200">Sell Bids</div></button>
         </div>
@@ -404,6 +406,7 @@
                   <div class="text-[9px] font-semibold uppercase tracking-wide opacity-90">Spec Score</div>
                 </div>
                 <img id="detailImg" referrerpolicy="no-referrer" src="" alt="Phone photo" class="max-h-full max-w-full object-contain drop-shadow-md transition-transform duration-500" />
+                <video id="detailVid" autoplay muted loop playsinline preload="auto" class="hidden absolute inset-0 w-full h-full object-cover"></video>
                 <div id="detailImgFallback" class="hidden flex-col items-center justify-center text-center gap-2 p-4"></div>
                 <!-- Cashify Video-2 Inspired "Dekho Aur Khareedo" Banner (Shown on Used Phones!) -->
                 <button id="dekhoReelBanner" type="button" class="hidden absolute bottom-0 left-0 right-0 bg-[#0F766E]/95 hover:bg-[#0D9488] text-white px-3.5 py-2.5 flex items-center justify-between gap-2 text-left cursor-pointer transition-colors">
@@ -531,27 +534,39 @@
         </div>
       </div>
 
-      <!-- VERTICAL SHOP REELS CAROUSEL (SEQUENTIAL 1-BY-1 AUTOPLAY) -->
+      <!-- FAVOURITE BRANDS STRIP (Screenshot Style!) -->
+      <div class="space-y-2.5">
+        <div class="flex items-baseline justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A]">Favourite Brands</h2>
+          <span class="text-xs text-[#64748B]">Tap a brand to filter used stock</span>
+        </div>
+        <div id="usedFavBrands" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- VERTICAL SHOP REELS CAROUSEL (CLEAN WHITE CARD STYLE + 1-BY-1 AUTOPLAY) -->
       <div class="space-y-3">
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] flex items-center gap-2">
               <span class="inline-flex w-2.5 h-2.5 rounded-full bg-[#DC2626] animate-pulse"></span>
-              Shop Reels — One-by-One Live Walkthrough
+              Shop Reels — Watch Unit Walkthroughs
             </h2>
-            <p class="text-xs text-[#64748B]">Har listing ki reel ek-ke-baad-ek auto play hoti hai. <strong>↻ Replay</strong> tap karke dobara chalao, ya card par click karke Full Detail Page kholo.</p>
+            <p class="text-xs text-[#64748B]">Ek-ke-baad-ek reel auto play hoti hai. <strong>↻ Replay</strong> tap karke dobara chalao, ya card par click karke Full Detail Page kholo.</p>
           </div>
           <div class="flex items-center gap-2">
-            <span id="reelQueueStatus" class="text-[11px] font-bold text-[#0F766E] bg-[#ECFDF5] border border-[#6EE7B7] px-2.5 py-1 rounded-full">Playing 1/6</span>
+            <span id="reelQueueStatus" class="text-[11px] font-bold text-[#0F766E] bg-[#ECFDF5] border border-[#6EE7B7] px-2.5 py-1 rounded-full">Playing 1/11</span>
             <button id="replayAllReelsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1D4ED8] text-xs font-bold text-[#0F172A] cursor-pointer">↻ Replay All</button>
           </div>
         </div>
-        <div id="usedReelsRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2"></div>
+        <div class="relative">
+          <div id="usedReelsRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2 scroll-smooth"></div>
+          <button id="reelsScrollNextBtn" type="button" aria-label="Scroll reels right" class="hidden sm:flex absolute right-1 top-32 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-[#E2E8F0] shadow-lg items-center justify-center text-lg font-bold text-[#0F172A] hover:border-[#1D4ED8] cursor-pointer z-30">→</button>
+        </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 text-xs pt-1 border-t border-[#E2E8F0]">
         <select id="usedBrandFilter" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold cursor-pointer">
-          <option value="all">All brands</option><option value="Apple">Apple</option><option value="Samsung">Samsung</option><option value="OnePlus">OnePlus</option><option value="iQOO">iQOO</option><option value="Xiaomi">Xiaomi</option>
+          <option value="all">All brands</option><option value="Apple">Apple</option><option value="Samsung">Samsung</option><option value="Google">Google</option><option value="OPPO">OPPO</option><option value="OnePlus">OnePlus</option><option value="iQOO">iQOO</option><option value="Xiaomi">Xiaomi</option>
         </select>
         <select id="usedPriceFilter" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold cursor-pointer">
           <option value="all">All prices</option><option value="20000">Under ₹20,000</option><option value="35000">Under ₹35,000</option><option value="60000">₹35,000+</option>
@@ -909,17 +924,27 @@
     }
 
     const usedPhones = [
-      { id: 'u1', brand: 'Apple', name: 'Apple iPhone 14', spec: '128GB • Battery 89% • With Bill', price: 34500, shop: 'Chala Tech Gallery', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14.jpg', cond: 'Original screen, clean body, GST bill included. Inspect live at Chala Tech Gallery.', shops: ['s3'],
-        full: { Display: '6.1" Super Retina XDR OLED', Processor: 'Apple A15 Bionic', 'RAM & Storage': '6GB / 128GB', 'Rear Camera': '12MP OIS + 12MP Ultrawide', 'Front Camera': '12MP TrueDepth', Battery: '89% health (shop checked)', OS: 'iOS 18 ready', Build: 'IP68, Ceramic Shield' } },
-      { id: 'u2', brand: 'Samsung', name: 'Samsung Galaxy S23 Ultra', spec: '256GB • Battery 92% • Box + Bill', price: 48900, shop: 'Gunjan Mobile Hub', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s23-ultra-5g.jpg', cond: 'Minimal wear, S-Pen included, original box & bill ready.', shops: ['s1'],
-        full: { Display: '6.8" QHD+ AMOLED 2X, 120Hz', Processor: 'Snapdragon 8 Gen 2 for Galaxy', 'RAM & Storage': '12GB / 256GB', 'Rear Camera': '200MP + 10MP 10x + 10MP 3x + 12MP UW', 'Front Camera': '12MP AF', Battery: '5000 mAh, 92% condition', OS: 'One UI (Android)', Build: 'Built-in S-Pen, IP68' } },
-      { id: 'u3', brand: 'OnePlus', name: 'OnePlus 12R', spec: '256GB • Battery 95% • Charger', price: 27900, shop: 'GIDC Gadget Square', zone: 'gidc', img: 'https://fdn2.gsmarena.com/vv/bigpic/oneplus-12r.jpg', cond: 'Single owner, original 100W charger & bill available.', shops: ['s5'],
-        full: { Display: '6.78" LTPO4 AMOLED, 120Hz', Processor: 'Snapdragon 8 Gen 2', 'RAM & Storage': '16GB / 256GB', 'Rear Camera': '50MP OIS + 8MP UW + 2MP Macro', 'Front Camera': '16MP Selfie', Battery: '5500 mAh, 100W wired', OS: 'OxygenOS', Build: 'IP64, Alert Slider' } },
-      { id: 'u4', brand: 'Apple', name: 'Apple iPhone 13', spec: '128GB • Battery 84% • GST Bill', price: 27500, shop: 'Shreeji Telecom', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13.jpg', video: './videos/iphone-13-used.mp4', videoDuration: '0:09', cond: 'Minor frame mark, Face ID & True Tone working perfectly.', shops: ['s2'],
+      { id: 'u4', brand: 'Apple', name: 'Apple iPhone 13', spec: '128GB • Battery 84% • GST Bill', price: 27500, mrp: 59900, shop: 'Shreeji Telecom', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13.jpg', video: './videos/iphone-13-used.mp4', videoDuration: '0:09', cond: 'Minor frame mark, Face ID & True Tone working perfectly.', shops: ['s2'],
         full: { Display: '6.1" Super Retina XDR OLED', Processor: 'Apple A15 Bionic', 'RAM & Storage': '4GB / 128GB', 'Rear Camera': '12MP OIS + 12MP UW', 'Front Camera': '12MP TrueDepth', Battery: '84% health (shop checked)', OS: 'iOS 18 ready', Build: 'IP68, Aluminum frame' } },
-      { id: 'u5', brand: 'iQOO', name: 'iQOO 13', spec: '256GB • Battery 96% • Like New', price: 46500, shop: 'Vapi Digital Point', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo-13.jpg', cond: 'Box + 120W charger included, under brand warranty.', shops: ['s4'],
+      { id: 'u11', brand: 'Apple', name: 'Apple iPhone 15', spec: '128GB • Clean Condition • Bill Ready', price: 42499, mrp: 79900, shop: 'Shreeji Telecom', zone: 'gunjan', img: '', video: './videos/iphone-15-used.mp4', videoDuration: '0:09', cond: 'Sample demo unit listing — inspect real frame, camera & battery live at counter.', shops: ['s2'],
+        full: { Display: '6.1" Super Retina XDR OLED', Processor: 'Apple A16 Bionic', 'RAM & Storage': '6GB / 128GB', 'Rear Camera': '48MP Main + 12MP Ultrawide', 'Front Camera': '12MP TrueDepth', Battery: 'Confirm exact % at shop', OS: 'iOS 18 ready', Build: 'Dynamic Island, USB-C, IP68' } },
+      { id: 'u7', brand: 'Samsung', name: 'Samsung Galaxy S24 Ultra 5G', spec: '256GB • S-Pen • Clean Frame', price: 64900, mrp: 129999, shop: 'Chala Tech Gallery', zone: 'chala', img: '', video: './videos/samsung-s24-ultra-used.mp4', videoDuration: '0:09', cond: 'Sample demo unit listing — titanium frame, inspect live at Chala Tech Gallery.', shops: ['s3'],
+        full: { Display: '6.8" QHD+ Dynamic AMOLED 2X, 120Hz', Processor: 'Snapdragon 8 Gen 3 for Galaxy', 'RAM & Storage': '12GB / 256GB', 'Rear Camera': '200MP + 50MP 5x + 10MP 3x + 12MP UW', 'Front Camera': '12MP AF', Battery: '5000 mAh, 45W wired', OS: 'One UI (Galaxy AI)', Build: 'Titanium frame, Built-in S-Pen, IP68' } },
+      { id: 'u9', brand: 'Google', name: 'Google Pixel 8 Pro', spec: '128GB • Flagship Cam • GST Bill', price: 43900, mrp: 105599, shop: 'GIDC Gadget Square', zone: 'gidc', img: '', video: './videos/google-pixel-8-pro-used.mp4', videoDuration: '0:09', cond: 'Sample demo unit listing — clean matte back & camera bar, verify at counter.', shops: ['s5'],
+        full: { Display: '6.7" Super Actua LTPO OLED, 120Hz', Processor: 'Google Tensor G3', 'RAM & Storage': '12GB / 128GB', 'Rear Camera': '50MP OIS + 48MP 5x + 48MP UW', 'Front Camera': '10.5MP AF', Battery: '5050 mAh, 30W wired', OS: 'Android (7 Yrs Updates)', Build: 'Gorilla Glass Victus 2, IP68' } },
+      { id: 'u8', brand: 'Samsung', name: 'Samsung Galaxy S21 Ultra 5G', spec: '256GB • 100x Zoom • Bill Ready', price: 38500, mrp: 73600, shop: 'Gunjan Mobile Hub', zone: 'gunjan', img: '', video: './videos/samsung-s21-ultra-used.mp4', videoDuration: '0:09', cond: 'Sample demo unit listing — check display, zoom lenses & battery at counter.', shops: ['s1'],
+        full: { Display: '6.8" QHD+ AMOLED 2X, 120Hz', Processor: 'Exynos 2100', 'RAM & Storage': '12GB / 256GB', 'Rear Camera': '108MP + 10MP 10x + 10MP 3x + 12MP UW', 'Front Camera': '40MP AF', Battery: '5000 mAh, 25W wired', OS: 'One UI (Android)', Build: 'Gorilla Glass Victus, IP68' } },
+      { id: 'u10', brand: 'OPPO', name: 'OPPO Reno15 5G', spec: '256GB • Portrait Cam • Like New', price: 58700, mrp: 74999, shop: 'Vapi Digital Point', zone: 'chala', img: '', video: './videos/oppo-reno15-used.mp4', videoDuration: '0:09', cond: 'Sample demo unit listing — confirm exact variant & warranty at shop.', shops: ['s4'],
+        full: { Display: 'AMOLED 120Hz Display', Processor: 'Confirm chipset at shop', 'RAM & Storage': 'Confirm variant / 256GB', 'Rear Camera': 'Multi-camera portrait setup', 'Front Camera': 'High-res AF selfie', Battery: 'Fast-charge support', OS: 'ColorOS (Android)', Build: 'Slim glass finish' } },
+      { id: 'u1', brand: 'Apple', name: 'Apple iPhone 14', spec: '128GB • Battery 89% • With Bill', price: 34500, mrp: 59900, shop: 'Chala Tech Gallery', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14.jpg', cond: 'Original screen, clean body, GST bill included. Inspect live at Chala Tech Gallery.', shops: ['s3'],
+        full: { Display: '6.1" Super Retina XDR OLED', Processor: 'Apple A15 Bionic', 'RAM & Storage': '6GB / 128GB', 'Rear Camera': '12MP OIS + 12MP Ultrawide', 'Front Camera': '12MP TrueDepth', Battery: '89% health (shop checked)', OS: 'iOS 18 ready', Build: 'IP68, Ceramic Shield' } },
+      { id: 'u2', brand: 'Samsung', name: 'Samsung Galaxy S23 Ultra', spec: '256GB • Battery 92% • Box + Bill', price: 48900, mrp: 99999, shop: 'Gunjan Mobile Hub', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s23-ultra-5g.jpg', cond: 'Minimal wear, S-Pen included, original box & bill ready.', shops: ['s1'],
+        full: { Display: '6.8" QHD+ AMOLED 2X, 120Hz', Processor: 'Snapdragon 8 Gen 2 for Galaxy', 'RAM & Storage': '12GB / 256GB', 'Rear Camera': '200MP + 10MP 10x + 10MP 3x + 12MP UW', 'Front Camera': '12MP AF', Battery: '5000 mAh, 92% condition', OS: 'One UI (Android)', Build: 'Built-in S-Pen, IP68' } },
+      { id: 'u3', brand: 'OnePlus', name: 'OnePlus 12R', spec: '256GB • Battery 95% • Charger', price: 27900, mrp: 42999, shop: 'GIDC Gadget Square', zone: 'gidc', img: 'https://fdn2.gsmarena.com/vv/bigpic/oneplus-12r.jpg', cond: 'Single owner, original 100W charger & bill available.', shops: ['s5'],
+        full: { Display: '6.78" LTPO4 AMOLED, 120Hz', Processor: 'Snapdragon 8 Gen 2', 'RAM & Storage': '16GB / 256GB', 'Rear Camera': '50MP OIS + 8MP UW + 2MP Macro', 'Front Camera': '16MP Selfie', Battery: '5500 mAh, 100W wired', OS: 'OxygenOS', Build: 'IP64, Alert Slider' } },
+      { id: 'u5', brand: 'iQOO', name: 'iQOO 13', spec: '256GB • Battery 96% • Like New', price: 46500, mrp: 59999, shop: 'Vapi Digital Point', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo-13.jpg', cond: 'Box + 120W charger included, under brand warranty.', shops: ['s4'],
         full: { Display: '6.82" 2K LTPO AMOLED, 144Hz', Processor: 'Snapdragon 8 Elite (3nm)', 'RAM & Storage': '12GB / 256GB (UFS 4.0)', 'Rear Camera': '50MP Triple Camera', 'Front Camera': '32MP Selfie', Battery: '6000 mAh, 120W charging', OS: 'Funtouch OS 15', Build: 'IP68/IP69, Halo Light' } },
-      { id: 'u6', brand: 'Xiaomi', name: 'Redmi Note 13 Pro 5G', spec: '128GB • Battery 90% • With Bill', price: 14900, shop: 'National Mobile Care', zone: 'gidc', img: 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-13-pro-5g.jpg', cond: 'Clean screen, 67W charger included, GST bill.', shops: ['s6'],
+      { id: 'u6', brand: 'Xiaomi', name: 'Redmi Note 13 Pro 5G', spec: '128GB • Battery 90% • With Bill', price: 14900, mrp: 25999, shop: 'National Mobile Care', zone: 'gidc', img: 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-13-pro-5g.jpg', cond: 'Clean screen, 67W charger included, GST bill.', shops: ['s6'],
         full: { Display: '6.67" 1.5K AMOLED, 120Hz', Processor: 'Snapdragon 7s Gen 2', 'RAM & Storage': '8GB / 128GB', 'Rear Camera': '200MP OIS + 8MP UW + 2MP', 'Front Camera': '16MP Selfie', Battery: '5100 mAh, 67W wired', OS: 'HyperOS', Build: 'Gorilla Glass Victus, IP54' } }
     ];
 
@@ -1003,7 +1028,7 @@
             items: [
               { label: 'All Categories Hub', hint: 'Everything on one page', act: { go: 'all' } },
               { label: 'New Phones (133 Models)', hint: '100 smartphones + 33 feature', act: { go: 'new', resetNew: true } },
-              { label: 'Used Shop Stock (6)', hint: 'Direct counter units + reels', act: { go: 'used' } },
+              { label: 'Used Shop Stock (11)', hint: '6 real videos + counter units', act: { go: 'used' } },
               { label: 'Accessories (8)', hint: 'Chargers, cases, audio', act: { go: 'accessories', accCat: 'All' } },
               { label: 'Laptops (4 Pilot)', act: { go: 'laptops', cond: 'All' } },
               { label: 'Tablets (4 Pilot)', act: { go: 'tablets', cond: 'All' } },
@@ -1074,12 +1099,12 @@
           {
             title: 'Shop-Listed Stock',
             items: [
-              { label: 'All Used Phones (6)', hint: 'Zero warehouse', act: { go: 'used', usedBrand: 'all', usedPrice: 'all' } },
-              { label: 'Watch Shop Reels', badge: 'Live', act: { go: 'used', scrollTo: 'usedReelsRow' } },
+              { label: 'All Used Phones (11)', hint: '6 real unit videos', act: { go: 'used', usedBrand: 'all', usedPrice: 'all' } },
+              { label: 'Watch Shop Reels', badge: '6 Videos', act: { go: 'used', scrollTo: 'usedReelsRow' } },
               { label: 'iPhone 13 Real Video', badge: '0:09', act: { go: 'used', openReelId: 'u4' } },
-              { label: 'Under ₹20,000', act: { go: 'used', usedPrice: '20000' } },
-              { label: 'Under ₹35,000', act: { go: 'used', usedPrice: '35000' } },
-              { label: '₹35,000+ Premium', act: { go: 'used', usedPrice: '60000' } }
+              { label: 'iPhone 15 Real Video', badge: '0:09', act: { go: 'used', openReelId: 'u11' } },
+              { label: 'Galaxy S24 Ultra Video', badge: '0:09', act: { go: 'used', openReelId: 'u7' } },
+              { label: 'Pixel 8 Pro Video', badge: '0:09', act: { go: 'used', openReelId: 'u9' } },
             ]
           },
           {
@@ -1087,6 +1112,8 @@
             items: [
               { label: 'Apple (iPhone)', act: { go: 'used', usedBrand: 'Apple' } },
               { label: 'Samsung', act: { go: 'used', usedBrand: 'Samsung' } },
+              { label: 'Google', act: { go: 'used', usedBrand: 'Google' } },
+              { label: 'OPPO', act: { go: 'used', usedBrand: 'OPPO' } },
               { label: 'OnePlus', act: { go: 'used', usedBrand: 'OnePlus' } },
               { label: 'iQOO', act: { go: 'used', usedBrand: 'iQOO' } },
               { label: 'Xiaomi / Redmi', act: { go: 'used', usedBrand: 'Xiaomi' } }
@@ -1556,15 +1583,27 @@
       setDetailTab('info');
       document.getElementById('detailBreadcrumb').textContent = `${isUsed ? 'Used phones' : 'New phones'} / ${item.brand} / ${item.name}`;
       const imgEl = document.getElementById('detailImg');
+      const vidEl = document.getElementById('detailVid');
       const fbEl = document.getElementById('detailImgFallback');
       const searchLink = document.getElementById('detailSearchPhotoLink');
       const showDetailFallback = () => {
         imgEl.classList.add('hidden');
+        vidEl.classList.add('hidden');
+        vidEl.pause();
         fbEl.classList.remove('hidden');
         fbEl.classList.add('flex');
         fbEl.innerHTML = fallbackBoxHtml(item.brand, item.type, true) + (item.searchPhotoUrl ? `<a href="${esc(item.searchPhotoUrl)}" target="_blank" rel="noopener" class="mt-2 px-3 py-1.5 rounded-lg bg-[#1D4ED8] text-white text-[11px] font-bold hover:bg-[#1E40AF]">Search Official Photo ↗</a>` : '');
       };
-      if (item.img) {
+      if (item.video && isUsed && !item.img) {
+        imgEl.classList.add('hidden');
+        fbEl.classList.add('hidden');
+        fbEl.classList.remove('flex');
+        vidEl.src = item.video;
+        vidEl.classList.remove('hidden');
+        vidEl.play().catch(() => {});
+      } else if (item.img) {
+        vidEl.pause();
+        vidEl.classList.add('hidden');
         imgEl.src = item.img;
         imgEl.alt = item.name;
         imgEl.style.transform = 'scale(1)';
@@ -1679,14 +1718,20 @@
           <div class="sm:col-span-8 font-medium text-[#0F172A]">${esc(val)}</div>
         </div>`).join('');
 
-      // Photos Gallery
+      // Photos Gallery (shows real video clip if video-only used unit!)
       document.getElementById('detailPhotosGallery').innerHTML = item.img ? angles.slice(0, 4).map(a => `
         <div class="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-2 text-center">
           <div class="h-44 bg-white rounded-xl flex items-center justify-center p-2 overflow-hidden">
             <img referrerpolicy="no-referrer" src="${esc(item.img)}" alt="${esc(item.name)} ${esc(a.label)}" class="max-h-full max-w-full object-contain" style="transform:${a.tf};" onerror="this.style.opacity='0'" />
           </div>
           <div class="text-xs font-bold text-[#334155]">${esc(a.label)}</div>
-        </div>`).join('') : `<div class="col-span-2 sm:col-span-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center space-y-2.5">
+        </div>`).join('') : item.video ? `<div class="col-span-2 sm:col-span-4 flex flex-col sm:flex-row items-center gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+          <video controls muted playsinline preload="metadata" src="${esc(item.video)}" class="w-44 h-72 rounded-2xl object-cover bg-black shrink-0"></video>
+          <div class="space-y-2 text-left">
+            <div class="text-sm font-extrabold text-[#0F172A]">Real Unit Video Walkthrough (${esc(item.videoDuration || 'MP4')})</div>
+            <div class="text-xs text-[#64748B]">Inspect frame, back glass &amp; cameras in the video before holding at ${esc(item.shop || 'the shop')}.</div>
+          </div>
+        </div>` : `<div class="col-span-2 sm:col-span-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-center space-y-2.5">
           <div class="text-sm font-bold text-[#0F172A]">Official photo not linked in catalogue yet</div>
           <div class="text-xs text-[#64748B]">We never use fake or lookalike photos — view official images directly on Google Images.</div>
           ${item.searchPhotoUrl ? `<a href="${esc(item.searchPhotoUrl)}" target="_blank" rel="noopener" class="inline-block px-4 py-2 rounded-xl btn-blue text-xs font-bold">Search Official Photo ↗</a>` : ''}
@@ -1699,8 +1744,8 @@
       const rivals = pool.slice().sort((a, b) => Math.abs((a.price || 0) - (item.price || 0)) - Math.abs((b.price || 0) - (item.price || 0))).slice(0, 4);
       document.getElementById('detailCompetitorsGrid').innerHTML = rivals.map(r => `
         <article class="rounded-2xl border border-[#E2E8F0] p-3.5 flex flex-col gap-2.5 hover:border-[#1D4ED8] transition-colors">
-          <div class="photo-stage rounded-xl h-32 p-2 flex items-center justify-center overflow-hidden">
-            ${phoneThumbHtml(r, 'max-h-full max-w-full object-contain', false)}
+          <div class="photo-stage rounded-xl h-32 ${r.video && !r.img ? 'p-0' : 'p-2'} flex items-center justify-center overflow-hidden">
+            ${r.video && !r.img ? `<video muted playsinline preload="metadata" src="${esc(r.video)}#t=0.5" class="w-full h-full object-cover"></video>` : phoneThumbHtml(r, 'max-h-full max-w-full object-contain', false)}
           </div>
           <div class="text-xs font-extrabold text-[#0F172A] truncate">${esc(r.name)}</div>
           <div class="text-sm font-extrabold text-[#1D4ED8] tabular-nums">${esc(fmtPrice(r))}</div>
@@ -1871,17 +1916,33 @@
       playSeqAt(seqState.pos || 0);
     }
 
+    function renderUsedFavBrands() {
+      const box = document.getElementById('usedFavBrands');
+      if (!box) return;
+      const brandMap = {};
+      for (const u of usedPhones) {
+        if (!brandMap[u.brand] || u.price < brandMap[u.brand]) brandMap[u.brand] = u.price;
+      }
+      const list = [['all', Math.min(...usedPhones.map(u => u.price))], ...Object.entries(brandMap).sort((a, b) => a[1] - b[1])];
+      box.innerHTML = list.map(([b, minP]) => {
+        const active = state.usedBrand === b;
+        return `<button data-ufb="${esc(b)}" type="button" class="shrink-0 w-28 sm:w-32 rounded-2xl border p-2.5 text-center transition-all cursor-pointer ${active ? 'bg-[#EFF6FF] border-[#1D4ED8] shadow-xs' : 'bg-[#F8FAFC] border-[#E2E8F0] hover:border-[#1D4ED8]'}">
+          <div class="h-12 rounded-xl bg-white border border-[#EEF2F6] flex items-center justify-center font-extrabold text-xs text-[#0F172A] mb-1.5">${b === 'all' ? 'All Brands' : esc(b)}</div>
+          <div class="text-[10px] text-[#64748B]">Starting From</div>
+          <div class="text-xs font-extrabold text-[#0F172A] tabular-nums">${fmtINR(minP)}</div>
+        </button>`;
+      }).join('');
+      box.querySelectorAll('[data-ufb]').forEach(btn => btn.addEventListener('click', () => {
+        state.usedBrand = btn.dataset.ufb;
+        document.getElementById('usedBrandFilter').value = state.usedBrand;
+        renderUsed();
+      }));
+    }
+
     function renderUsedReels() {
+      renderUsedFavBrands();
       const row = document.getElementById('usedReelsRow');
       if (!row) return;
-      const bgs = [
-        'from-[#0F172A] via-[#1E3A8A] to-[#0F172A]',
-        'from-[#111827] via-[#065F46] to-[#0F172A]',
-        'from-[#1E1B4B] via-[#1D4ED8] to-[#0F172A]',
-        'from-[#18181B] via-[#3F3F46] to-[#09090B]',
-        'from-[#450A0A] via-[#991B1B] to-[#0F172A]',
-        'from-[#2E1065] via-[#6D28D9] to-[#0F172A]'
-      ];
       seqState.ordered = usedPhones
         .map((u, i) => ({ u, i }))
         .sort((a, b) => (b.u.video ? 1 : 0) - (a.u.video ? 1 : 0));
@@ -1889,36 +1950,41 @@
       row.innerHTML = seqState.ordered.map(({ u, i }, seqPos) => {
         const s = shops.find(sh => sh.id === u.shops[0]) || shops[0];
         const hasVid = !!u.video;
-        const stageHtml = hasVid
-          ? `<video muted playsinline preload="auto" src="${esc(u.video)}" class="reel-card-video absolute inset-0 w-full h-full object-cover"></video>`
-          : `<div class="absolute inset-0 flex items-center justify-center px-5 pb-14 pt-9">
-              <div class="bg-white/95 rounded-2xl p-2.5 shadow-xl w-full h-44 flex items-center justify-center overflow-hidden">
-                <img referrerpolicy="no-referrer" loading="lazy" src="${esc(u.img)}" alt="${esc(u.name)}" class="reel-card-img max-h-full max-w-full object-contain transition-transform duration-700 ease-out" />
-              </div>
+        const pct = u.mrp && u.mrp > u.price ? Math.round(((u.mrp - u.price) / u.mrp) * 100) : 0;
+        const mediaHtml = hasVid
+          ? `<video muted playsinline preload="auto" src="${esc(u.video)}#t=0.5" class="reel-card-video w-full h-full object-cover"></video>`
+          : `<div class="w-full h-full flex items-center justify-center p-5 bg-white relative">
+              <img referrerpolicy="no-referrer" loading="lazy" src="${esc(u.img)}" alt="${esc(u.name)}" class="reel-card-img max-h-48 max-w-full object-contain transition-transform duration-700 ease-out" />
+              <span class="w-11 h-11 rounded-full bg-white/95 shadow-lg border border-[#E2E8F0] text-[#0F172A] flex items-center justify-center text-sm pl-0.5 absolute">▶</span>
             </div>`;
         return `
-          <article data-seq-pos="${seqPos}" data-reel-idx="${i}" data-has-vid="${hasVid ? '1' : '0'}" class="reel-card shrink-0 w-44 sm:w-48 bg-gradient-to-b ${bgs[i % bgs.length]} text-left cursor-pointer group">
-            <div class="reel-hover-bar hidden absolute top-0 left-0 right-0 h-1 bg-white/30 z-20"><div class="reel-hover-fill h-full bg-[#2DD4BF] transition-all duration-150" style="width:0%;"></div></div>
-            <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-20 pointer-events-none">
-              <span class="reel-card-badge px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#0F766E]' : 'bg-[#1D4ED8]'} text-white text-[10px] font-bold">${hasVid ? 'Real Video' : 'Shop Reel'}</span>
-              <span class="px-1.5 py-0.5 rounded-md bg-white/95 text-[#0F172A] text-[10px] font-bold">${s.rating}★</span>
+          <article data-seq-pos="${seqPos}" data-reel-idx="${i}" data-has-vid="${hasVid ? '1' : '0'}" class="reel-card shrink-0 w-52 sm:w-56 text-left cursor-pointer group">
+            <!-- Top Media Box (clean full-bleed video or centered phone photo — zero text clutter!) -->
+            <div data-seq-detail="${esc(u.id)}" class="relative w-full h-64 bg-[#F8FAFC] overflow-hidden border-b border-[#F1F5F9]" title="View full details">
+              <div class="reel-hover-bar hidden absolute top-0 left-0 right-0 h-1 bg-black/20 z-20"><div class="reel-hover-fill h-full bg-[#0F766E] transition-all duration-150" style="width:0%;"></div></div>
+              <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-20 pointer-events-none">
+                <span class="reel-card-badge px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#0F766E]' : 'bg-[#1D4ED8]'} text-white text-[10px] font-bold shadow-xs">${hasVid ? 'Real Video' : 'Shop Direct'}</span>
+                <span class="px-1.5 py-0.5 rounded-md bg-white/95 border border-[#E2E8F0] text-[#0F172A] text-[10px] font-bold shadow-xs">${s.rating} ★</span>
+              </div>
+              ${mediaHtml}
             </div>
-            <!-- Tap body/image to open full Detail Page -->
-            <div data-seq-detail="${esc(u.id)}" class="absolute inset-0 z-10" title="View full details">
-              ${stageHtml}
-            </div>
-            <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/95 via-black/80 to-transparent text-white space-y-1.5 z-20">
-              <button data-seq-detail="${esc(u.id)}" type="button" class="w-full text-left cursor-pointer block">
-                <div class="text-xs font-extrabold truncate hover:text-[#93C5FD]">${esc(u.name)}</div>
-                <div class="text-[10px] text-slate-200 truncate">${esc(u.shop)} • ${zoneLabels[u.zone].split(',')[0]}</div>
-                <div class="flex items-center justify-between pt-0.5">
-                  <span class="text-sm font-extrabold tabular-nums">${fmtINR(u.price)}</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded ${hasVid ? 'bg-[#CCFBF1] text-[#0F766E]' : 'bg-[#FDE68A] text-[#78350F]'} font-bold">${esc(u.videoDuration || '0:05')}</span>
+
+            <!-- Clean White Info Area (Screenshot Style!) -->
+            <div class="p-3 space-y-1.5 bg-white flex-1 flex flex-col justify-between">
+              <button data-seq-detail="${esc(u.id)}" type="button" class="w-full text-left cursor-pointer space-y-1">
+                <div class="text-[13px] font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] leading-snug line-clamp-2">${esc(u.name)}</div>
+                <div class="flex flex-wrap items-baseline gap-1.5 pt-0.5">
+                  ${pct > 0 ? `<span class="text-xs font-extrabold text-[#DC2626]">-${pct}%</span>` : ''}
+                  <span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(u.price)}</span>
+                  ${u.mrp ? `<span class="text-[11px] text-[#94A3B8] line-through tabular-nums">${fmtINR(u.mrp)}</span>` : ''}
+                </div>
+                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#CCFBF1] text-[#0F766E]' : 'bg-[#FEF3C7] text-[#92400E]'} text-[10px] font-bold max-w-full truncate">
+                  ${hasVid ? `● Video ${esc(u.videoDuration || '0:09')}` : 'Shop-listed'} • ${esc(u.shop)}
                 </div>
               </button>
-              <div class="flex items-center gap-1.5">
-                <button data-seq-replay="${seqPos}" type="button" class="reel-replay-btn flex-1 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-[10px] font-bold cursor-pointer">▶ Play</button>
-                <button data-seq-modal="${i}" type="button" class="px-2 py-1 rounded-lg bg-[#0F766E] hover:bg-[#0D9488] text-white text-[10px] font-bold cursor-pointer">⤢ Full</button>
+              <div class="flex items-center gap-1.5 pt-1 border-t border-[#F1F5F9]">
+                <button data-seq-replay="${seqPos}" type="button" class="reel-replay-btn flex-1 py-1.5 rounded-lg bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-[10px] font-bold cursor-pointer">▶ Play</button>
+                <button data-seq-modal="${i}" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#0D9488] text-white text-[10px] font-bold cursor-pointer">⤢ Full</button>
               </div>
             </div>
           </article>`;
@@ -2440,6 +2506,10 @@
     document.getElementById('replayAllReelsBtn').addEventListener('click', () => {
       seqState.doneSet.clear();
       playSeqAt(0);
+    });
+    document.getElementById('reelsScrollNextBtn').addEventListener('click', () => {
+      const r = document.getElementById('usedReelsRow');
+      if (r) r.scrollLeft += 460;
     });
     document.querySelectorAll('[data-req-prefill]').forEach(b => b.addEventListener('click', () => {
       document.getElementById('reqMsg').classList.add('hidden');
