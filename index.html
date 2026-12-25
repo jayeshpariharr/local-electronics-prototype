@@ -298,9 +298,12 @@
             <button id="detailTopCmpBtn" type="button" class="px-4 py-2 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] text-xs font-extrabold cursor-pointer hover:bg-[#FFEDD5]">+ Compare</button>
           </div>
 
-          <!-- Used Unit Condition Banner (Used phones only) -->
-          <div id="usedConditionBox" class="hidden mx-5 sm:mx-7 mt-4 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-4 text-xs text-[#78350F] space-y-1">
-            <div class="font-extrabold text-[#92400E]">Shop-Listed Used Unit Condition</div>
+          <!-- Used Unit Condition Banner + Fair/Good/Superb Scale (Used phones only) -->
+          <div id="usedConditionBox" class="hidden mx-5 sm:mx-7 mt-4 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-4 text-xs text-[#78350F] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-extrabold text-[#92400E]">Shop-Listed Used Unit Condition</div>
+              <div id="usedGradeScale" class="flex items-center gap-1.5 text-[11px] font-bold"></div>
+            </div>
             <div id="usedConditionText"></div>
           </div>
 
@@ -308,12 +311,23 @@
           <div id="dsec-info" class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
             <!-- Left Sticky Column -->
             <div class="lg:col-span-4 space-y-4">
-              <div class="photo-stage rounded-2xl border border-[#E2E8F0] p-6 h-80 flex items-center justify-center relative">
-                <div id="detailSpecScore" class="absolute top-3 left-3 px-2.5 py-1.5 rounded-lg bg-[#166534] text-white text-center leading-none shadow">
+              <div class="photo-stage rounded-2xl border border-[#E2E8F0] p-6 h-80 flex items-center justify-center relative overflow-hidden">
+                <div id="detailSpecScore" class="absolute top-3 left-3 px-2.5 py-1.5 rounded-lg bg-[#166534] text-white text-center leading-none shadow z-10">
                   <div class="text-sm font-extrabold">94%</div>
                   <div class="text-[9px] font-semibold uppercase tracking-wide opacity-90">Spec Score</div>
                 </div>
-                <img id="detailImg" referrerpolicy="no-referrer" src="" alt="Phone photo" class="max-h-full max-w-full object-contain drop-shadow-md transition-transform duration-300" />
+                <img id="detailImg" referrerpolicy="no-referrer" src="" alt="Phone photo" class="max-h-full max-w-full object-contain drop-shadow-md transition-transform duration-500" />
+                <!-- Cashify Video-2 Inspired "Dekho Aur Khareedo" Banner (Shown on Used Phones!) -->
+                <button id="dekhoReelBanner" type="button" class="hidden absolute bottom-0 left-0 right-0 bg-[#0F766E]/95 hover:bg-[#0D9488] text-white px-3.5 py-2.5 flex items-center justify-between gap-2 text-left cursor-pointer transition-colors">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-white text-[#0F766E] flex items-center justify-center text-xs pl-0.5 shrink-0 font-bold">▶</span>
+                    <div class="leading-tight min-w-0">
+                      <div class="text-xs font-extrabold truncate">Dekho Aur Khareedo</div>
+                      <div class="text-[10px] text-teal-100 truncate">See video of this exact unit • Jo dekhoge wahi milega</div>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white/20 shrink-0">Watch</span>
+                </button>
               </div>
 
               <div class="text-center">
@@ -969,12 +983,23 @@
           </ul>
         </div>`).join('');
 
-      // Used condition box
+      // Used condition box + Dekho Aur Khareedo video banner
       const ucBox = document.getElementById('usedConditionBox');
+      const dekhoBtn = document.getElementById('dekhoReelBanner');
       if (isUsed) {
         ucBox.classList.remove('hidden');
+        dekhoBtn.classList.remove('hidden');
+        const activeGrade = item.price >= 40000 ? 'Superb' : item.price >= 24000 ? 'Good' : 'Fair';
+        document.getElementById('usedGradeScale').innerHTML = ['Fair', 'Good', 'Superb'].map(g =>
+          `<span class="px-2.5 py-0.5 rounded-full border ${g === activeGrade ? 'bg-[#0F766E] text-white border-[#0F766E]' : 'bg-white text-[#92400E] border-[#FCD34D] opacity-60'}">${g}</span>`
+        ).join('');
         document.getElementById('usedConditionText').textContent = `${item.cond} Listed by ${item.shop} (${zoneLabels[item.zone]}).`;
-      } else ucBox.classList.add('hidden');
+        const uIdx = usedPhones.findIndex(x => x.id === item.id);
+        dekhoBtn.onclick = () => openReel(uIdx >= 0 ? uIdx : 0);
+      } else {
+        ucBox.classList.add('hidden');
+        dekhoBtn.classList.add('hidden');
+      }
 
       // Compare buttons
       const syncCmpBtn = (btn) => {
@@ -1099,19 +1124,21 @@
         const s = shops.find(sh => sh.id === u.shops[0]) || shops[0];
         return `
           <button data-reel-idx="${i}" type="button" class="reel-card shrink-0 w-44 sm:w-48 bg-gradient-to-b ${bgs[i % bgs.length]} text-left cursor-pointer group">
+            <!-- Live hover progress bar -->
+            <div class="reel-hover-bar hidden absolute top-0 left-0 right-0 h-1 bg-white/30 z-20"><div class="reel-hover-fill h-full bg-[#2DD4BF] transition-all duration-700" style="width:25%;"></div></div>
             <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-10">
-              <span class="px-2 py-0.5 rounded-md bg-[#1D4ED8] text-white text-[10px] font-bold">Shop Reel</span>
+              <span class="reel-card-badge px-2 py-0.5 rounded-md bg-[#1D4ED8] text-white text-[10px] font-bold">Shop Reel</span>
               <span class="px-1.5 py-0.5 rounded-md bg-white/95 text-[#0F172A] text-[10px] font-bold">${s.rating}★</span>
             </div>
             <div class="absolute inset-0 flex items-center justify-center px-5 pb-12 pt-8">
-              <div class="bg-white/95 rounded-2xl p-2.5 shadow-xl w-full h-44 flex items-center justify-center">
-                <img referrerpolicy="no-referrer" loading="lazy" src="${u.img}" alt="${u.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform" />
+              <div class="bg-white/95 rounded-2xl p-2.5 shadow-xl w-full h-44 flex items-center justify-center overflow-hidden">
+                <img referrerpolicy="no-referrer" loading="lazy" src="${u.img}" alt="${u.name}" class="reel-card-img max-h-full max-w-full object-contain transition-transform duration-700 ease-out" />
               </div>
             </div>
-            <div class="absolute inset-0 flex items-center justify-center pb-10 z-10">
+            <div class="reel-play-icon absolute inset-0 flex items-center justify-center pb-10 z-10 transition-opacity">
               <span class="w-12 h-12 rounded-full bg-white/90 text-[#0F172A] shadow-xl flex items-center justify-center text-base pl-0.5 group-hover:scale-110 transition-transform">▶</span>
             </div>
-            <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/90 via-black/70 to-transparent text-white space-y-0.5 z-10">
+            <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/95 via-black/75 to-transparent text-white space-y-0.5 z-10">
               <div class="text-xs font-extrabold truncate">${u.name}</div>
               <div class="text-[10px] text-slate-200 truncate">${u.shop} • ${zoneLabels[u.zone].split(',')[0]}</div>
               <div class="flex items-center justify-between pt-0.5">
@@ -1121,7 +1148,43 @@
             </div>
           </button>`;
       }).join('');
-      row.querySelectorAll('[data-reel-idx]').forEach(b => b.addEventListener('click', () => openReel(Number(b.dataset.reelIdx))));
+      row.querySelectorAll('[data-reel-idx]').forEach(card => {
+        let hoverTimer = null;
+        let hStep = 0;
+        const img = card.querySelector('.reel-card-img');
+        const bar = card.querySelector('.reel-hover-bar');
+        const fill = card.querySelector('.reel-hover-fill');
+        const playIcon = card.querySelector('.reel-play-icon');
+        const badge = card.querySelector('.reel-card-badge');
+
+        const stopPreview = () => {
+          if (hoverTimer) { clearInterval(hoverTimer); hoverTimer = null; }
+          bar.classList.add('hidden');
+          playIcon.classList.remove('opacity-0');
+          badge.textContent = 'Shop Reel';
+          badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#1D4ED8] text-white text-[10px] font-bold';
+          img.style.transform = 'scale(1)';
+        };
+
+        // Video-1 inspired hover-to-play multi-angle live walkthrough!
+        card.addEventListener('mouseenter', () => {
+          hStep = 0;
+          bar.classList.remove('hidden');
+          playIcon.classList.add('opacity-0');
+          const applyFrame = () => {
+            const st = reelSteps[hStep];
+            img.style.transform = st.tf;
+            fill.style.width = `${((hStep + 1) / reelSteps.length) * 100}%`;
+            badge.textContent = `● ${st.label.split('• ')[1].split(' ')[0]}`;
+            badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#DC2626] text-white text-[10px] font-bold';
+            hStep = (hStep + 1) % reelSteps.length;
+          };
+          applyFrame();
+          hoverTimer = setInterval(applyFrame, 1200);
+        });
+        card.addEventListener('mouseleave', stopPreview);
+        card.addEventListener('click', () => { stopPreview(); openReel(Number(card.dataset.reelIdx)); });
+      });
     }
 
     function openReel(idx) {
