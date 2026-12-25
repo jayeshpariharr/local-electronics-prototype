@@ -414,26 +414,26 @@
           <div id="dsec-info" class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
             <!-- Left Sticky Column -->
             <div class="lg:col-span-4 space-y-4">
-              <div class="photo-stage rounded-2xl border border-[#E2E8F0] p-6 h-80 flex items-center justify-center relative overflow-hidden">
+              <div id="detailStageBox" class="photo-stage rounded-2xl border border-[#E2E8F0] p-6 h-80 flex items-center justify-center relative overflow-hidden">
                 <div id="detailSpecScore" class="absolute top-3 left-3 px-2.5 py-1.5 rounded-lg bg-[#166534] text-white text-center leading-none shadow z-10">
                   <div class="text-sm font-extrabold">94%</div>
                   <div class="text-[9px] font-semibold uppercase tracking-wide opacity-90">Spec Score</div>
                 </div>
                 <img id="detailImg" referrerpolicy="no-referrer" src="" alt="Phone photo" class="max-h-full max-w-full object-contain drop-shadow-md transition-transform duration-500" />
-                <video id="detailVid" autoplay muted loop playsinline preload="auto" class="hidden absolute inset-0 w-full h-full object-cover"></video>
+                <video id="detailVid" autoplay muted loop playsinline preload="auto" controls class="hidden w-full h-full object-contain bg-[#0F172A]"></video>
                 <div id="detailImgFallback" class="hidden flex-col items-center justify-center text-center gap-2 p-4"></div>
-                <!-- Cashify Video-2 Inspired "Dekho Aur Khareedo" Banner (Shown on Used Phones!) -->
-                <button id="dekhoReelBanner" type="button" class="hidden absolute bottom-0 left-0 right-0 bg-[#0F766E]/95 hover:bg-[#0D9488] text-white px-3.5 py-2.5 flex items-center justify-between gap-2 text-left cursor-pointer transition-colors">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-8 h-8 rounded-full bg-white text-[#0F766E] flex items-center justify-center text-xs pl-0.5 shrink-0 font-bold">▶</span>
-                    <div class="leading-tight min-w-0">
-                      <div class="text-xs font-extrabold truncate">Dekho Aur Khareedo</div>
-                      <div class="text-[10px] text-teal-100 truncate">See video of this exact unit • Jo dekhoge wahi milega</div>
-                    </div>
-                  </div>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white/20 shrink-0">Watch</span>
-                </button>
               </div>
+              <!-- Cashify Video-2 Inspired "Dekho Aur Khareedo" Banner (Placed cleanly BELOW video — zero overlap!) -->
+              <button id="dekhoReelBanner" type="button" class="hidden w-full rounded-xl bg-[#0F766E] hover:bg-[#0D9488] text-white px-3.5 py-2.5 flex items-center justify-between gap-2 text-left cursor-pointer transition-colors shadow-sm">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-8 h-8 rounded-full bg-white text-[#0F766E] flex items-center justify-center text-xs pl-0.5 shrink-0 font-bold">▶</span>
+                  <div class="leading-tight min-w-0">
+                    <div class="text-xs font-extrabold truncate">Dekho Aur Khareedo</div>
+                    <div class="text-[10px] text-teal-100 truncate">Watch full unit video • Jo dekhoge wahi milega</div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white/20 shrink-0">⤢ Full</span>
+              </button>
 
               <div class="text-center flex flex-wrap items-center justify-center gap-2">
                 <button id="viewAllPhotosBtn" type="button" class="px-4 py-1.5 rounded-lg bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] text-xs font-bold cursor-pointer hover:bg-[#FFEDD5]">View All Angles</button>
@@ -1533,11 +1533,37 @@
       });
     }
 
+    let homeVidTimer = null;
+    function stopHomeVideoPreview() {
+      if (homeVidTimer) { clearTimeout(homeVidTimer); homeVidTimer = null; }
+      document.querySelectorAll('.home-seq-video').forEach(v => { v.pause(); v.onended = null; });
+    }
+    function startHomeVideoPreview(pos = 0) {
+      stopHomeVideoPreview();
+      if (state.nav !== 'all') return;
+      const vids = Array.from(document.querySelectorAll('.home-seq-video'));
+      if (!vids.length) return;
+      const idx = ((pos % vids.length) + vids.length) % vids.length;
+      const v = vids[idx];
+      v.currentTime = 0;
+      const next = () => startHomeVideoPreview(idx + 1);
+      v.onended = next;
+      v.play().catch(() => { homeVidTimer = setTimeout(next, 5000); });
+    }
+
     function syncUsedAutoplay() {
       const modalOpen = !document.getElementById('reelModal').classList.contains('hidden');
-      const shouldPlay = state.nav === 'used' && !modalOpen && document.getElementById('detailSection').classList.contains('hidden');
-      if (shouldPlay) startUsedReelSequence();
-      else stopUsedReelSequence();
+      const detailHidden = document.getElementById('detailSection').classList.contains('hidden');
+      if (state.nav === 'used' && !modalOpen && detailHidden) {
+        stopHomeVideoPreview();
+        startUsedReelSequence();
+      } else if (state.nav === 'all' && !modalOpen && detailHidden) {
+        stopUsedReelSequence();
+        startHomeVideoPreview(0);
+      } else {
+        stopUsedReelSequence();
+        stopHomeVideoPreview();
+      }
     }
 
     // ==================== NAV ====================
@@ -1714,11 +1740,13 @@
 
       setDetailTab('info');
       document.getElementById('detailBreadcrumb').textContent = `${isUsed ? 'Used phones' : 'New phones'} / ${item.brand} / ${item.name}`;
+      const stageBox = document.getElementById('detailStageBox');
       const imgEl = document.getElementById('detailImg');
       const vidEl = document.getElementById('detailVid');
       const fbEl = document.getElementById('detailImgFallback');
       const searchLink = document.getElementById('detailSearchPhotoLink');
       const showDetailFallback = () => {
+        if (stageBox) stageBox.className = 'photo-stage rounded-2xl border border-[#E2E8F0] p-6 h-80 flex items-center justify-center relative overflow-hidden';
         imgEl.classList.add('hidden');
         vidEl.classList.add('hidden');
         vidEl.pause();
@@ -1726,7 +1754,9 @@
         fbEl.classList.add('flex');
         fbEl.innerHTML = fallbackBoxHtml(item.brand, item.type, true) + (item.searchPhotoUrl ? `<a href="${esc(item.searchPhotoUrl)}" target="_blank" rel="noopener" class="mt-2 px-3 py-1.5 rounded-lg bg-[#1D4ED8] text-white text-[11px] font-bold hover:bg-[#1E40AF]">Search Official Photo ↗</a>` : '');
       };
-      if (item.video && isUsed && !item.img) {
+      if (item.video && isUsed) {
+        // Show full uncropped 9:16 portrait video stage so nothing is cut off!
+        if (stageBox) stageBox.className = 'rounded-2xl border border-[#E2E8F0] bg-[#0F172A] p-0 h-[460px] sm:h-[500px] flex items-center justify-center relative overflow-hidden';
         imgEl.classList.add('hidden');
         fbEl.classList.add('hidden');
         fbEl.classList.remove('flex');
@@ -1734,6 +1764,7 @@
         vidEl.classList.remove('hidden');
         vidEl.play().catch(() => {});
       } else if (item.img) {
+        if (stageBox) stageBox.className = 'photo-stage rounded-2xl border border-[#E2E8F0] p-6 h-80 flex items-center justify-center relative overflow-hidden';
         vidEl.pause();
         vidEl.classList.add('hidden');
         imgEl.src = item.img;
@@ -1773,13 +1804,20 @@
         { label: 'Edges', tf: 'scale(1.15) rotate(4deg)' },
         { label: 'Box View', tf: 'scale(0.92)' }
       ];
-      document.getElementById('detailMediaGrid').innerHTML = item.img ? angles.map(a => `
+      document.getElementById('detailMediaGrid').innerHTML = item.video && isUsed
+        ? `<button id="detailOpenFullVidBtn" type="button" class="col-span-3 rounded-xl border border-[#99F6E4] bg-[#F0FDFA] hover:bg-[#CCFBF1] p-3 text-center text-xs font-extrabold text-[#0F766E] cursor-pointer">⤢ Open Full-Screen Video Walkthrough (${esc(item.videoDuration || '0:09')})</button>`
+        : item.img ? angles.map(a => `
         <button data-angle="${a.tf}" type="button" class="rounded-xl border border-[#E2E8F0] hover:border-[#EA580C] bg-[#F8FAFC] p-1.5 text-center cursor-pointer transition-colors">
           <div class="h-12 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1">
             <img referrerpolicy="no-referrer" src="${esc(item.img)}" alt="${esc(a.label)}" class="max-h-full object-contain" style="transform:${a.tf};" onerror="this.style.opacity='0'" />
           </div>
           <div class="text-[10px] font-bold text-[#334155] mt-1">${a.label}</div>
         </button>`).join('') : `<div class="col-span-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-center text-[11px] text-[#64748B]">Direct photo not linked yet — tap <strong class="text-[#1D4ED8]">Search Photo ↗</strong> above to view official images.</div>`;
+      const fullVidBtn = document.getElementById('detailOpenFullVidBtn');
+      if (fullVidBtn) fullVidBtn.onclick = () => {
+        const uIdx = usedPhones.findIndex(x => x.id === item.id);
+        openReel(uIdx >= 0 ? uIdx : 0);
+      };
       document.querySelectorAll('[data-angle]').forEach(b => b.addEventListener('click', () => {
         document.getElementById('detailImg').style.transform = b.dataset.angle;
       }));
@@ -2084,7 +2122,7 @@
         const hasVid = !!u.video;
         const pct = u.mrp && u.mrp > u.price ? Math.round(((u.mrp - u.price) / u.mrp) * 100) : 0;
         const mediaHtml = hasVid
-          ? `<video muted playsinline preload="auto" src="${esc(u.video)}#t=0.5" class="reel-card-video w-full h-full object-cover"></video>`
+          ? `<video muted playsinline preload="auto" src="${esc(u.video)}#t=0.5" class="reel-card-video w-full h-full object-contain bg-[#0F172A]"></video>`
           : `<div class="w-full h-full flex items-center justify-center p-5 bg-white relative">
               <img referrerpolicy="no-referrer" loading="lazy" src="${esc(u.img)}" alt="${esc(u.name)}" class="reel-card-img max-h-48 max-w-full object-contain transition-transform duration-700 ease-out" />
               <span class="w-11 h-11 rounded-full bg-white/95 shadow-lg border border-[#E2E8F0] text-[#0F172A] flex items-center justify-center text-sm pl-0.5 absolute">▶</span>
@@ -2247,14 +2285,14 @@
       document.getElementById('usedGrid').innerHTML = list.map(u => {
         const rIdx = usedPhones.findIndex(x => x.id === u.id);
         return `
-        <article class="product-win p-3.5 flex flex-col gap-2.5 h-[432px]">
-          <div class="photo-stage rounded-xl border border-[#EEF2F6] h-[208px] shrink-0 ${u.video ? 'p-0' : 'p-3'} flex items-center justify-center relative overflow-hidden">
+        <article class="product-win p-3.5 flex flex-col gap-2.5 h-[476px]">
+          <div class="rounded-xl border border-[#EEF2F6] h-[252px] shrink-0 ${u.video ? 'bg-[#0F172A] p-0' : 'photo-stage p-3'} flex items-center justify-center relative overflow-hidden">
             <button data-uopen="${u.id}" type="button" class="w-full h-full flex items-center justify-center cursor-pointer" title="Open full detail page">
               ${u.video
-                ? `<video muted playsinline preload="auto" src="${esc(u.video)}#t=0.5" class="w-full h-full object-cover"></video>`
+                ? `<video muted playsinline preload="auto" src="${esc(u.video)}#t=0.5" class="w-full h-full object-contain"></video>`
                 : `<img referrerpolicy="no-referrer" loading="lazy" src="${u.img}" alt="${u.name}" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform" />`}
             </button>
-            <button data-reel-idx="${rIdx}" type="button" class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full ${u.video ? 'bg-[#0F766E] hover:bg-[#0D9488]' : 'bg-[#0F172A]/85 hover:bg-[#1D4ED8]'} text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer">${u.video ? `⤢ Video ${u.videoDuration || ''}` : '▶ Reel'}</button>
+            <button data-reel-idx="${rIdx}" type="button" class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full ${u.video ? 'bg-[#0F766E] hover:bg-[#0D9488]' : 'bg-[#0F172A]/85 hover:bg-[#1D4ED8]'} text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer">${u.video ? `⤢ Video ${u.videoDuration || ''}` : '▶ Preview'}</button>
           </div>
           <div class="flex flex-wrap gap-1.5 h-6 overflow-hidden shrink-0">
             <span class="px-2 py-0.5 rounded-md bg-[#FEF3C7] text-[#B45309] text-[11px] font-bold">Used by shop</span>
@@ -2393,8 +2431,8 @@
             <button data-hub-go="new" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer shrink-0">View all ${newPhones.length} →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${newPick.map(p => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-[272px]">
-              <button data-hub-new="${esc(p.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-44 shrink-0 p-2.5 flex items-center justify-center cursor-pointer overflow-hidden w-full">${phoneThumbHtml(p, 'max-h-full max-w-full object-contain', false)}</button>
+            ${newPick.map(p => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-[368px]">
+              <button data-hub-new="${esc(p.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-[270px] shrink-0 p-3 flex items-center justify-center cursor-pointer overflow-hidden w-full">${phoneThumbHtml(p, 'max-h-full max-w-full object-contain', false)}</button>
               <div class="text-sm font-extrabold text-[#0F172A] truncate">${esc(p.name)}</div>
               <div class="flex items-center justify-between mt-auto"><span class="text-base font-extrabold tabular-nums text-[#0F172A]">${esc(fmtPrice(p))}</span><button data-hub-new="${esc(p.id)}" type="button" class="text-xs font-bold text-[#1D4ED8] cursor-pointer">Specs →</button></div>
             </article>`).join('')}
@@ -2408,9 +2446,9 @@
             <button data-hub-go="used" type="button" class="text-xs font-extrabold text-[#0F766E] hover:underline cursor-pointer shrink-0">View more →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${usedPick.map(u => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-[272px]">
-              <button data-hub-used="${esc(u.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-44 shrink-0 w-full ${u.video ? 'p-0' : 'p-2.5'} flex items-center justify-center relative overflow-hidden cursor-pointer">
-                ${u.video ? `<video muted playsinline preload="metadata" src="${esc(u.video)}#t=0.5" class="w-full h-full object-cover"></video><span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#0F766E] text-white text-[10px] font-bold">Real Video ${esc(u.videoDuration || '')}</span>` : `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(u.img)}" alt="${esc(u.name)}" class="max-h-full max-w-full object-contain" />`}
+            ${usedPick.map(u => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-[368px]">
+              <button data-hub-used="${esc(u.id)}" type="button" class="rounded-xl border border-[#EEF2F6] h-[270px] shrink-0 w-full ${u.video ? 'bg-[#0F172A] p-0' : 'photo-stage p-2.5'} flex items-center justify-center relative overflow-hidden cursor-pointer">
+                ${u.video ? `<video muted playsinline preload="auto" src="${esc(u.video)}#t=0.5" class="home-seq-video w-full h-full object-contain"></video><span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#0F766E] text-white text-[10px] font-bold">Video ${esc(u.videoDuration || '')}</span>` : `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(u.img)}" alt="${esc(u.name)}" class="max-h-full max-w-full object-contain" />`}
               </button>
               <div class="text-sm font-extrabold text-[#0F172A] truncate">${esc(u.name)}</div>
               <div class="flex items-center justify-between mt-auto"><span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(u.price)}</span><button data-hub-used="${esc(u.id)}" type="button" class="text-xs font-bold text-[#0F766E] cursor-pointer">Details →</button></div>
