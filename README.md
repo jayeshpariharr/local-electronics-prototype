@@ -1,13 +1,10 @@
 # Vapi Market — Direct Local Phone & Electronics Marketplace
 
-A zero-inventory **bridge marketplace** connecting Vapi customers directly with real physical mobile shops — **strictly separated, dedicated tabs** with clean product windows inspired by the `Vapi Market` visual direction.
+Zero-inventory **bridge marketplace** connecting Vapi customers directly with real physical mobile shops — featuring **real official phone photos**, **dedicated full specification pages**, **fair anti-price-war shop matching**, and a **built-in Advertisement Module** for brands, shops & partners.
 
-## Dedicated Tabs
-1. **New phones** — 100% shop-listed new phones only (discovered by **Price Segment** `₹10k–₹15k`, `₹15k–₹25k`, `₹25k–₹50k`, `₹50k+`, **Brand**, and **Need** `5G Budget`, `Gaming & Power`, `Best Camera`, `Long Battery`, `Clean UI`) + `+ Compare (max 3)`, fair rotation (`↻ Simulate Next Customer`), and one small promotional strip linking to Used/Sell.
-2. **Used phones** — 100% direct shop-listed used phones (zero warehouse/refurbished claim).
-3. **Sell phone** — C2B bidding directly to local shops with **Price Reliability Score** (₹0 platform purchase).
-4. **Accessories** — Cases, chargers, earbuds, tempered glass, power banks & cables stocked locally.
-5. **Shop offers** — Festival tie-ups (Diwali/Weekend EMI) & sponsored shop campaigns.
-6. **Directory & plans** — Real Vapi shop directory + transparent monetization (**₹1,000/mo = 10 listings**, **₹199 Customer + ₹199 Shop** fixed commission, and live **Shop Wallet** supporting negative balance until settled).
+## Key Features
+- **Real Product Photos:** Verified HTTP 200 official product imagery for all 12 new phones & 6 shop-listed used phones.
+- **Full Product Detail & Specifications Page:** Large photo, 4 highlight spec tiles, complete technical specs table (Display, Processor, RAM & Storage, Cameras, Battery, OS, Build, Connectivity, Box), used-unit condition box, and matched local Vapi shops right below.
+- **Dedicated Tabs:** `New phones` (segment/brand/need discovery + `+ Compare` with real photos & side-by-side specs), `Used phones` (direct shop stock), `Sell phone` (C2B bidding + Price Reliability Score), `Accessories`, `Ads & offers` (Brand banners, Shop festival promos & live Ad Booking form), and `Directory & plans` (**₹1,000/mo = 10 listings**, **₹199 + ₹199 fixed commission**, interactive **Shop Wallet**).
 
-*All shop names, prices & stock are illustrative demo data.*
+*Reference specifications & imagery paired with illustrative Vapi demo shops & pricing.*
