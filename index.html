@@ -260,62 +260,62 @@
           </div>
         </div>
 
-        <!-- Phone Type Toggle: All / Smartphones / Feature Phones -->
-        <div class="flex flex-wrap items-center justify-between gap-2.5 bg-white border border-[#E2E8F0] rounded-2xl px-4 py-3">
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="font-extrabold text-[#0F172A] mr-1">Catalogue:</span>
-            <div id="typePills" class="flex flex-wrap gap-1.5"></div>
+        <!-- CLEAN UNIFIED FILTER TOOLBAR (Zero scrollbars, Gen-Z + Millennial friendly!) -->
+        <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs">
+          <!-- Row 1: Type Segmented Control + Dropdowns + Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <div id="typePills" class="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[#F1F5F9]"></div>
+              <select id="ddType" class="hidden" aria-hidden="true">
+                <option value="all">All types (133)</option>
+                <option value="Smartphone">Smartphones (100)</option>
+                <option value="Feature phone">Feature phones (33)</option>
+              </select>
+              <select id="ddBrand" class="h-9 px-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer hover:border-[#1D4ED8]">
+                <option value="all">All brands</option>
+              </select>
+              <select id="ddSegment" class="h-9 px-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer hover:border-[#1D4ED8]">
+                <option value="all">All prices</option>
+                <option value="under-5k">Under ₹5,000</option>
+                <option value="5-15k">₹5,000 – ₹15,000</option>
+                <option value="15-25k">₹15,000 – ₹25,000</option>
+                <option value="25-50k">₹25,000 – ₹50,000</option>
+                <option value="50k+">₹50,000+ Flagships</option>
+                <option value="tba">Price on Request</option>
+              </select>
+              <select id="ddSort" class="h-9 px-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer hover:border-[#1D4ED8]">
+                <option value="fair">Featured (Photos First)</option>
+                <option value="nearest">Nearest shop first</option>
+                <option value="delivery">Same-day delivery</option>
+                <option value="emi">0% EMI available</option>
+              </select>
+              <button id="resetNewBtn" type="button" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#DC2626] hover:text-[#DC2626] font-semibold cursor-pointer">Reset</button>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <button id="openReqBtn" type="button" class="h-9 px-3.5 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] font-bold hover:bg-[#DBEAFE] cursor-pointer">Request model</button>
+              <button data-goto="directory" type="button" class="h-9 px-3.5 rounded-xl bg-white border border-[#E2E8F0] font-semibold hover:border-[#1D4ED8] cursor-pointer">173 Shops</button>
+            </div>
           </div>
-          <span class="text-[11px] font-semibold text-[#64748B]">133 unique models • 19 brands • National ref. 25-Dec-2026</span>
-        </div>
 
-        <!-- Discovery Blocks: Segment / Brand / Need -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
-          <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 space-y-2.5">
-            <div class="text-xs font-extrabold text-[#0F172A]">Shop by Price Segment</div>
-            <div id="segmentPills" class="flex flex-wrap gap-1.5 text-xs"></div>
+          <!-- Row 2: Price & Need Chips (Clean inline rows) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-3 border-t border-[#F1F5F9]">
+            <div class="lg:col-span-6 space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Price Range</div>
+              <div id="segmentPills" class="flex flex-wrap gap-1.5 text-xs"></div>
+            </div>
+            <div class="lg:col-span-6 space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Best For</div>
+              <div id="needPills" class="flex flex-wrap gap-1.5 text-xs"></div>
+            </div>
           </div>
-          <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 space-y-2.5">
-            <div class="text-xs font-extrabold text-[#0F172A]">Shop by Brand (19)</div>
-            <div id="brandPills" class="flex flex-wrap gap-1.5 text-xs max-h-28 overflow-y-auto"></div>
-          </div>
-          <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 space-y-2.5">
-            <div class="text-xs font-extrabold text-[#0F172A]">Shop by Need</div>
-            <div id="needPills" class="flex flex-wrap gap-1.5 text-xs"></div>
-          </div>
-        </div>
 
-        <!-- Filter Row -->
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <select id="ddType" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer">
-              <option value="all">All types (133)</option>
-              <option value="Smartphone">Smartphones (100)</option>
-              <option value="Feature phone">Feature phones (33)</option>
-            </select>
-            <select id="ddBrand" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer">
-              <option value="all">All brands</option>
-            </select>
-            <select id="ddSegment" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer">
-              <option value="all">All price segments</option>
-              <option value="under-5k">Under ₹5,000</option>
-              <option value="5-15k">₹5,000 – ₹15,000</option>
-              <option value="15-25k">₹15,000 – ₹25,000</option>
-              <option value="25-50k">₹25,000 – ₹50,000</option>
-              <option value="50k+">₹50,000+ Flagships</option>
-              <option value="tba">Price on Request</option>
-            </select>
-            <select id="ddSort" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer">
-              <option value="fair">Featured (Fair Match)</option>
-              <option value="nearest">Nearest shop first</option>
-              <option value="delivery">Same-day delivery</option>
-              <option value="emi">0% EMI available</option>
-            </select>
-            <button id="resetNewBtn" type="button" class="h-9 px-3.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F172A] font-semibold cursor-pointer">Reset</button>
-          </div>
-          <div class="flex items-center gap-2 text-xs">
-            <button id="openReqBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] font-bold hover:bg-[#DBEAFE] cursor-pointer">Request exact match</button>
-            <button data-goto="directory" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] font-semibold hover:border-[#1D4ED8] cursor-pointer">Find real shops</button>
+          <!-- Row 3: All 19 Brands (Full view — ZERO scrollbar / ZERO clipped pills!) -->
+          <div class="space-y-1.5 pt-3 border-t border-[#F1F5F9]">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">Brand (19)</div>
+              <span class="text-[11px] text-[#64748B]">102 verified photos • Sorted with photos first</span>
+            </div>
+            <div id="brandPills" class="flex flex-wrap gap-1.5 text-xs"></div>
           </div>
         </div>
 
@@ -562,10 +562,10 @@
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] flex items-center gap-2">
-              <span class="inline-flex w-2.5 h-2.5 rounded-full bg-[#DC2626] animate-pulse"></span>
-              Shop Reels — Watch Unit Walkthroughs
+              <span class="inline-flex w-2.5 h-2.5 rounded-full bg-[#0F766E]"></span>
+              Used Phone Unit Previews
             </h2>
-            <p class="text-xs text-[#64748B]">Ek-ke-baad-ek reel auto play hoti hai. <strong>↻ Replay</strong> tap karke dobara chalao, ya card par click karke Full Detail Page kholo.</p>
+            <p class="text-xs text-[#64748B]">Actual unit videos play one-by-one. Tap <strong>↻ Replay</strong> to watch again, or tap any card for full specs &amp; shop details.</p>
           </div>
           <div class="flex items-center gap-2">
             <span id="reelQueueStatus" class="text-[11px] font-bold text-[#0F766E] bg-[#ECFDF5] border border-[#6EE7B7] px-2.5 py-1 rounded-full">Playing 1/11</span>
@@ -1204,7 +1204,7 @@
             title: 'Shop-Listed Stock',
             items: [
               { label: 'All Used Phones (11)', hint: '6 real unit videos', act: { go: 'used', usedBrand: 'all', usedPrice: 'all' } },
-              { label: 'Watch Shop Reels', badge: '6 Videos', act: { go: 'used', scrollTo: 'usedReelsRow' } },
+              { label: 'Unit Video Previews', badge: '6 Videos', act: { go: 'used', scrollTo: 'usedReelsRow' } },
               { label: 'iPhone 13 Real Video', badge: '0:09', act: { go: 'used', openReelId: 'u4' } },
               { label: 'iPhone 15 Real Video', badge: '0:09', act: { go: 'used', openReelId: 'u11' } },
               { label: 'Galaxy S24 Ultra Video', badge: '0:09', act: { go: 'used', openReelId: 'u7' } },
@@ -1337,7 +1337,7 @@
               { label: 'Request Repair Callback', hint: 'Screen, battery, charging', act: { modal: 'req', prefill: 'Repair: ' } },
               { label: 'Request Exact Phone / Color', act: { modal: 'req' } },
               { label: 'My Orders & Holds', act: { modal: 'orders' } },
-              { label: 'Shop Reels Feed', act: { go: 'used', scrollTo: 'usedReelsRow' } },
+              { label: 'Used Unit Previews', act: { go: 'used', scrollTo: 'usedReelsRow' } },
               { label: 'Spare Parts Wholesalers', hint: 'Directory leads', act: { go: 'directory', belt: 'all', cat: 'wholesale' } }
             ]
           }
@@ -1565,9 +1565,9 @@
     function renderNewDiscovery() {
       const smartCount = newPhones.filter(p => p.type === 'Smartphone').length;
       const featCount = newPhones.filter(p => p.type === 'Feature phone').length;
-      const types = [['all', `All (${newPhones.length})`], ['Smartphone', `Smartphones (${smartCount})`], ['Feature phone', `Feature Phones (${featCount})`]];
+      const types = [['all', `All (${newPhones.length})`], ['Smartphone', `Smartphones (${smartCount})`], ['Feature phone', `Feature (${featCount})`]];
       document.getElementById('typePills').innerHTML = types.map(([k, lbl]) =>
-        `<button data-tp="${esc(k)}" class="px-3 py-1 rounded-lg border font-bold cursor-pointer ${state.phoneType === k ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]' : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] hover:border-[#1D4ED8]'}">${esc(lbl)}</button>`
+        `<button data-tp="${esc(k)}" class="px-3 py-1.5 rounded-lg font-bold cursor-pointer transition-colors ${state.phoneType === k ? 'bg-white text-[#1D4ED8] shadow-xs' : 'text-[#475569] hover:text-[#0F172A]'}">${esc(lbl)}</button>`
       ).join('');
       document.querySelectorAll('[data-tp]').forEach(b => b.addEventListener('click', () => {
         state.phoneType = b.dataset.tp;
@@ -1598,7 +1598,14 @@
         (state.brand === 'all' || p.brand === state.brand) &&
         (state.seg === 'all' || p.seg === state.seg) &&
         (state.need === 'all' || (p.needs || []).includes(state.need))
-      );
+      ).sort((a, b) => {
+        // Always show phones WITH verified real photos first, and Smartphones ahead of Feature phones!
+        const imgDiff = (b.img ? 1 : 0) - (a.img ? 1 : 0);
+        if (imgDiff !== 0) return imgDiff;
+        const typeDiff = (b.type === 'Smartphone' ? 1 : 0) - (a.type === 'Smartphone' ? 1 : 0);
+        if (typeDiff !== 0) return typeDiff;
+        return (b.price || 0) - (a.price || 0);
+      });
       const shown = list.slice(0, state.newLimit);
       document.getElementById('newCountLabel').textContent = `Showing ${shown.length} of ${list.length} phone${list.length === 1 ? '' : 's'}`;
       const grid = document.getElementById('newGrid');
@@ -2369,7 +2376,12 @@
         </button>`).join('');
       document.querySelectorAll('[data-hub-tile]').forEach(b => b.addEventListener('click', () => runMegaAction(tiles[Number(b.dataset.hubTile)].act)));
 
-      const newPick = newPhones.filter(p => p.img && p.price > 0).slice(0, 4);
+      const flagshipPicks = [/iphone 18 pro max/i, /galaxy s25/i, /iqoo 15\b/i, /pixel 10\b/i]
+        .map(re => newPhones.find(p => re.test(p.name) && p.img && p.price > 0))
+        .filter(Boolean);
+      const newPick = flagshipPicks.length >= 4
+        ? flagshipPicks
+        : newPhones.filter(p => p.img && p.price > 0 && p.type === 'Smartphone').sort((a, b) => b.price - a.price).slice(0, 4);
       const usedPick = usedPhones.slice().sort((a, b) => (b.video ? 1 : 0) - (a.video ? 1 : 0)).slice(0, 4);
       const accPick = accessories.slice(0, 4);
 
@@ -2392,8 +2404,8 @@
         <!-- USED PHONES PREVIEW -->
         <section class="space-y-3">
           <div class="flex items-end justify-between gap-2">
-            <div><h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Used Phones — Direct Shop Stock (6 Videos)</h2><p class="text-xs text-[#64748B]">Zero warehouse • One-by-one reels inside Used Phones tab</p></div>
-            <button data-hub-go="used" type="button" class="text-xs font-extrabold text-[#0F766E] hover:underline cursor-pointer shrink-0">Watch all reels →</button>
+            <div><h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Used Phones — Direct Shop Stock</h2><p class="text-xs text-[#64748B]">Verified counter units • Actual video previews inside</p></div>
+            <button data-hub-go="used" type="button" class="text-xs font-extrabold text-[#0F766E] hover:underline cursor-pointer shrink-0">View more →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             ${usedPick.map(u => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-[272px]">
