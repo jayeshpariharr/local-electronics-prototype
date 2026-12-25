@@ -258,10 +258,10 @@
       </div>
 
       <!-- ===================================================== -->
-      <!-- FULL PRODUCT DETAIL & SPECIFICATIONS PAGE             -->
+      <!-- 91MOBILES-STYLE PRODUCT RETAIL & SPECS PAGE           -->
       <!-- ===================================================== -->
-      <div id="detailSection" class="hidden space-y-6">
-        <!-- Breadcrumb & Back -->
+      <div id="detailSection" class="hidden space-y-5">
+        <!-- Back & Breadcrumb -->
         <div class="flex flex-wrap items-center justify-between gap-2">
           <button id="backFromDetailBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] text-xs font-bold text-[#0F172A] hover:border-[#1D4ED8] cursor-pointer">
             ← Back to listings
@@ -269,66 +269,96 @@
           <div id="detailBreadcrumb" class="text-xs text-[#64748B]"></div>
         </div>
 
-        <!-- Main Hero Product Card -->
-        <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-          <!-- Left: Large Official Real Photo -->
-          <div class="lg:col-span-4">
-            <div class="photo-stage rounded-2xl border border-[#EEF2F6] p-6 h-80 flex items-center justify-center relative">
-              <span id="detailPhotoTag" class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold uppercase tracking-wide">Official Photo</span>
-              <img id="detailImg" referrerpolicy="no-referrer" src="" alt="Phone photo" class="max-h-full max-w-full object-contain drop-shadow-md" />
-            </div>
+        <!-- Iconic Top Section Tab Strip (INFO | PRICES | SPECS | PHOTOS | COMPETITORS | BENCHMARKS) -->
+        <div class="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden shadow-xs">
+          <div class="flex items-center overflow-x-auto no-scrollbar border-b border-[#E2E8F0] px-2 sm:px-4">
+            <button data-dtab="info" class="dtab-btn px-4 py-3 text-xs font-extrabold uppercase tracking-wider whitespace-nowrap border-b-2 cursor-pointer">Info</button>
+            <button data-dtab="prices" class="dtab-btn px-4 py-3 text-xs font-extrabold uppercase tracking-wider whitespace-nowrap border-b-2 cursor-pointer">Shop Offers</button>
+            <button data-dtab="specs" class="dtab-btn px-4 py-3 text-xs font-extrabold uppercase tracking-wider whitespace-nowrap border-b-2 cursor-pointer">Specs</button>
+            <button data-dtab="photos" class="dtab-btn px-4 py-3 text-xs font-extrabold uppercase tracking-wider whitespace-nowrap border-b-2 cursor-pointer">Photos</button>
+            <button data-dtab="competitors" class="dtab-btn px-4 py-3 text-xs font-extrabold uppercase tracking-wider whitespace-nowrap border-b-2 cursor-pointer">Competitors</button>
+            <button data-dtab="benchmarks" class="dtab-btn px-4 py-3 text-xs font-extrabold uppercase tracking-wider whitespace-nowrap border-b-2 cursor-pointer">Benchmarks</button>
           </div>
 
-          <!-- Right: Key Summary, Highlights & Actions -->
-          <div class="lg:col-span-8 space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-              <div class="space-y-1.5">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span id="detailBrand" class="text-xs font-extrabold uppercase tracking-wider text-[#1D4ED8]"></span>
-                  <span id="detailBadge" class="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-[11px] font-bold"></span>
+          <!-- Header Row -->
+          <div class="px-5 sm:px-7 py-4 border-b border-[#EEF2F6] flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 id="detailName" class="text-xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]"></h1>
+                <span id="detailBadge" class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-bold"></span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#64748B]">
+                <span>Brand: <strong id="detailBrand" class="text-[#0F172A]"></strong></span>
+                <span>•</span>
+                <span id="detailSubline"></span>
+                <span>•</span>
+                <span class="text-[#D97706] font-bold">★ 4.6/5 <span class="text-[#64748B] font-normal">(Demo Ratings)</span></span>
+              </div>
+            </div>
+            <button id="detailTopCmpBtn" type="button" class="px-4 py-2 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] text-xs font-extrabold cursor-pointer hover:bg-[#FFEDD5]">+ Compare</button>
+          </div>
+
+          <!-- Used Unit Condition Banner (Used phones only) -->
+          <div id="usedConditionBox" class="hidden mx-5 sm:mx-7 mt-4 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-4 text-xs text-[#78350F] space-y-1">
+            <div class="font-extrabold text-[#92400E]">Shop-Listed Used Unit Condition</div>
+            <div id="usedConditionText"></div>
+          </div>
+
+          <!-- 2-COLUMN 91MOBILES SPLIT: LEFT PHOTO + PRICE + MEDIA GRID | RIGHT KEY SPECS -->
+          <div id="dsec-info" class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+            <!-- Left Sticky Column -->
+            <div class="lg:col-span-4 space-y-4">
+              <div class="photo-stage rounded-2xl border border-[#E2E8F0] p-6 h-80 flex items-center justify-center relative">
+                <div id="detailSpecScore" class="absolute top-3 left-3 px-2.5 py-1.5 rounded-lg bg-[#166534] text-white text-center leading-none shadow">
+                  <div class="text-sm font-extrabold">94%</div>
+                  <div class="text-[9px] font-semibold uppercase tracking-wide opacity-90">Spec Score</div>
                 </div>
-                <h1 id="detailName" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]"></h1>
-                <p id="detailSubline" class="text-xs sm:text-sm text-[#64748B]"></p>
+                <img id="detailImg" referrerpolicy="no-referrer" src="" alt="Phone photo" class="max-h-full max-w-full object-contain drop-shadow-md transition-transform duration-300" />
               </div>
-              <div class="sm:text-right shrink-0">
-                <div class="text-[11px] font-medium text-[#64748B]">Demo Shop Price</div>
-                <div id="detailPrice" class="text-3xl font-extrabold tabular-nums text-[#0F172A]"></div>
-                <div class="text-[11px] font-semibold text-[#047857]">+ ₹199 platform fee on deal</div>
+
+              <div class="text-center">
+                <button id="viewAllPhotosBtn" type="button" class="px-4 py-1.5 rounded-lg bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] text-xs font-bold cursor-pointer hover:bg-[#FFEDD5]">View All Angles (6)</button>
               </div>
+
+              <!-- Price + Stock + Orange/Blue CTA Box -->
+              <div class="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-baseline gap-1.5">
+                    <span id="detailPrice" class="text-xl font-extrabold tabular-nums text-[#0F172A]"></span>
+                    <span id="detailStockText" class="text-[11px] font-bold text-[#047857]">(In Stock)</span>
+                  </div>
+                  <div id="detailShopCount" class="text-[11px] text-[#64748B]">Available in 4 Vapi shops</div>
+                </div>
+                <button id="scrollToShopsBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-extrabold cursor-pointer shrink-0 shadow-sm">See Prices</button>
+              </div>
+
+              <!-- 3x2 Media Thumbnail Grid -->
+              <div id="detailMediaGrid" class="grid grid-cols-3 gap-2"></div>
             </div>
 
-            <!-- 4 Highlight Spec Cards -->
-            <div id="detailHighlights" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+            <!-- Right Column: Key Specs with Segmented Green Score Bars -->
+            <div class="lg:col-span-8 space-y-5 lg:border-l lg:border-[#EEF2F6] lg:pl-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#EEF2F6]">
+                <div>
+                  <h2 class="text-lg font-extrabold text-[#0F172A]">Key Specs</h2>
+                  <div id="detailOsLine" class="text-xs font-semibold text-[#64748B]"></div>
+                </div>
+                <span class="text-[11px] font-semibold text-[#64748B]">Category-relative spec ratings</span>
+              </div>
 
-            <!-- Used Condition Box (Only shown on Used Phones!) -->
-            <div id="usedConditionBox" class="hidden rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-4 text-xs text-[#78350F] space-y-1">
-              <div class="font-extrabold text-[#92400E]">Shop-Listed Used Unit Condition</div>
-              <div id="usedConditionText"></div>
-            </div>
+              <div id="keySpecsBlocks" class="space-y-5"></div>
 
-            <!-- Variant / CTA Bar -->
-            <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#F1F5F9]">
-              <button id="scrollToShopsBtn" type="button" class="px-5 py-2.5 rounded-xl btn-blue text-xs sm:text-sm font-bold cursor-pointer">See Matched Vapi Shops ↓</button>
-              <button id="detailCmpBtn" type="button" class="px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-[#1D4ED8] text-xs font-bold cursor-pointer hover:border-[#1D4ED8]">+ Compare</button>
-              <button id="detailAskBtn" type="button" class="px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] text-xs font-bold cursor-pointer hover:border-[#0F172A]">Request Exact Variant</button>
+              <!-- Bottom Action Row (Matches Screenshot!) -->
+              <div class="flex flex-wrap items-center justify-end gap-2.5 pt-4 border-t border-[#EEF2F6]">
+                <button id="detailCmpBtn" type="button" class="px-5 py-2.5 rounded-xl border-2 border-[#EA580C] text-[#C2410C] text-xs font-extrabold cursor-pointer hover:bg-[#FFF7ED]">Add To Compare</button>
+                <button id="seeFullSpecsBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] text-xs font-extrabold cursor-pointer hover:bg-[#FFEDD5]">See Full Specs</button>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- FULL SPECIFICATIONS SHEET -->
-        <section class="bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden">
-          <div class="px-5 sm:px-7 py-4 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 bg-[#F8FAFC]">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A]">Full Technical Specifications</h2>
-              <p class="text-xs text-[#64748B]">Reference specifications — confirm exact variant, box seal &amp; color with the shop before billing.</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-white border border-[#E2E8F0] text-[11px] font-semibold text-[#475569]">Complete Spec Sheet</span>
-          </div>
-          <div id="fullSpecsTable" class="divide-y divide-[#EEF2F6]"></div>
-        </section>
-
-        <!-- MATCHED LOCAL VAPI SHOPS -->
-        <section id="detailShopsAnchor" class="space-y-4">
+        <!-- MATCHED LOCAL VAPI SHOPS (SHOP OFFERS TAB TARGET) -->
+        <section id="detailShopsAnchor" class="space-y-4 scroll-mt-24">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Vapi Shops Holding This Phone</h2>
@@ -340,6 +370,45 @@
           </div>
           <div id="rotationNote" class="hidden rounded-2xl bg-[#ECFDF5] border border-[#6EE7B7] px-4 py-2.5 text-xs font-semibold text-[#047857]"></div>
           <div id="detailShopsList" class="space-y-3.5"></div>
+        </section>
+
+        <!-- FULL SPECIFICATIONS TABLE (SPECS TAB TARGET) -->
+        <section id="dsec-specs" class="bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden scroll-mt-24">
+          <div class="px-5 sm:px-7 py-4 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 bg-[#F8FAFC]">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A]">Full Technical Specifications</h2>
+              <p class="text-xs text-[#64748B]">Reference specs — confirm exact variant, box seal &amp; color with the shop before billing.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-white border border-[#E2E8F0] text-[11px] font-semibold text-[#475569]">Complete Sheet</span>
+          </div>
+          <div id="fullSpecsTable" class="divide-y divide-[#EEF2F6]"></div>
+        </section>
+
+        <!-- PHOTOS GALLERY (PHOTOS TAB TARGET) -->
+        <section id="dsec-photos" class="bg-white border border-[#E2E8F0] rounded-3xl p-5 sm:p-7 space-y-4 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A]">Photos &amp; Angles</h2>
+            <span class="text-xs text-[#64748B]">Official reference imagery</span>
+          </div>
+          <div id="detailPhotosGallery" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
+        </section>
+
+        <!-- COMPETITORS (COMPETITORS TAB TARGET) -->
+        <section id="dsec-competitors" class="bg-white border border-[#E2E8F0] rounded-3xl p-5 sm:p-7 space-y-4 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A]">Closest Competitors in Same Segment</h2>
+            <span class="text-xs text-[#64748B]">Tap to compare or view specs</span>
+          </div>
+          <div id="detailCompetitorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+        </section>
+
+        <!-- BENCHMARKS (BENCHMARKS TAB TARGET) -->
+        <section id="dsec-benchmarks" class="bg-white border border-[#E2E8F0] rounded-3xl p-5 sm:p-7 space-y-4 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A]">Performance &amp; Feature Scores</h2>
+            <span class="text-xs text-[#64748B]">Illustrative segment-relative scores (not lab benchmarks)</span>
+          </div>
+          <div id="detailBenchmarksWrap" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
       </div>
     </section>
@@ -804,32 +873,100 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function scoreBarHtml(score) {
+      const filled = Math.round(score / 10);
+      const label = score >= 90 ? 'Best In Class' : score >= 82 ? 'Excellent' : 'Very Good';
+      return `<div class="inline-flex items-center gap-2">
+        <span class="inline-flex gap-0.5">${Array.from({ length: 10 }, (_, i) => `<span class="w-2.5 h-1.5 rounded-xs ${i < filled ? 'bg-[#16A34A]' : 'bg-[#E2E8F0]'}"></span>`).join('')}</span>
+        <span class="text-[11px] font-bold text-[#166534]">(${label})</span>
+      </div>`;
+    }
+
+    function computeScores(item) {
+      const p = item.price;
+      if (p >= 60000) return { overall: 95, perf: 96, disp: 94, rear: 95, front: 90, bat: 88, value: 84 };
+      if (p >= 35000) return { overall: 89, perf: 90, disp: 90, rear: 88, front: 86, bat: 92, value: 90 };
+      if (p >= 18000) return { overall: 84, perf: 82, disp: 88, rear: 84, front: 82, bat: 90, value: 92 };
+      return { overall: 78, perf: 76, disp: 80, rear: 78, front: 75, bat: 88, value: 94 };
+    }
+
+    function setDetailTab(tab) {
+      document.querySelectorAll('.dtab-btn').forEach(b => {
+        const a = b.dataset.dtab === tab;
+        b.className = `dtab-btn px-4 py-3 text-xs font-extrabold uppercase tracking-wider whitespace-nowrap border-b-2 cursor-pointer ${a ? 'border-[#EA580C] text-[#0F172A] bg-[#FFF7ED]/50' : 'border-transparent text-[#64748B] hover:text-[#0F172A]'}`;
+      });
+      const map = {
+        info: 'dsec-info',
+        prices: 'detailShopsAnchor',
+        specs: 'dsec-specs',
+        photos: 'dsec-photos',
+        competitors: 'dsec-competitors',
+        benchmarks: 'dsec-benchmarks'
+      };
+      const target = document.getElementById(map[tab]);
+      if (target && tab !== 'info') target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function renderDetail() {
       const isUsed = state.detailKind === 'used';
       const item = (isUsed ? usedPhones : newPhones).find(x => x.id === state.selectedId);
       if (!item) return;
+      const sc = computeScores(item);
 
+      setDetailTab('info');
       document.getElementById('detailBreadcrumb').textContent = `${isUsed ? 'Used phones' : 'New phones'} / ${item.brand} / ${item.name}`;
       document.getElementById('detailImg').src = item.img;
       document.getElementById('detailImg').alt = item.name;
-      document.getElementById('detailPhotoTag').textContent = isUsed ? 'Model Photo • Inspect Unit' : 'Official Photo';
+      document.getElementById('detailImg').style.transform = 'scale(1)';
+      document.getElementById('detailSpecScore').innerHTML = `<div class="text-sm font-extrabold">${sc.overall}%</div><div class="text-[9px] font-semibold uppercase tracking-wide opacity-90">Spec Score</div>`;
       document.getElementById('detailBrand').textContent = item.brand;
       document.getElementById('detailBadge').textContent = isUsed ? 'Shop-listed used' : (item.badge || segLabels[item.seg]);
       document.getElementById('detailName').textContent = item.name;
       document.getElementById('detailSubline').textContent = item.spec;
       document.getElementById('detailPrice').textContent = fmtINR(item.price);
+      document.getElementById('detailStockText').textContent = item.shops.length ? '(In Stock)' : '(Request Only)';
+      document.getElementById('detailStockText').className = `text-[11px] font-bold ${item.shops.length ? 'text-[#047857]' : 'text-[#B45309]'}`;
+      document.getElementById('detailShopCount').textContent = item.shops.length ? `Available in ${item.shops.length} Vapi shop${item.shops.length > 1 ? 's' : ''}` : 'Broadcast to local shops';
+      document.getElementById('detailOsLine').textContent = item.full.OS || 'Android / iOS';
 
-      // Highlight tiles
-      const hiPairs = [
-        ['Display', item.full.Display],
-        ['Processor', item.full.Processor],
-        ['Camera', item.full['Rear Camera']],
-        ['Battery', item.full.Battery]
+      // Media 3x2 grid
+      const angles = [
+        { label: 'Design', tf: 'scale(1.0)' },
+        { label: 'Rear Cam', tf: 'scale(1.22) translateY(-10px)' },
+        { label: 'Display', tf: 'scale(1.12) translateY(6px)' },
+        { label: '360° View', tf: 'scale(1.05) rotate(-5deg)' },
+        { label: 'Edges', tf: 'scale(1.15) rotate(4deg)' },
+        { label: 'Box View', tf: 'scale(0.92)' }
       ];
-      document.getElementById('detailHighlights').innerHTML = hiPairs.map(([k, v]) => `
-        <div class="rounded-2xl bg-[#F8FAFC] border border-[#EEF2F6] p-3 space-y-0.5">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">${k}</div>
-          <div class="text-xs font-bold text-[#0F172A] leading-snug">${v}</div>
+      document.getElementById('detailMediaGrid').innerHTML = angles.map(a => `
+        <button data-angle="${a.tf}" type="button" class="rounded-xl border border-[#E2E8F0] hover:border-[#EA580C] bg-[#F8FAFC] p-1.5 text-center cursor-pointer transition-colors">
+          <div class="h-12 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1">
+            <img referrerpolicy="no-referrer" src="${item.img}" alt="${a.label}" class="max-h-full object-contain" style="transform:${a.tf};" />
+          </div>
+          <div class="text-[10px] font-bold text-[#334155] mt-1">${a.label}</div>
+        </button>`).join('');
+      document.querySelectorAll('[data-angle]').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('detailImg').style.transform = b.dataset.angle;
+      }));
+
+      // Iconic 91mobiles Key Specs with segmented bars
+      const specGroups = [
+        { icon: '⚡', title: 'Performance', score: sc.perf, bullets: [item.full.Processor, item.full['RAM & Storage']] },
+        { icon: '📱', title: 'Display', score: sc.disp, bullets: [item.full.Display, 'Bezel-less modern glass front'] },
+        { icon: '📷', title: 'Rear Camera', score: sc.rear, bullets: [item.full['Rear Camera'], 'LED Flash • High-detail video recording'] },
+        { icon: '🤳', title: 'Front Camera', score: sc.front, bullets: [item.full['Front Camera'], 'Portrait & video call optimized'] },
+        { icon: '🔋', title: 'Battery', score: sc.bat, bullets: [item.full.Battery, 'USB Type-C fast charging support'] },
+        { icon: '⚙️', title: 'General', score: null, bullets: [item.full.Build, item.full.Connectivity, item.full['In the Box'] || 'Confirm box contents at shop'].filter(Boolean) }
+      ];
+      document.getElementById('keySpecsBlocks').innerHTML = specGroups.map(g => `
+        <div class="space-y-2 pb-4 border-b border-[#F1F5F9] last:border-b-0 last:pb-0">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-sm font-extrabold text-[#0F172A] flex items-center gap-1.5"><span>${g.icon}</span>${g.title}</span>
+            ${g.score ? scoreBarHtml(g.score) : ''}
+          </div>
+          <ul class="list-disc pl-6 space-y-1 text-xs sm:text-sm text-[#334155]">
+            ${g.bullets.map(bl => `<li>${bl}</li>`).join('')}
+          </ul>
         </div>`).join('');
 
       // Used condition box
@@ -839,19 +976,60 @@
         document.getElementById('usedConditionText').textContent = `${item.cond} Listed by ${item.shop} (${zoneLabels[item.zone]}).`;
       } else ucBox.classList.add('hidden');
 
-      // Compare btn (for new phones)
-      const cmpBtn = document.getElementById('detailCmpBtn');
-      cmpBtn.classList.toggle('hidden', isUsed);
-      if (!isUsed) {
-        cmpBtn.textContent = state.compareIds.includes(item.id) ? '✓ Added to compare' : '+ Compare specs';
-        cmpBtn.onclick = () => { toggleCompare(item.id); renderDetail(); };
-      }
+      // Compare buttons
+      const syncCmpBtn = (btn) => {
+        btn.classList.toggle('hidden', isUsed);
+        if (!isUsed) {
+          btn.textContent = state.compareIds.includes(item.id) ? '✓ Added to Compare' : '+ Compare';
+          btn.onclick = () => { toggleCompare(item.id); syncCmpBtn(document.getElementById('detailCmpBtn')); syncCmpBtn(document.getElementById('detailTopCmpBtn')); };
+        }
+      };
+      syncCmpBtn(document.getElementById('detailCmpBtn'));
+      syncCmpBtn(document.getElementById('detailTopCmpBtn'));
 
       // Full specifications table
       document.getElementById('fullSpecsTable').innerHTML = Object.entries(item.full).map(([key, val]) => `
         <div class="px-5 sm:px-7 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 text-xs sm:text-sm">
           <div class="sm:col-span-4 font-bold text-[#475569]">${key}</div>
           <div class="sm:col-span-8 font-medium text-[#0F172A]">${val}</div>
+        </div>`).join('');
+
+      // Photos Gallery
+      document.getElementById('detailPhotosGallery').innerHTML = angles.slice(0, 4).map(a => `
+        <div class="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-2 text-center">
+          <div class="h-44 bg-white rounded-xl flex items-center justify-center p-2 overflow-hidden">
+            <img referrerpolicy="no-referrer" src="${item.img}" alt="${item.name} ${a.label}" class="max-h-full max-w-full object-contain" style="transform:${a.tf};" />
+          </div>
+          <div class="text-xs font-bold text-[#334155]">${a.label}</div>
+        </div>`).join('');
+
+      // Competitors (same segment or closest price)
+      const pool = (isUsed ? usedPhones : newPhones).filter(x => x.id !== item.id);
+      const rivals = pool.sort((a, b) => Math.abs(a.price - item.price) - Math.abs(b.price - item.price)).slice(0, 4);
+      document.getElementById('detailCompetitorsGrid').innerHTML = rivals.map(r => `
+        <article class="rounded-2xl border border-[#E2E8F0] p-3.5 flex flex-col gap-2.5 hover:border-[#1D4ED8] transition-colors">
+          <div class="photo-stage rounded-xl h-32 p-2 flex items-center justify-center">
+            <img referrerpolicy="no-referrer" src="${r.img}" alt="${r.name}" class="max-h-full max-w-full object-contain" />
+          </div>
+          <div class="text-xs font-extrabold text-[#0F172A] truncate">${r.name}</div>
+          <div class="text-sm font-extrabold text-[#1D4ED8] tabular-nums">${fmtINR(r.price)}</div>
+          <button data-rival="${r.id}" class="w-full py-1.5 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold cursor-pointer">View Specs</button>
+        </article>`).join('');
+      document.querySelectorAll('[data-rival]').forEach(b => b.addEventListener('click', () => openDetail(isUsed ? 'used' : 'new', b.dataset.rival)));
+
+      // Benchmarks
+      const bRows = [
+        ['Performance Index', sc.perf],
+        ['Display Quality', sc.disp],
+        ['Rear Camera', sc.rear],
+        ['Selfie / Front Cam', sc.front],
+        ['Battery Score', sc.bat],
+        ['Value for Money', sc.value]
+      ];
+      document.getElementById('detailBenchmarksWrap').innerHTML = bRows.map(([lbl, val]) => `
+        <div class="rounded-2xl bg-[#F8FAFC] border border-[#EEF2F6] p-3.5 space-y-1.5">
+          <div class="flex justify-between text-xs"><span class="font-bold text-[#334155]">${lbl}</span><span class="font-extrabold text-[#166534] tabular-nums">${val} / 100</span></div>
+          <div class="h-2.5 rounded-full bg-[#E2E8F0] overflow-hidden"><div class="h-full rounded-full bg-[#16A34A]" style="width:${val}%;"></div></div>
         </div>`).join('');
 
       // Shop offers list
@@ -1180,8 +1358,10 @@
         document.getElementById('newCatalogSection').classList.remove('hidden');
       }
     });
-    document.getElementById('scrollToShopsBtn').addEventListener('click', () => document.getElementById('detailShopsAnchor').scrollIntoView({ behavior: 'smooth' }));
-    document.getElementById('detailAskBtn').addEventListener('click', () => { document.getElementById('reqMsg').classList.add('hidden'); document.getElementById('reqModal').classList.remove('hidden'); });
+    document.getElementById('scrollToShopsBtn').addEventListener('click', () => setDetailTab('prices'));
+    document.getElementById('seeFullSpecsBtn').addEventListener('click', () => setDetailTab('specs'));
+    document.getElementById('viewAllPhotosBtn').addEventListener('click', () => setDetailTab('photos'));
+    document.querySelectorAll('.dtab-btn').forEach(b => b.addEventListener('click', () => setDetailTab(b.dataset.dtab)));
     document.getElementById('rotateBtn').addEventListener('click', () => {
       state.rotationOffset += 1;
       renderDetail();
