@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vapi Market — Direct Local Phone &amp; Electronics Marketplace</title>
-  <meta name="description" content="Direct bridge between Vapi customers and physical mobile shops: shop-listed new phones, used phones, C2B bidding, accessories, shop festival offers, and fair anti-price-war matching." />
+  <title>Vapi Market — Local Phones, Full Specs, Shop Offers &amp; Ads</title>
+  <meta name="description" content="Direct bridge between Vapi customers and physical mobile shops: real product photos, full phone specs, fair shop matching, used stock, C2B bidding, accessories, and shop/brand ads." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +17,6 @@
       --border: #E2E8F0;
       --blue: #1D4ED8;
       --blue-hover: #1E40AF;
-      --blue-soft: #EFF6FF;
       --navy: #0B1936;
     }
     * { box-sizing: border-box; }
@@ -37,6 +36,11 @@
         radial-gradient(380px 220px at 10% 0%, rgba(37, 99, 235, 0.16), transparent 60%),
         linear-gradient(135deg, #0B1936 0%, #112650 100%);
     }
+    .brand-ad-grad {
+      background:
+        radial-gradient(460px 220px at 90% 40%, rgba(16, 185, 129, 0.22), transparent 65%),
+        linear-gradient(125deg, #0B132B 0%, #14213D 55%, #0F2922 100%);
+    }
     .product-win {
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
@@ -53,8 +57,8 @@
     .btn-blue:hover { background: var(--blue-hover); }
     .btn-navy { background: #0F172A; color: #FFFFFF; transition: background .15s ease; }
     .btn-navy:hover { background: #1E293B; }
-    .phone-illus {
-      box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.28), 0 12px 20px -10px rgba(15, 23, 42, 0.42);
+    .photo-stage {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F6FA 100%);
     }
     select option { background: #FFFFFF; color: #0F172A; }
   </style>
@@ -63,21 +67,23 @@
 <body class="min-h-screen pb-24">
 
   <!-- ===================================================== -->
-  <!-- CLEAN HEADER (Calm, spacious Vapi Market style)       -->
+  <!-- STICKY HEADER                                         -->
   <!-- ===================================================== -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E2E8F0]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <!-- Row 1 -->
       <div class="h-16 flex items-center justify-between gap-3">
         <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 shrink-0 cursor-pointer">
           <div class="w-9 h-9 rounded-xl bg-[#1D4ED8] text-white font-extrabold text-lg flex items-center justify-center shadow-sm">V</div>
-          <span class="text-base sm:text-lg font-extrabold tracking-tight text-[#0F172A]">Vapi Market</span>
+          <div class="leading-tight text-left">
+            <div class="text-base sm:text-lg font-extrabold tracking-tight text-[#0F172A]">Vapi Market</div>
+            <div class="text-[10px] font-semibold text-[#64748B] hidden sm:block">Direct Local Shops • Full Specs</div>
+          </div>
         </button>
 
         <div class="flex items-center gap-2 shrink-0">
-          <span class="hidden md:inline-flex items-center px-3 py-1.5 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[11px] font-semibold text-[#B45309]">
-            Prototype • Direct Shop ↔ Customer
-          </span>
+          <button data-goto="offers" type="button" class="hidden md:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-[11px] font-bold text-[#B45309] cursor-pointer hover:bg-[#FEF3C7]">
+            Advertise Here
+          </button>
           <label class="flex items-center gap-1.5 h-9 px-3 rounded-xl border border-[#E2E8F0] bg-white text-xs font-semibold text-[#0F172A] cursor-pointer hover:border-[#1D4ED8]">
             <svg class="w-3.5 h-3.5 text-[#1D4ED8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
             <select id="zoneSelect" class="bg-transparent focus:outline-none cursor-pointer">
@@ -92,13 +98,13 @@
         </div>
       </div>
 
-      <!-- Row 2: Strictly Dedicated Tabs -->
+      <!-- Dedicated Tabs -->
       <nav class="flex items-center gap-1.5 py-2 border-t border-[#F1F5F9] overflow-x-auto no-scrollbar" role="tablist">
         <button data-nav="new" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">New phones</button>
         <button data-nav="used" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Used phones</button>
         <button data-nav="sell" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Sell phone</button>
         <button data-nav="accessories" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Accessories</button>
-        <button data-nav="offers" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Shop offers</button>
+        <button data-nav="offers" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Ads &amp; offers</button>
         <button data-nav="directory" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Directory &amp; plans</button>
       </nav>
     </div>
@@ -107,191 +113,247 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6">
 
     <!-- ===================================================== -->
-    <!-- TAB 1: NEW PHONES (100% NEW PHONES ONLY!)             -->
+    <!-- TAB 1: NEW PHONES (100% NEW + FULL SPECS PAGE)        -->
     <!-- ===================================================== -->
     <section id="view-new" class="view-panel space-y-6">
       <div id="newCatalogSection" class="space-y-6">
 
         <!-- Navy Hero Search Banner -->
         <div class="hero-navy rounded-3xl p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-white overflow-hidden">
-          <div class="lg:col-span-8 space-y-4">
+          <div class="lg:col-span-7 space-y-4">
             <div class="text-[11px] font-bold uppercase tracking-widest text-[#93C5FD]">Vapi / Live New Phone Finder</div>
             <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">Which shop has your new phone?</h1>
             <p class="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
-              Browse live sealed-box stock listed directly by physical Vapi mobile shops. Check availability by budget, brand, or need — reserve directly with the right shop.
+              Check real official phone photos, complete technical specifications, and live sealed-box stock at physical Vapi mobile shops.
             </p>
             <div class="max-w-xl relative">
               <svg class="w-4 h-4 text-[#94A3B8] absolute left-4 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input id="newSearch" type="text" placeholder="Try iQOO 15, iPhone 16, 256GB or Redmi"
+              <input id="newSearch" type="text" placeholder="Try iQOO 15, iPhone 16, Redmi Note 14 Pro, or 256GB..."
                 class="w-full h-12 pl-11 pr-4 rounded-xl bg-white text-[#0F172A] text-sm font-medium placeholder:text-[#64748B] focus:outline-none focus:ring-4 focus:ring-blue-400/30 shadow-lg" />
             </div>
           </div>
 
-          <!-- Layered Clean Phone Graphics -->
-          <div class="hidden lg:flex lg:col-span-4 items-center justify-center relative h-44">
-            <div class="w-24 h-40 rounded-2xl bg-blue-600/80 border border-white/25 rotate-[-14deg] translate-x-6 translate-y-2 shadow-xl"></div>
-            <div class="w-24 h-40 rounded-2xl bg-lime-400/90 border border-white/30 rotate-[-4deg] translate-x-1 shadow-xl"></div>
-            <div class="w-28 h-44 rounded-3xl bg-sky-200 border-2 border-white/60 rotate-[8deg] -translate-x-4 shadow-2xl relative">
-              <div class="absolute top-3 left-3 grid grid-cols-2 gap-1.5">
-                <span class="w-4 h-4 rounded-full bg-[#0F172A]"></span>
-                <span class="w-4 h-4 rounded-full bg-[#0F172A]"></span>
-                <span class="w-4 h-4 rounded-full bg-[#0F172A]"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-300 place-self-center"></span>
-              </div>
+          <!-- Real Flagship Photos Floating Showcase -->
+          <div class="hidden lg:flex lg:col-span-5 items-center justify-center gap-3">
+            <div class="bg-white rounded-2xl p-2 shadow-2xl -rotate-6 translate-y-2 w-28 h-36 flex items-center justify-center">
+              <img referrerpolicy="no-referrer" src="https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-sm-s931.jpg" alt="Samsung Galaxy S25" class="max-h-full max-w-full object-contain" />
+            </div>
+            <div class="bg-white rounded-2xl p-2.5 shadow-2xl z-10 w-32 h-44 flex items-center justify-center">
+              <img referrerpolicy="no-referrer" src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16.jpg" alt="Apple iPhone 16" class="max-h-full max-w-full object-contain" />
+            </div>
+            <div class="bg-white rounded-2xl p-2 shadow-2xl rotate-6 translate-y-2 w-28 h-36 flex items-center justify-center">
+              <img referrerpolicy="no-referrer" src="https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo-15.jpg" alt="iQOO 15" class="max-h-full max-w-full object-contain" />
             </div>
           </div>
         </div>
 
-        <!-- How People Actually Search Phones: Segment / Brand / Need -->
+        <!-- BRAND ADVERTISEMENT BANNER (Monetization Slot #1) -->
+        <div class="brand-ad-grad rounded-2xl p-4 sm:p-5 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 border border-white/10">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-20 rounded-xl bg-white p-1.5 shrink-0 flex items-center justify-center shadow-lg">
+              <img referrerpolicy="no-referrer" src="https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo-15.jpg" alt="iQOO 15 Spotlight" class="max-h-full max-w-full object-contain" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-white/15 border border-white/25 text-[10px] font-bold uppercase tracking-wider text-[#6EE7B7]">Sponsored Brand Banner</span>
+                <span class="text-[11px] text-slate-300">Launch Spotlight • Vapi Authorized Stores</span>
+              </div>
+              <div class="text-base sm:text-lg font-extrabold">iQOO 15 Flagship Week — Live Demo Ready in Gunjan &amp; Chala</div>
+              <div class="text-xs text-slate-300">Example of paid brand campaign slot: brands &amp; distributors can promote flagship launches directly to local buyers.</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button data-open-ad-model="n9" type="button" class="px-4 py-2 rounded-xl bg-white text-[#0F172A] text-xs font-extrabold cursor-pointer hover:bg-slate-100">View Specs &amp; Shops</button>
+            <button data-open-ad-book="Brand Launch Banner" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/25 text-white text-xs font-semibold cursor-pointer hover:bg-white/20">Book Ad Slot</button>
+          </div>
+        </div>
+
+        <!-- Discovery Blocks: Segment / Brand / Need -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
-          <!-- Price Segment Cards -->
           <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 space-y-2.5">
             <div class="text-xs font-extrabold text-[#0F172A]">Shop by Price Segment</div>
             <div id="segmentPills" class="flex flex-wrap gap-1.5 text-xs"></div>
           </div>
-
-          <!-- Brand Pills -->
           <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 space-y-2.5">
             <div class="text-xs font-extrabold text-[#0F172A]">Shop by Brand</div>
             <div id="brandPills" class="flex flex-wrap gap-1.5 text-xs"></div>
           </div>
-
-          <!-- Usage / Need Pills -->
           <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 space-y-2.5">
             <div class="text-xs font-extrabold text-[#0F172A]">Shop by Need</div>
             <div id="needPills" class="flex flex-wrap gap-1.5 text-xs"></div>
           </div>
         </div>
 
-        <!-- Clean Single-Row Filter Controls (matches screenshot!) -->
+        <!-- Filter Row -->
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <select id="ddBrand" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer focus:border-[#1D4ED8] focus:outline-none">
+            <select id="ddBrand" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer">
               <option value="all">All brands</option>
-              <option value="Apple">Apple</option>
-              <option value="Samsung">Samsung</option>
-              <option value="iQOO">iQOO</option>
-              <option value="OnePlus">OnePlus</option>
-              <option value="vivo">vivo</option>
-              <option value="Xiaomi">Xiaomi</option>
-              <option value="Motorola">Motorola</option>
-              <option value="Realme">Realme</option>
-              <option value="Google">Google</option>
+              <option value="Apple">Apple</option><option value="Samsung">Samsung</option><option value="iQOO">iQOO</option><option value="OnePlus">OnePlus</option><option value="vivo">vivo</option><option value="Xiaomi">Xiaomi</option><option value="Motorola">Motorola</option><option value="Realme">Realme</option><option value="Google">Google</option>
             </select>
-            <select id="ddSegment" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer focus:border-[#1D4ED8] focus:outline-none">
+            <select id="ddSegment" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer">
               <option value="all">All price segments</option>
               <option value="10-15k">₹10,000 – ₹15,000</option>
               <option value="15-25k">₹15,000 – ₹25,000</option>
               <option value="25-50k">₹25,000 – ₹50,000</option>
               <option value="50k+">₹50,000+ Flagships</option>
             </select>
-            <select id="ddSort" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer focus:border-[#1D4ED8] focus:outline-none">
+            <select id="ddSort" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer">
               <option value="fair">Featured (Fair Match)</option>
               <option value="nearest">Nearest shop first</option>
               <option value="delivery">Same-day delivery</option>
               <option value="emi">0% EMI available</option>
             </select>
-            <button id="resetNewBtn" type="button" class="h-9 px-3.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F172A] font-semibold text-[#0F172A] cursor-pointer">Reset</button>
+            <button id="resetNewBtn" type="button" class="h-9 px-3.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F172A] font-semibold cursor-pointer">Reset</button>
           </div>
           <div class="flex items-center gap-2 text-xs">
             <button id="openReqBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] font-bold hover:bg-[#DBEAFE] cursor-pointer">Request exact match</button>
-            <button data-goto="directory" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] hover:border-[#1D4ED8] cursor-pointer">Find real shops</button>
+            <button data-goto="directory" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] font-semibold hover:border-[#1D4ED8] cursor-pointer">Find real shops</button>
           </div>
         </div>
 
         <!-- Results Header -->
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="newCountLabel" class="text-lg font-extrabold text-[#0F172A]">12 new phones</h2>
-          <span class="text-xs text-[#64748B]">Sample prices &amp; shop stock • Max 3 comparisons • Sealed box at store</span>
+          <span class="text-xs text-[#64748B]">Click any phone for full specifications &amp; matched Vapi shops • Max 3 comparisons</span>
         </div>
 
-        <!-- 4-COLUMN SPACIOUS NEW PHONE WINDOWS (ONLY NEW PHONES!) -->
+        <!-- 4-Column Product Grid (Real Photos!) -->
         <div id="newGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
-        <!-- Single Subtle Promotional CTA for Used Phones (No mixing inside grid!) -->
+        <!-- LOCAL SHOP ADVERTISEMENT BANNER (Monetization Slot #2) -->
+        <div class="rounded-2xl bg-gradient-to-r from-[#FFF7ED] via-white to-[#EFF6FF] border border-[#FED7AA] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-[#0F172A] text-white text-[10px] font-bold uppercase tracking-wider">Sponsored Shop Ad</span>
+              <span class="text-[11px] font-bold text-[#EA580C]">Gunjan, Vapi • Festive Exchange Offer</span>
+            </div>
+            <div class="text-sm sm:text-base font-extrabold text-[#0F172A]">Gunjan Mobile Hub — Extra ₹3,000 Exchange Bonus + Free Tempered Glass &amp; Cover</div>
+            <div class="text-xs text-[#64748B]">Want your shop’s Diwali or weekend deal featured right here? Book a local ad slot in seconds.</div>
+          </div>
+          <button data-open-ad-book="Shop Sponsored Banner" type="button" class="px-4 py-2 rounded-xl btn-navy text-xs font-bold shrink-0 cursor-pointer">Advertise Your Shop →</button>
+        </div>
+
+        <!-- Subtle Used Phone Cross-Link CTA -->
         <div class="rounded-2xl bg-white border border-[#E2E8F0] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
-            </div>
-            <div>
-              <div class="text-sm font-extrabold text-[#0F172A]">Tight budget or looking to upgrade smartly?</div>
-              <div class="text-xs text-[#64748B]">Explore shop-listed used phones or get direct shop bids for your old phone.</div>
-            </div>
+          <div class="space-y-0.5">
+            <div class="text-sm font-extrabold text-[#0F172A]">Looking for a tighter budget or want to exchange?</div>
+            <div class="text-xs text-[#64748B]">Explore shop-listed used stock or list your old phone for direct local shop bids.</div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button data-goto="used" type="button" class="px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1D4ED8] text-xs font-bold text-[#0F172A] cursor-pointer">Browse Used Phones</button>
+            <button data-goto="used" type="button" class="px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1D4ED8] text-xs font-bold cursor-pointer">Used Phones</button>
             <button data-goto="sell" type="button" class="px-3.5 py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Sell Old Phone →</button>
           </div>
         </div>
       </div>
 
-      <!-- NEW PHONE OFFERS DETAIL VIEW -->
-      <div id="newDetailSection" class="hidden space-y-5">
-        <button id="backToNewBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] text-xs font-bold text-[#0F172A] hover:border-[#1D4ED8] cursor-pointer">
-          ← Back to new phones
-        </button>
+      <!-- ===================================================== -->
+      <!-- FULL PRODUCT DETAIL & SPECIFICATIONS PAGE             -->
+      <!-- ===================================================== -->
+      <div id="detailSection" class="hidden space-y-6">
+        <!-- Breadcrumb & Back -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button id="backFromDetailBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] text-xs font-bold text-[#0F172A] hover:border-[#1D4ED8] cursor-pointer">
+            ← Back to listings
+          </button>
+          <div id="detailBreadcrumb" class="text-xs text-[#64748B]"></div>
+        </div>
 
-        <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div id="detailArt" class="md:col-span-4 rounded-2xl bg-[#F1F5F9] h-56 flex items-center justify-center p-4"></div>
-          <div class="md:col-span-8 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-              <div class="space-y-1">
+        <!-- Main Hero Product Card -->
+        <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <!-- Left: Large Official Real Photo -->
+          <div class="lg:col-span-4">
+            <div class="photo-stage rounded-2xl border border-[#EEF2F6] p-6 h-80 flex items-center justify-center relative">
+              <span id="detailPhotoTag" class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold uppercase tracking-wide">Official Photo</span>
+              <img id="detailImg" referrerpolicy="no-referrer" src="" alt="Phone photo" class="max-h-full max-w-full object-contain drop-shadow-md" />
+            </div>
+          </div>
+
+          <!-- Right: Key Summary, Highlights & Actions -->
+          <div class="lg:col-span-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span id="detailBrand" class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]"></span>
-                  <span id="detailSeg" class="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-bold"></span>
+                  <span id="detailBrand" class="text-xs font-extrabold uppercase tracking-wider text-[#1D4ED8]"></span>
+                  <span id="detailBadge" class="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-[11px] font-bold"></span>
                 </div>
-                <h1 id="detailName" class="text-2xl sm:text-3xl font-extrabold text-[#0F172A]"></h1>
-                <p id="detailSpec" class="text-xs sm:text-sm text-[#64748B]"></p>
+                <h1 id="detailName" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]"></h1>
+                <p id="detailSubline" class="text-xs sm:text-sm text-[#64748B]"></p>
               </div>
               <div class="sm:text-right shrink-0">
-                <div class="text-[11px] text-[#64748B]">Standard Shop Price</div>
-                <div id="detailPrice" class="text-2xl sm:text-3xl font-extrabold tabular-nums text-[#0F172A]"></div>
-                <div class="text-[11px] font-semibold text-[#047857]">+ ₹199 fee on closed deal</div>
+                <div class="text-[11px] font-medium text-[#64748B]">Demo Shop Price</div>
+                <div id="detailPrice" class="text-3xl font-extrabold tabular-nums text-[#0F172A]"></div>
+                <div class="text-[11px] font-semibold text-[#047857]">+ ₹199 platform fee on deal</div>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[#F1F5F9] text-xs">
-              <span class="px-3 py-1.5 rounded-xl bg-[#ECFDF5] text-[#047857] font-semibold">Direct physical shop stock</span>
-              <span class="px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#334155] font-semibold">Inspect sealed box &amp; GST bill at counter</span>
-              <button id="detailCmpBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] font-bold cursor-pointer">+ Compare</button>
+
+            <!-- 4 Highlight Spec Cards -->
+            <div id="detailHighlights" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+            <!-- Used Condition Box (Only shown on Used Phones!) -->
+            <div id="usedConditionBox" class="hidden rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-4 text-xs text-[#78350F] space-y-1">
+              <div class="font-extrabold text-[#92400E]">Shop-Listed Used Unit Condition</div>
+              <div id="usedConditionText"></div>
+            </div>
+
+            <!-- Variant / CTA Bar -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#F1F5F9]">
+              <button id="scrollToShopsBtn" type="button" class="px-5 py-2.5 rounded-xl btn-blue text-xs sm:text-sm font-bold cursor-pointer">See Matched Vapi Shops ↓</button>
+              <button id="detailCmpBtn" type="button" class="px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-[#1D4ED8] text-xs font-bold cursor-pointer hover:border-[#1D4ED8]">+ Compare</button>
+              <button id="detailAskBtn" type="button" class="px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] text-xs font-bold cursor-pointer hover:border-[#0F172A]">Request Exact Variant</button>
             </div>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-extrabold text-[#0F172A]">Local Vapi Shops Holding This Model</h2>
-            <p class="text-xs text-[#64748B]">Fair rotation active — matched by your area, stock freshness &amp; perks (not price-war undercutting).</p>
+        <!-- FULL SPECIFICATIONS SHEET -->
+        <section class="bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden">
+          <div class="px-5 sm:px-7 py-4 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 bg-[#F8FAFC]">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#0F172A]">Full Technical Specifications</h2>
+              <p class="text-xs text-[#64748B]">Reference specifications — confirm exact variant, box seal &amp; color with the shop before billing.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-white border border-[#E2E8F0] text-[11px] font-semibold text-[#475569]">Complete Spec Sheet</span>
           </div>
-          <button id="rotateBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#EFF6FF] border border-[#93C5FD] text-xs font-bold text-[#1D4ED8] hover:bg-[#DBEAFE] cursor-pointer">
-            ↻ Simulate Next Customer (Fair Rotation)
-          </button>
-        </div>
-        <div id="rotationNote" class="hidden rounded-2xl bg-[#ECFDF5] border border-[#6EE7B7] px-4 py-2.5 text-xs font-semibold text-[#047857]"></div>
-        <div id="detailShopsList" class="space-y-3.5"></div>
+          <div id="fullSpecsTable" class="divide-y divide-[#EEF2F6]"></div>
+        </section>
+
+        <!-- MATCHED LOCAL VAPI SHOPS -->
+        <section id="detailShopsAnchor" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Vapi Shops Holding This Phone</h2>
+              <p class="text-xs text-[#64748B]">Fair rotation active — matched by area, stock accuracy &amp; value perks (no price war).</p>
+            </div>
+            <button id="rotateBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#EFF6FF] border border-[#93C5FD] text-xs font-bold text-[#1D4ED8] hover:bg-[#DBEAFE] cursor-pointer">
+              ↻ Simulate Next Customer (Fair Rotation)
+            </button>
+          </div>
+          <div id="rotationNote" class="hidden rounded-2xl bg-[#ECFDF5] border border-[#6EE7B7] px-4 py-2.5 text-xs font-semibold text-[#047857]"></div>
+          <div id="detailShopsList" class="space-y-3.5"></div>
+        </section>
       </div>
     </section>
 
     <!-- ===================================================== -->
-    <!-- TAB 2: USED PHONES (100% SHOP-LISTED USED ONLY!)      -->
+    <!-- TAB 2: USED PHONES (100% SHOP-LISTED USED)            -->
     <!-- ===================================================== -->
     <section id="view-used" class="view-panel hidden space-y-6">
       <div class="hero-navy rounded-3xl p-6 sm:p-8 text-white grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
         <div class="lg:col-span-8 space-y-2.5">
           <div class="text-[11px] font-bold uppercase tracking-widest text-[#FCD34D]">Direct Shop Inventory • Zero Warehouse</div>
           <h1 class="text-2xl sm:text-3xl font-extrabold">Used phones listed directly by Vapi shops</h1>
-          <p class="text-xs sm:text-sm text-slate-300 max-w-xl">Every used device below is sitting at a real physical shop counter right now. Check battery health, bill &amp; original condition in person before paying.</p>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-xl">Real device photos + click any phone to see full reference specs &amp; shop condition details before visiting.</p>
         </div>
         <div class="lg:col-span-4 flex lg:justify-end">
-          <button data-goto="sell" class="px-4 py-2.5 rounded-xl bg-white text-[#0F172A] text-xs font-bold cursor-pointer">Want to sell your phone? →</button>
+          <button data-goto="sell" class="px-4 py-2.5 rounded-xl bg-white text-[#0F172A] text-xs font-bold cursor-pointer">Sell your phone →</button>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 text-xs">
-        <select id="usedBrandFilter" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer">
+        <select id="usedBrandFilter" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold cursor-pointer">
           <option value="all">All brands</option><option value="Apple">Apple</option><option value="Samsung">Samsung</option><option value="OnePlus">OnePlus</option><option value="iQOO">iQOO</option><option value="Xiaomi">Xiaomi</option>
         </select>
-        <select id="usedPriceFilter" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#0F172A] cursor-pointer">
+        <select id="usedPriceFilter" class="h-9 px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold cursor-pointer">
           <option value="all">All prices</option><option value="20000">Under ₹20,000</option><option value="35000">Under ₹35,000</option><option value="60000">₹35,000+</option>
         </select>
         <span id="usedCountLabel" class="text-[#64748B] ml-1"></span>
@@ -301,66 +363,53 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- TAB 3: SELL PHONE (100% C2B SHOP BIDDING ONLY!)       -->
+    <!-- TAB 3: SELL PHONE (C2B BIDDING)                       -->
     <!-- ===================================================== -->
     <section id="view-sell" class="view-panel hidden space-y-6">
       <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-8 space-y-5">
           <div class="space-y-1.5">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-xs font-bold">Direct C2B Bidding • Shops Compete for Your Phone</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-xs font-bold">Direct C2B Bidding • Platform Buys Nothing</span>
             <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Sell your used phone to the right local shop</h1>
-            <p class="text-xs sm:text-sm text-[#64748B]">We don’t buy phones ourselves. We connect you directly with verified Vapi dealers who bid for your device — ranked with a <strong>Price Reliability Score</strong> so nobody drops price unfairly at inspection.</p>
+            <p class="text-xs sm:text-sm text-[#64748B]">Shops bid directly for your device — ranked with a <strong>Price Reliability Score</strong> to stop unfair inspection cuts.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
             <label class="space-y-1.5 block"><span class="font-bold text-[#475569]">Phone Model</span>
-              <select id="sellModel" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium text-[#0F172A]">
-                <option value="42000">iPhone 15 (128GB)</option>
-                <option value="29500">iPhone 14 (128GB)</option>
-                <option value="24000">iPhone 13 (128GB)</option>
-                <option value="22500">OnePlus 11 (256GB)</option>
-                <option value="20000">Galaxy S22 (128GB)</option>
-                <option value="13500">Redmi Note 13 Pro</option>
+              <select id="sellModel" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium">
+                <option value="42000">iPhone 15 (128GB)</option><option value="29500">iPhone 14 (128GB)</option><option value="24000">iPhone 13 (128GB)</option><option value="22500">OnePlus 11 (256GB)</option><option value="20000">Galaxy S22 (128GB)</option><option value="13500">Redmi Note 13 Pro</option>
               </select>
             </label>
             <label class="space-y-1.5 block"><span class="font-bold text-[#475569]">Battery Health</span>
-              <select id="sellBattery" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium text-[#0F172A]">
-                <option value="1">85% or above</option><option value="0.92">75% – 84%</option><option value="0.8">Below 75%</option>
-              </select>
+              <select id="sellBattery" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium"><option value="1">85% or above</option><option value="0.92">75% – 84%</option><option value="0.8">Below 75%</option></select>
             </label>
             <label class="space-y-1.5 block"><span class="font-bold text-[#475569]">Condition</span>
-              <select id="sellCondition" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium text-[#0F172A]">
-                <option value="1">Flawless (No scratches)</option><option value="0.9">Minor wear</option><option value="0.72">Cracked glass / dent</option>
-              </select>
+              <select id="sellCondition" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium"><option value="1">Flawless</option><option value="0.9">Minor wear</option><option value="0.72">Cracked glass / dent</option></select>
             </label>
-            <label class="space-y-1.5 block"><span class="font-bold text-[#475569]">Original Box &amp; Bill</span>
-              <select id="sellBill" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium text-[#0F172A]">
-                <option value="1">Yes, bill available</option><option value="0.92">No bill available</option>
-              </select>
+            <label class="space-y-1.5 block"><span class="font-bold text-[#475569]">Box &amp; Bill</span>
+              <select id="sellBill" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium"><option value="1">Yes, bill available</option><option value="0.92">No bill available</option></select>
             </label>
           </div>
           <button id="calcBidsBtn" type="button" class="px-6 py-2.5 rounded-xl btn-blue text-xs sm:text-sm font-bold cursor-pointer">View Shop Bids →</button>
         </div>
-
         <aside class="lg:col-span-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-2.5 text-xs">
           <div class="font-extrabold text-[#0F172A]">Transparent Deal Structure</div>
           <div class="flex justify-between py-1 border-b border-[#E2E8F0]"><span>Platform buys phone?</span><strong class="text-[#047857]">No (₹0)</strong></div>
-          <div class="flex justify-between py-1 border-b border-[#E2E8F0]"><span>Customer fee on close</span><strong>₹199</strong></div>
+          <div class="flex justify-between py-1 border-b border-[#E2E8F0]"><span>Customer fee</span><strong>₹199</strong></div>
           <div class="flex justify-between py-1 border-b border-[#E2E8F0]"><span>Shop fee (Wallet)</span><strong>₹199</strong></div>
-          <p class="text-[11px] text-[#64748B] pt-1 leading-relaxed">Deal happens directly at the chosen shop. Free to decline if physical inspection doesn't match.</p>
+          <p class="text-[11px] text-[#64748B] pt-1">Deal happens directly at the chosen shop. Free to walk away after inspection.</p>
         </aside>
       </div>
-
       <div id="sellBidsList" class="space-y-3"></div>
     </section>
 
     <!-- ===================================================== -->
-    <!-- TAB 4: ACCESSORIES (100% ACCESSORIES ONLY!)           -->
+    <!-- TAB 4: ACCESSORIES                                    -->
     <!-- ===================================================== -->
     <section id="view-accessories" class="view-panel hidden space-y-5">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 class="text-2xl font-extrabold text-[#0F172A]">Phone Accessories from Local Shops</h1>
-          <p class="text-xs sm:text-sm text-[#64748B]">Cases, chargers, tempered glass, earbuds, power banks &amp; cables — pick up today.</p>
+          <p class="text-xs sm:text-sm text-[#64748B]">Cases, chargers, tempered glass, earbuds, power banks &amp; cables.</p>
         </div>
         <div id="accCatPills" class="flex flex-wrap gap-1.5 text-xs"></div>
       </div>
@@ -368,65 +417,110 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- TAB 5: SHOP OFFERS & ADS (100% OFFERS & FESTIVALS!)   -->
+    <!-- TAB 5: ADVERTISEMENT & OFFERS MODULE                  -->
     <!-- ===================================================== -->
     <section id="view-offers" class="view-panel hidden space-y-6">
+      <!-- Hero Banner -->
       <div class="hero-navy rounded-3xl p-6 sm:p-8 text-white grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-        <div class="lg:col-span-8 space-y-2">
-          <div class="text-[11px] font-bold uppercase tracking-widest text-[#FCD34D]">Sponsored &amp; Festival Exclusives</div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold">Live Offers from Vapi Mobile Shops</h1>
-          <p class="text-xs sm:text-sm text-slate-300 max-w-xl">Shops run their Diwali, weekend EMI, and exchange-bonus promotions directly here — reaching ready-to-buy local customers.</p>
+        <div class="lg:col-span-8 space-y-2.5">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#FCD34D]">Advertisement Module • Brands, Shops &amp; Local Campaigns</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">Live Sponsored Ads &amp; Festival Offers</h1>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">Dedicated ad placements for <strong>phone brands</strong> (launch weeks), <strong>local shops</strong> (Diwali, EMI weekends, clearance), and <strong>partner businesses</strong> — reaching high-intent Vapi phone buyers.</p>
         </div>
         <div class="lg:col-span-4 flex lg:justify-end">
-          <button data-goto="directory" class="px-4 py-2.5 rounded-xl bg-white text-[#0F172A] text-xs font-bold cursor-pointer">Promote your shop →</button>
+          <button data-open-ad-book="Custom Campaign" type="button" class="px-5 py-2.5 rounded-xl bg-white text-[#0F172A] text-xs font-extrabold cursor-pointer hover:bg-slate-100">Book an Advertisement →</button>
         </div>
       </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="adFilterPills" class="flex flex-wrap gap-1.5 text-xs"></div>
+        <span class="text-xs text-[#64748B]">All ads clearly marked “Sponsored” for buyer trust</span>
+      </div>
+
+      <!-- Active Ad & Offer Cards -->
       <div id="offersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Transparent Ad Placement Rate Card -->
+      <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 sm:p-7 space-y-5">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#0F172A]">Advertisement Placements &amp; Sample Rate Card</h2>
+          <p class="text-xs text-[#64748B]">Built for mobile shops, smartphone brands (Samsung, Apple, vivo, iQOO) &amp; finance/accessory partners.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+          <div class="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-2">
+            <span class="px-2 py-0.5 rounded bg-[#0F172A] text-white text-[10px] font-bold uppercase">Brand Slot</span>
+            <div class="text-sm font-extrabold text-[#0F172A]">Brand Launch Banner</div>
+            <div class="text-xl font-extrabold text-[#1D4ED8]">₹4,000<span class="text-xs font-normal text-[#64748B]"> / week</span></div>
+            <p class="text-[#64748B]">Full-width hero spotlight directly on New phones tab.</p>
+            <button data-open-ad-book="Brand Launch Banner" class="w-full py-2 rounded-lg btn-navy text-xs font-bold cursor-pointer">Request Slot</button>
+          </div>
+          <div class="rounded-2xl border border-[#FED7AA] bg-[#FFF7ED] p-4 space-y-2">
+            <span class="px-2 py-0.5 rounded bg-[#EA580C] text-white text-[10px] font-bold uppercase">Shop Ad</span>
+            <div class="text-sm font-extrabold text-[#0F172A]">Sponsored Shop Banner</div>
+            <div class="text-xl font-extrabold text-[#C2410C]">₹1,500<span class="text-xs font-normal text-[#64748B]"> / week</span></div>
+            <p class="text-[#64748B]">Promote store offers, weekends &amp; instant exchange bonus.</p>
+            <button data-open-ad-book="Shop Sponsored Banner" class="w-full py-2 rounded-lg btn-blue text-xs font-bold cursor-pointer">Request Slot</button>
+          </div>
+          <div class="rounded-2xl border border-[#FCD34D] bg-[#FFFBEB] p-4 space-y-2">
+            <span class="px-2 py-0.5 rounded bg-[#B45309] text-white text-[10px] font-bold uppercase">Festival</span>
+            <div class="text-sm font-extrabold text-[#0F172A]">Diwali / Festive Pack</div>
+            <div class="text-xl font-extrabold text-[#B45309]">₹2,500<span class="text-xs font-normal text-[#64748B]"> / campaign</span></div>
+            <p class="text-[#64748B]">Pinned festive tie-up card + offer badge on shop listings.</p>
+            <button data-open-ad-book="Diwali / Festive Pack" class="w-full py-2 rounded-lg btn-blue text-xs font-bold cursor-pointer">Request Slot</button>
+          </div>
+          <div class="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-2">
+            <span class="px-2 py-0.5 rounded bg-[#1D4ED8] text-white text-[10px] font-bold uppercase">Partner</span>
+            <div class="text-sm font-extrabold text-[#0F172A]">Finance / Accessories Ad</div>
+            <div class="text-xl font-extrabold text-[#0F172A]">₹999<span class="text-xs font-normal text-[#64748B]"> / week</span></div>
+            <p class="text-[#64748B]">EMI providers, insurance &amp; local accessory brand promos.</p>
+            <button data-open-ad-book="Finance / Accessories Ad" class="w-full py-2 rounded-lg btn-navy text-xs font-bold cursor-pointer">Request Slot</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===================================================== -->
-    <!-- TAB 6: DIRECTORY & SHOP PLANS / WALLET                -->
+    <!-- TAB 6: DIRECTORY & PLANS / WALLET                     -->
     <!-- ===================================================== -->
     <section id="view-directory" class="view-panel hidden space-y-7">
       <div class="space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 class="text-2xl font-extrabold text-[#0F172A]">Real Vapi Shop Directory</h1>
-            <p class="text-xs sm:text-sm text-[#64748B]">Every partner shop gets its own ready-made storefront + local customer audience.</p>
+            <p class="text-xs sm:text-sm text-[#64748B]">Every partner shop gets its own ready-made storefront + local audience.</p>
           </div>
           <div id="dirFilterPills" class="flex gap-1.5 text-xs"></div>
         </div>
         <div id="dirGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
-      <!-- Shop Monetization & Wallet Card -->
       <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 sm:p-7 space-y-5">
         <div class="space-y-1">
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold">For Shop Owners</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">Listing Pack, Fixed Commission &amp; Wallet Model</h2>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold">Merchant Revenue Model</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">Listing Pack, Fixed Commission &amp; Wallet</h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <div class="rounded-2xl border-2 border-[#1D4ED8] bg-[#EFF6FF]/40 p-5 space-y-2">
             <div class="font-bold uppercase text-[#1D4ED8]">Listing Pack</div>
-            <div class="text-2xl font-extrabold text-[#0F172A]">₹1,000<span class="text-xs font-medium text-[#64748B]"> / mo</span></div>
-            <p class="text-[#334155] leading-relaxed">10 active listings/month (new, used, accessories) + dedicated storefront page + local audience.</p>
+            <div class="text-2xl font-extrabold">₹1,000<span class="text-xs font-medium text-[#64748B]"> / mo</span></div>
+            <p class="text-[#334155]">10 active listings/month + ready storefront + local audience.</p>
           </div>
           <div class="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 space-y-2">
             <div class="font-bold uppercase text-[#047857]">Fixed Commission</div>
-            <div class="text-2xl font-extrabold text-[#0F172A]">₹199 + ₹199</div>
-            <p class="text-[#334155] leading-relaxed">₹199 customer fee + ₹199 shop fee on closed phone deals — zero % cut on expensive flagships.</p>
+            <div class="text-2xl font-extrabold">₹199 + ₹199</div>
+            <p class="text-[#334155]">₹199 customer + ₹199 shop on closed phone deals (fixed, zero % cut).</p>
           </div>
           <div class="rounded-2xl border border-[#E2E8F0] bg-[#FFF7ED] p-5 space-y-2">
-            <div class="font-bold uppercase text-[#C2410C]">Ads &amp; Festival Offers</div>
-            <div class="text-2xl font-extrabold text-[#0F172A]">Boosted Slots</div>
-            <p class="text-[#334155] leading-relaxed">Feature Diwali, launch-day &amp; exchange offers directly in front of high-intent Vapi phone buyers.</p>
+            <div class="font-bold uppercase text-[#C2410C]">Sponsored Ads</div>
+            <div class="text-2xl font-extrabold">₹999 – ₹4,000</div>
+            <p class="text-[#334155]">Dedicated placements for shops, brands &amp; festival campaigns.</p>
           </div>
         </div>
-
         <div class="rounded-2xl bg-[#0F172A] text-white p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="space-y-1">
             <div class="text-xs font-bold uppercase tracking-wider text-[#60A5FA]">Interactive Shop Wallet Demo</div>
-            <div class="text-xs sm:text-sm text-slate-300">Direct counter deal? ₹199 deducts automatically into Wallet (can go negative until settled).</div>
+            <div class="text-xs sm:text-sm text-slate-300">Direct counter sale? ₹199 deducts automatically into Wallet (goes negative until settled).</div>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
             <div class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-center">
@@ -442,7 +536,7 @@
 
     <footer class="pt-5 pb-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
       <div><strong class="text-[#0F172A]">Vapi Market</strong> — Direct Bridge Between Customers &amp; Local Mobile Shops</div>
-      <div>Sample prices &amp; stock • Zero inventory • Fair anti-price-war matching</div>
+      <div>Real reference phone imagery • Sample shop prices &amp; stock • Zero inventory</div>
     </footer>
   </main>
 
@@ -457,16 +551,16 @@
 
   <!-- MODAL: COMPARE -->
   <div id="cmpModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-6 space-y-4 shadow-2xl max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-[#0F172A]">Compare Phones (Max 3)</h3>
+        <h3 class="text-lg font-extrabold text-[#0F172A]">Side-by-Side Specs Comparison (Max 3)</h3>
         <button id="closeCmpModal" type="button" class="px-3 py-1 rounded-lg border border-[#E2E8F0] text-xs font-bold text-[#64748B] cursor-pointer">Close</button>
       </div>
       <div id="cmpTableWrap" class="overflow-x-auto"></div>
     </div>
   </div>
 
-  <!-- MODAL: ORDER / HOLD PASS -->
+  <!-- MODAL: ORDER PASS -->
   <div id="passModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-start justify-between gap-3">
@@ -485,6 +579,42 @@
     </div>
   </div>
 
+  <!-- MODAL: ADVERTISE BOOKING -->
+  <div id="adBookModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-xs font-bold text-[#1D4ED8]">Advertisement Module</div>
+          <h3 class="text-base font-extrabold text-[#0F172A]">Book an Ad Slot on Vapi Market</h3>
+        </div>
+        <button id="closeAdModal" type="button" class="px-2.5 py-1 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#64748B] cursor-pointer">Close</button>
+      </div>
+      <form id="adForm" class="space-y-3 text-xs">
+        <label class="space-y-1 block"><span class="font-bold text-[#475569]">Who is advertising?</span>
+          <select id="adType" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium">
+            <option>Local Mobile Shop</option>
+            <option>Smartphone Brand / Distributor</option>
+            <option>Accessories / EMI / Local Business</option>
+          </select>
+        </label>
+        <label class="space-y-1 block"><span class="font-bold text-[#475569]">Placement</span>
+          <select id="adSlot" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm font-medium">
+            <option>Brand Launch Banner (₹4,000/wk)</option>
+            <option>Shop Sponsored Banner (₹1,500/wk)</option>
+            <option>Diwali / Festive Pack (₹2,500)</option>
+            <option>Finance / Accessories Ad (₹999/wk)</option>
+            <option>Custom Campaign</option>
+          </select>
+        </label>
+        <input id="adBizName" type="text" required placeholder="Shop / Brand Name (e.g. Gunjan Mobile Hub)" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm focus:outline-none focus:border-[#1D4ED8]" />
+        <input id="adHeadline" type="text" required placeholder="Offer Headline (e.g. Diwali ₹3,000 Exchange Bonus)" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm focus:outline-none focus:border-[#1D4ED8]" />
+        <input id="adContact" type="text" required placeholder="Phone or WhatsApp number" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm focus:outline-none focus:border-[#1D4ED8]" />
+        <button type="submit" class="w-full py-2.5 rounded-xl btn-blue text-xs font-bold cursor-pointer">Submit Ad Request</button>
+        <div id="adConfirmMsg" class="hidden text-center font-semibold text-[#047857]"></div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: REQUEST EXACT MATCH -->
   <div id="reqModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
@@ -492,10 +622,9 @@
         <h3 class="text-base font-extrabold text-[#0F172A]">Request Exact Model / Color</h3>
         <button id="closeReqModal" type="button" class="px-2.5 py-1 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#64748B] cursor-pointer">Close</button>
       </div>
-      <p class="text-xs text-[#64748B]">Partner Vapi shops holding or able to arrange your exact model will reply directly.</p>
       <form id="reqForm" class="space-y-3 text-xs">
         <input id="reqModel" type="text" required placeholder="e.g. Pixel 9 Pro • 256GB • Obsidian" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm focus:outline-none focus:border-[#1D4ED8]" />
-        <input id="reqNotes" type="text" placeholder="Optional: exchange phone, EMI, today pickup" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm focus:outline-none focus:border-[#1D4ED8]" />
+        <input id="reqNotes" type="text" placeholder="Optional: exchange device, EMI, urgent today" class="w-full h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 text-sm focus:outline-none focus:border-[#1D4ED8]" />
         <button type="submit" class="w-full py-2.5 rounded-xl btn-blue text-xs font-bold cursor-pointer">Send Request to Shops</button>
         <div id="reqMsg" class="hidden text-center font-semibold text-[#047857]"></div>
       </form>
@@ -514,8 +643,9 @@
   </div>
 
   <script>
-    // ==================== DATA ====================
+    // ==================== VERIFIED DATA ====================
     const zoneLabels = { gunjan: 'Gunjan, Vapi', chala: 'Chala, Vapi', gidc: 'GIDC, Vapi' };
+    const segLabels = { all: 'All Segments', '10-15k': '₹10k – ₹15k', '15-25k': '₹15k – ₹25k', '25-50k': '₹25k – ₹50k', '50k+': '₹50k+' };
 
     const shops = [
       { id: 's1', name: 'Gunjan Mobile Hub', zone: 'gunjan', pin: '396195', dist: { gunjan: '0.7 km', chala: '2.9 km', gidc: '3.6 km' }, rating: 4.8, reviews: 312, confirmed: '5m ago', accuracy: '98%', listings: '10/10 active', sameDay: true, emi: true, perks: ['Free Glass & Cover', '0% Bajaj EMI', 'Festival Exchange Bonus'], addr: 'Gunjan Chokdi, Vapi', hours: '10 AM – 9:30 PM' },
@@ -527,27 +657,45 @@
     ];
 
     const newPhones = [
-      { id: 'n1', brand: 'Xiaomi', name: 'Redmi 14C 5G', spec: '6GB RAM, 128GB, Blue', price: 12999, seg: '10-15k', needs: ['5G Budget', 'Long Battery'], color: '#60A5FA', cam: 'ring', badge: 'Retail listing', shops: ['s1', 's2', 's4', 's6'] },
-      { id: 'n2', brand: 'Realme', name: 'Realme P1 5G', spec: '6GB RAM, 128GB, Green', price: 14499, seg: '10-15k', needs: ['5G Budget', 'Gaming & Power'], color: '#10B981', cam: 'ring', badge: 'Retail listing', shops: ['s2', 's3', 's5'] },
-      { id: 'n3', brand: 'Samsung', name: 'Samsung Galaxy A07 5G', spec: '6GB RAM, 128GB, Lavender', price: 18999, seg: '15-25k', needs: ['5G Budget', 'Long Battery'], color: '#C4B5FD', cam: 'triple', badge: 'Retail listing', shops: ['s1', 's3', 's4', 's6'] },
-      { id: 'n4', brand: 'Motorola', name: 'Motorola Edge 50 Fusion', spec: '8GB RAM, 128GB, Teal', price: 21999, seg: '15-25k', needs: ['Clean UI', 'Best Camera'], color: '#0D9488', cam: 'dual', badge: 'Official model', shops: ['s1', 's3', 's5'] },
-      { id: 'n5', brand: 'Xiaomi', name: 'Redmi Note 14 Pro', spec: '8GB RAM, 256GB, Violet', price: 24999, seg: '15-25k', needs: ['Best Camera', 'Long Battery'], color: '#8B5CF6', cam: 'grid', badge: 'Retail listing', shops: ['s1', 's2', 's4', 's6'] },
-      { id: 'n6', brand: 'Samsung', name: 'Samsung Galaxy A56 5G', spec: '8GB RAM, 256GB, Light Blue', price: 36999, seg: '25-50k', needs: ['Best Camera', 'Clean UI'], color: '#93C5FD', cam: 'triple', badge: 'Retail listing', shops: ['s2', 's3', 's5'] },
-      { id: 'n7', brand: 'OnePlus', name: 'OnePlus 13R 5G', spec: '12GB RAM, 256GB, Nebula', price: 42999, seg: '25-50k', needs: ['Gaming & Power', 'Long Battery'], color: '#475569', cam: 'ring', badge: 'Official model', shops: ['s1', 's2', 's4', 's5'] },
-      { id: 'n8', brand: 'vivo', name: 'vivo V50 Pro 5G', spec: '12GB RAM, 256GB, Rose', price: 47999, seg: '25-50k', needs: ['Best Camera', 'Long Battery'], color: '#F472B6', cam: 'ring', badge: 'Retail listing', shops: ['s3', 's5', 's6'] },
-      { id: 'n9', brand: 'iQOO', name: 'iQOO 15', spec: '12GB RAM, 256GB, Alpha', price: 68990, seg: '50k+', needs: ['Gaming & Power'], color: '#334155', cam: 'grid', badge: 'Official model', shops: ['s1', 's2', 's3', 's5'] },
-      { id: 'n10', brand: 'Apple', name: 'Apple iPhone 16', spec: '128GB, Teal', price: 74900, seg: '50k+', needs: ['Best Camera', 'Clean UI'], color: '#0F766E', cam: 'dual', badge: 'Official model', shops: ['s1', 's3', 's4', 's5', 's6'] },
-      { id: 'n11', brand: 'Samsung', name: 'Samsung Galaxy S25 5G', spec: '12GB RAM, 256GB, Navy', price: 74999, seg: '50k+', needs: ['Best Camera', 'Clean UI'], color: '#1E3A8A', cam: 'triple', badge: 'Official model', shops: ['s2', 's3', 's4', 's6'] },
-      { id: 'n12', brand: 'Google', name: 'Google Pixel 9 Pro', spec: '16GB RAM, 256GB, Obsidian', price: 99999, seg: '50k+', needs: ['Best Camera', 'Clean UI'], color: '#27272A', cam: 'visor', badge: 'Request only', shops: [] }
+      { id: 'n1', brand: 'Xiaomi', name: 'Redmi 14C', spec: '6GB RAM, 128GB', price: 11999, seg: '10-15k', needs: ['5G Budget', 'Long Battery'], badge: 'Retail listing', img: 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-14c.jpg', shops: ['s1', 's2', 's4', 's6'],
+        full: { Display: '6.88" IPS LCD, 120Hz, 600 nits', Processor: 'MediaTek Helio G81 Ultra (12nm)', 'RAM & Storage': '6GB / 128GB (microSD slot)', 'Rear Camera': '50MP Main + Auxiliary Lens', 'Front Camera': '13MP Selfie', Battery: '5160 mAh, 18W wired', OS: 'HyperOS (Android 14)', Build: 'Glass front, 8.2mm, 3.5mm jack', Connectivity: 'Dual SIM, Wi-Fi ac, BT 5.4, USB-C', 'In the Box': 'Phone, Cable, SIM Tool, Guide' } },
+      { id: 'n2', brand: 'Realme', name: 'Realme P1 5G', spec: '6GB RAM, 128GB', price: 14499, seg: '10-15k', needs: ['5G Budget', 'Gaming & Power'], badge: 'Retail listing', img: 'https://fdn2.gsmarena.com/vv/bigpic/realme-p1.jpg', shops: ['s2', 's3', 's5'],
+        full: { Display: '6.67" AMOLED, 120Hz, FHD+, 2000 nits', Processor: 'MediaTek Dimensity 7050 (6nm)', 'RAM & Storage': '6GB / 128GB (UFS 3.1)', 'Rear Camera': '50MP Main + 2MP Depth', 'Front Camera': '16MP Selfie', Battery: '5000 mAh, 45W SuperVOOC', OS: 'Realme UI 5.0 (Android 14)', Build: 'IP54 Dust & Splash, In-display FP', Connectivity: '5G Dual SIM, Wi-Fi 6, BT 5.2', 'In the Box': 'Phone, 45W Charger, Case, Cable' } },
+      { id: 'n3', brand: 'Samsung', name: 'Samsung Galaxy A16 5G', spec: '6GB RAM, 128GB', price: 18499, seg: '15-25k', needs: ['5G Budget', 'Long Battery'], badge: 'Official model', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a16-5g.jpg', shops: ['s1', 's3', 's4', 's6'],
+        full: { Display: '6.7" Super AMOLED, 90Hz, FHD+', Processor: 'Exynos 1330 / Dimensity 6300', 'RAM & Storage': '6GB / 128GB (Expandable)', 'Rear Camera': '50MP + 5MP Ultrawide + 2MP Macro', 'Front Camera': '13MP Selfie', Battery: '5000 mAh, 25W wired', OS: 'One UI 6.1 (6 OS Updates)', Build: 'IP54 Rating, 7.9mm slim profile', Connectivity: '5G, NFC, Wi-Fi ac, BT 5.3', 'In the Box': 'Phone, USB-C Cable, SIM Pin' } },
+      { id: 'n4', brand: 'Motorola', name: 'Motorola Edge 50 Fusion', spec: '8GB RAM, 128GB', price: 21999, seg: '15-25k', needs: ['Clean UI', 'Best Camera'], badge: 'Official model', img: 'https://fdn2.gsmarena.com/vv/bigpic/motorola-edge-50-fusion-.jpg', shops: ['s1', 's3', 's5'],
+        full: { Display: '6.7" pOLED Curved, 144Hz, 1600 nits', Processor: 'Snapdragon 7s Gen 2 (4nm)', 'RAM & Storage': '8GB / 128GB (UFS 2.2)', 'Rear Camera': '50MP Sony LYT-700C OIS + 13MP UW', 'Front Camera': '32MP 4K Selfie', Battery: '5000 mAh, 68W TurboPower', OS: 'Hello UI (Clean Android 14)', Build: 'IP68 Waterproof, Gorilla Glass 5', Connectivity: '5G, Wi-Fi 6, NFC, Stereo Dolby', 'In the Box': 'Phone, 68W Charger, Cable, Case' } },
+      { id: 'n5', brand: 'Xiaomi', name: 'Redmi Note 14 Pro 5G', spec: '8GB RAM, 256GB', price: 24999, seg: '15-25k', needs: ['Best Camera', 'Long Battery'], badge: 'Retail listing', img: 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-14-pro-5g.jpg', shops: ['s1', 's2', 's4', 's6'],
+        full: { Display: '6.67" 1.5K AMOLED, 120Hz, 3000 nits', Processor: 'MediaTek Dimensity 7300 Ultra', 'RAM & Storage': '8GB / 256GB (UFS 2.2)', 'Rear Camera': '50MP OIS + 8MP UW + 2MP Macro', 'Front Camera': '20MP Selfie', Battery: '5500 mAh, 45W Fast Charge', OS: 'HyperOS (Android 14)', Build: 'IP68, Gorilla Glass Victus 2', Connectivity: '5G, IR Blaster, Wi-Fi 6, BT 5.4', 'In the Box': 'Phone, 45W Charger, Case, Cable' } },
+      { id: 'n6', brand: 'Samsung', name: 'Samsung Galaxy A56 5G', spec: '8GB RAM, 256GB', price: 38999, seg: '25-50k', needs: ['Best Camera', 'Clean UI'], badge: 'Official model', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a56-.jpg', shops: ['s2', 's3', 's5'],
+        full: { Display: '6.7" Super AMOLED, 120Hz, HDR10+', Processor: 'Exynos 1580 (4nm)', 'RAM & Storage': '8GB / 256GB', 'Rear Camera': '50MP OIS + 12MP UW + 5MP Macro', 'Front Camera': '12MP 4K Selfie', Battery: '5000 mAh, 45W Super Fast Charge', OS: 'One UI 7 (Android 15, 6 Yrs)', Build: 'Aluminum frame, IP67, Victus+', Connectivity: '5G, Wi-Fi 6, NFC, eSIM', 'In the Box': 'Phone, USB-C Cable, SIM Tool' } },
+      { id: 'n7', brand: 'OnePlus', name: 'OnePlus 13R 5G', spec: '12GB RAM, 256GB', price: 42999, seg: '25-50k', needs: ['Gaming & Power', 'Long Battery'], badge: 'Official model', img: 'https://fdn2.gsmarena.com/vv/bigpic/oneplus-13r.jpg', shops: ['s1', 's2', 's4', 's5'],
+        full: { Display: '6.78" LTPO 4.1 AMOLED, 120Hz, 4500 nits', Processor: 'Snapdragon 8 Gen 3 (4nm)', 'RAM & Storage': '12GB / 256GB (UFS 4.0)', 'Rear Camera': '50MP OIS + 50MP 2x Tele + 8MP UW', 'Front Camera': '16MP Selfie', Battery: '6000 mAh, 80W SuperVOOC', OS: 'OxygenOS 15 (Android 15)', Build: 'IP65, Gorilla Glass 7i, Alert Slider', Connectivity: '5G, Wi-Fi 7, NFC, IR Blaster', 'In the Box': 'Phone, 80W Charger, Case, Cable' } },
+      { id: 'n8', brand: 'vivo', name: 'vivo V50 5G', spec: '8GB RAM, 256GB', price: 36999, seg: '25-50k', needs: ['Best Camera', 'Long Battery'], badge: 'Retail listing', img: 'https://fdn2.gsmarena.com/vv/bigpic/vivo-v50.jpg', shops: ['s3', 's5', 's6'],
+        full: { Display: '6.77" Quad-Curved AMOLED, 120Hz', Processor: 'Snapdragon 7 Gen 3 (4nm)', 'RAM & Storage': '8GB / 256GB', 'Rear Camera': '50MP ZEISS OIS + 50MP UW', 'Front Camera': '50MP ZEISS AF Selfie', Battery: '6000 mAh, 90W FlashCharge', OS: 'Funtouch OS 15 (Android 15)', Build: 'IP68 / IP69, Ultra-slim design', Connectivity: '5G, Wi-Fi 6, BT 5.4, USB-C', 'In the Box': 'Phone, 90W Charger, Case, Cable' } },
+      { id: 'n9', brand: 'iQOO', name: 'iQOO 15', spec: '12GB RAM, 256GB', price: 68990, seg: '50k+', needs: ['Gaming & Power'], badge: 'Official model', img: 'https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo-15.jpg', shops: ['s1', 's2', 's3', 's5'],
+        full: { Display: '6.85" 2K LTPO AMOLED, 144Hz', Processor: 'Flagship Snapdragon Elite Class', 'RAM & Storage': '12GB / 256GB (UFS 4.0)', 'Rear Camera': '50MP OIS + 50MP UW + 50MP Tele', 'Front Camera': '32MP Selfie', Battery: 'High-capacity Si-C, 100W FlashCharge', OS: 'Android (OriginOS / Funtouch)', Build: 'IP68 / IP69, Ultrasonic FP, Metal frame', Connectivity: '5G, Wi-Fi 7, NFC, Stereo Speakers', 'In the Box': 'Phone, Fast Charger, Case, Cable' } },
+      { id: 'n10', brand: 'Apple', name: 'Apple iPhone 16', spec: '128GB, Ultramarine / Teal', price: 74900, seg: '50k+', needs: ['Best Camera', 'Clean UI'], badge: 'Official model', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16.jpg', shops: ['s1', 's3', 's4', 's5', 's6'],
+        full: { Display: '6.1" Super Retina XDR OLED, 2000 nits', Processor: 'Apple A18 (3nm)', 'RAM & Storage': '8GB / 128GB NVMe', 'Rear Camera': '48MP Fusion OIS + 12MP Ultrawide', 'Front Camera': '12MP TrueDepth 4K', Battery: '3561 mAh, 25W MagSafe / USB-C', OS: 'iOS 18 (Apple Intelligence)', Build: 'IP68, Ceramic Shield, Action Button', Connectivity: '5G, Wi-Fi 7, USB-C, eSIM', 'In the Box': 'iPhone, Braided USB-C Cable' } },
+      { id: 'n11', brand: 'Samsung', name: 'Samsung Galaxy S25 5G', spec: '12GB RAM, 256GB', price: 74999, seg: '50k+', needs: ['Best Camera', 'Clean UI'], badge: 'Official model', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-sm-s931.jpg', shops: ['s2', 's3', 's4', 's6'],
+        full: { Display: '6.2" LTPO Dynamic AMOLED 2X, 120Hz', Processor: 'Snapdragon 8 Elite for Galaxy (3nm)', 'RAM & Storage': '12GB / 256GB (UFS 4.0)', 'Rear Camera': '50MP OIS + 10MP 3x Tele + 12MP UW', 'Front Camera': '12MP AF 4K', Battery: '4000 mAh, 25W wired, 15W wireless', OS: 'One UI 7 (7 Yrs Updates)', Build: 'Armor Aluminum 2, IP68, 162g', Connectivity: '5G, Wi-Fi 7, NFC, USB-C 3.2', 'In the Box': 'Phone, USB-C Cable, SIM Pin' } },
+      { id: 'n12', brand: 'Google', name: 'Google Pixel 9 Pro', spec: '16GB RAM, 256GB', price: 99999, seg: '50k+', needs: ['Best Camera', 'Clean UI'], badge: 'Request only', img: 'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9-pro-.jpg', shops: [],
+        full: { Display: '6.3" Super Actua LTPO OLED, 120Hz', Processor: 'Google Tensor G4 (4nm)', 'RAM & Storage': '16GB / 256GB', 'Rear Camera': '50MP OIS + 48MP 5x Tele + 48MP UW', 'Front Camera': '42MP AF Ultrawide', Battery: '4700 mAh, 27W wired, wireless', OS: 'Android 14 (7 Yrs Pixel Drops)', Build: 'IP68, Gorilla Glass Victus 2', Connectivity: '5G, Wi-Fi 7, UWB, NFC', 'In the Box': 'Phone, USB-C Cable, Quick Guide' } }
     ];
 
     const usedPhones = [
-      { id: 'u1', brand: 'Apple', name: 'iPhone 14', spec: '128GB • Battery 89% • With Bill', price: 34500, shop: 'Chala Tech Gallery', zone: 'chala', color: '#475569', cam: 'dual', cond: 'Clean body • Original screen' },
-      { id: 'u2', brand: 'Samsung', name: 'Galaxy S23 Ultra', spec: '256GB • Battery 92% • Box + Bill', price: 48900, shop: 'Gunjan Mobile Hub', zone: 'gunjan', color: '#1F2937', cam: 'triple', cond: 'Minimal wear • Tested at shop' },
-      { id: 'u3', brand: 'OnePlus', name: 'OnePlus 12R', spec: '256GB • Battery 95% • Original Charger', price: 27900, shop: 'GIDC Gadget Square', zone: 'gidc', color: '#2563EB', cam: 'ring', cond: 'Single owner • Bill available' },
-      { id: 'u4', brand: 'Apple', name: 'iPhone 13', spec: '128GB • Battery 84% • GST Bill', price: 27500, shop: 'Shreeji Telecom', zone: 'gunjan', color: '#0F172A', cam: 'dual', cond: 'Minor frame mark • All OK' },
-      { id: 'u5', brand: 'iQOO', name: 'iQOO Neo 9 Pro', spec: '256GB • Battery 91% • Box Ready', price: 23500, shop: 'Vapi Digital Point', zone: 'chala', color: '#DC2626', cam: 'dual', cond: 'Gaming ready • Clean screen' },
-      { id: 'u6', brand: 'Xiaomi', name: 'Redmi Note 13 Pro', spec: '128GB • Battery 90% • With Bill', price: 14900, shop: 'National Mobile Care', zone: 'gidc', color: '#6D28D9', cam: 'grid', cond: 'Neat condition • Shop checked' }
+      { id: 'u1', brand: 'Apple', name: 'Apple iPhone 14', spec: '128GB • Battery 89% • With Bill', price: 34500, shop: 'Chala Tech Gallery', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14.jpg', cond: 'Original screen, clean body, GST bill included. Inspect live at Chala Tech Gallery.', shops: ['s3'],
+        full: { Display: '6.1" Super Retina XDR OLED', Processor: 'Apple A15 Bionic', 'RAM & Storage': '6GB / 128GB', 'Rear Camera': '12MP OIS + 12MP Ultrawide', 'Front Camera': '12MP TrueDepth', Battery: '89% health (shop checked)', OS: 'iOS 18 ready', Build: 'IP68, Ceramic Shield' } },
+      { id: 'u2', brand: 'Samsung', name: 'Samsung Galaxy S23 Ultra', spec: '256GB • Battery 92% • Box + Bill', price: 48900, shop: 'Gunjan Mobile Hub', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s23-ultra-5g.jpg', cond: 'Minimal wear, S-Pen included, original box & bill ready.', shops: ['s1'],
+        full: { Display: '6.8" QHD+ AMOLED 2X, 120Hz', Processor: 'Snapdragon 8 Gen 2 for Galaxy', 'RAM & Storage': '12GB / 256GB', 'Rear Camera': '200MP + 10MP 10x + 10MP 3x + 12MP UW', 'Front Camera': '12MP AF', Battery: '5000 mAh, 92% condition', OS: 'One UI (Android)', Build: 'Built-in S-Pen, IP68' } },
+      { id: 'u3', brand: 'OnePlus', name: 'OnePlus 12R', spec: '256GB • Battery 95% • Charger', price: 27900, shop: 'GIDC Gadget Square', zone: 'gidc', img: 'https://fdn2.gsmarena.com/vv/bigpic/oneplus-12r.jpg', cond: 'Single owner, original 100W charger & bill available.', shops: ['s5'],
+        full: { Display: '6.78" LTPO4 AMOLED, 120Hz', Processor: 'Snapdragon 8 Gen 2', 'RAM & Storage': '16GB / 256GB', 'Rear Camera': '50MP OIS + 8MP UW + 2MP Macro', 'Front Camera': '16MP Selfie', Battery: '5500 mAh, 100W wired', OS: 'OxygenOS', Build: 'IP64, Alert Slider' } },
+      { id: 'u4', brand: 'Apple', name: 'Apple iPhone 13', spec: '128GB • Battery 84% • GST Bill', price: 27500, shop: 'Shreeji Telecom', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13.jpg', cond: 'Minor frame mark, Face ID & True Tone working perfectly.', shops: ['s2'],
+        full: { Display: '6.1" Super Retina XDR OLED', Processor: 'Apple A15 Bionic', 'RAM & Storage': '4GB / 128GB', 'Rear Camera': '12MP OIS + 12MP UW', 'Front Camera': '12MP TrueDepth', Battery: '84% health (shop checked)', OS: 'iOS 18 ready', Build: 'IP68, Aluminum frame' } },
+      { id: 'u5', brand: 'iQOO', name: 'iQOO 13', spec: '256GB • Battery 96% • Like New', price: 46500, shop: 'Vapi Digital Point', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo-13.jpg', cond: 'Box + 120W charger included, under brand warranty.', shops: ['s4'],
+        full: { Display: '6.82" 2K LTPO AMOLED, 144Hz', Processor: 'Snapdragon 8 Elite (3nm)', 'RAM & Storage': '12GB / 256GB (UFS 4.0)', 'Rear Camera': '50MP Triple Camera', 'Front Camera': '32MP Selfie', Battery: '6000 mAh, 120W charging', OS: 'Funtouch OS 15', Build: 'IP68/IP69, Halo Light' } },
+      { id: 'u6', brand: 'Xiaomi', name: 'Redmi Note 13 Pro 5G', spec: '128GB • Battery 90% • With Bill', price: 14900, shop: 'National Mobile Care', zone: 'gidc', img: 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-13-pro-5g.jpg', cond: 'Clean screen, 67W charger included, GST bill.', shops: ['s6'],
+        full: { Display: '6.67" 1.5K AMOLED, 120Hz', Processor: 'Snapdragon 7s Gen 2', 'RAM & Storage': '8GB / 128GB', 'Rear Camera': '200MP OIS + 8MP UW + 2MP', 'Front Camera': '16MP Selfie', Battery: '5100 mAh, 67W wired', OS: 'HyperOS', Build: 'Gorilla Glass Victus, IP54' } }
     ];
 
     const accessories = [
@@ -561,13 +709,14 @@
       { id: 'a8', cat: 'Cases', name: 'Clear Anti-Yellow Cover', shop: 'Gunjan Mobile Hub', zone: 'gunjan', price: 299, desc: 'Samsung, vivo, iQOO models' }
     ];
 
-    const shopOffers = [
-      { tag: 'Diwali Exclusive', title: 'Extra ₹3,000 Exchange Bonus', shop: 'Gunjan Mobile Hub', zone: 'gunjan', desc: 'Bring any old 4G phone for iQOO 15 or Galaxy S25 + get free glass & back cover.', validity: 'Festival Tie-Up', accent: 'from-[#FEF3C7] to-white border-[#FCD34D]' },
-      { tag: 'Sponsored Shop Ad', title: 'Zero Down-Payment Weekend', shop: 'Chala Tech Gallery', zone: 'chala', desc: 'Instant Bajaj & HDFC approval on iPhone 16 & vivo V50 Pro. Live demo ready.', validity: 'Fri–Sun Special', accent: 'from-[#EFF6FF] to-white border-[#93C5FD]' },
-      { tag: 'Bundle Offer', title: '25% Off Accessory Combo', shop: 'GIDC Gadget Square', zone: 'gidc', desc: 'Charger + case + glass bundle discount with any new phone purchase.', validity: 'In-Store Only', accent: 'from-[#ECFDF5] to-white border-[#6EE7B7]' }
+    const adsData = [
+      { kind: 'Brand Ads', tag: 'Sponsored Brand', title: 'iQOO 15 Launch Week in Vapi', sponsor: 'iQOO Authorized Partners', zone: 'gunjan', desc: 'Experience the flagship live demo & reserve sealed stock across Gunjan & Chala.', valid: '7-Day Takeover', accent: 'from-[#EFF6FF] to-white border-[#93C5FD]' },
+      { tag: 'Diwali Exclusive', kind: 'Shop Festival', title: 'Extra ₹3,000 Exchange Bonus', sponsor: 'Gunjan Mobile Hub', zone: 'gunjan', desc: 'Bring any old 4G phone for Galaxy S25 or iQOO 15 + get free tempered glass & cover.', valid: 'Festival Tie-Up', accent: 'from-[#FEF3C7] to-white border-[#FCD34D]' },
+      { tag: 'Weekend Promo', kind: 'Shop Festival', title: 'Zero Down-Payment EMI Days', sponsor: 'Chala Tech Gallery', zone: 'chala', desc: 'Instant Bajaj & HDFC approvals on iPhone 16 & vivo V50 5G. Same-day pickup.', valid: 'Fri–Sun Only', accent: 'from-[#ECFDF5] to-white border-[#6EE7B7]' },
+      { tag: 'Bundle Ad', kind: 'Partner / Bundle', title: '25% Off Charger + Case + Glass', sponsor: 'GIDC Gadget Square', zone: 'gidc', desc: 'Accessory combo discount with every new or shop-listed used smartphone purchase.', valid: 'In-Store Exclusive', accent: 'from-[#F3E8FF] to-white border-[#D8B4FE]' },
+      { kind: 'Brand Ads', tag: 'Sponsored Brand', title: 'Samsung Galaxy AI Demo Fest', sponsor: 'Samsung Local Stores', zone: 'chala', desc: 'Try Galaxy S25 & A56 AI features in person before you reserve.', valid: 'Brand Spotlight', accent: 'from-[#EFF6FF] to-white border-[#93C5FD]' },
+      { kind: 'Partner / Bundle', tag: 'Finance Partner', title: 'Instant Paperless EMI Pre-Check', sponsor: 'Local Finance Desk (Demo)', zone: 'gidc', desc: 'Verify eligibility in 2 minutes right inside partner mobile shops across Vapi.', valid: 'Sample Partner Slot', accent: 'from-[#FFF7ED] to-white border-[#FED7AA]' }
     ];
-
-    const segLabels = { all: 'All Segments', '10-15k': '₹10k – ₹15k', '15-25k': '₹15k – ₹25k', '25-50k': '₹25k – ₹50k', '50k+': '₹50k+' };
 
     // ==================== STATE ====================
     const state = {
@@ -578,6 +727,7 @@
       seg: 'all',
       need: 'all',
       sort: 'fair',
+      detailKind: 'new',
       selectedId: null,
       rotationOffset: 0,
       compareIds: [],
@@ -585,6 +735,7 @@
       usedBrand: 'all',
       usedPrice: 'all',
       accCat: 'All',
+      adFilter: 'All',
       dirFilter: 'all',
       orders: [],
       wallet: 0,
@@ -594,37 +745,15 @@
 
     const fmtINR = n => '₹' + Number(n).toLocaleString('en-IN');
 
-    function dualPhoneArt(backHex, camLayout) {
-      let cam = '';
-      if (camLayout === 'dual') cam = `<span style="position:absolute;top:10px;left:10px;width:11px;height:11px;border-radius:99px;background:#09090b;"></span><span style="position:absolute;top:24px;left:10px;width:11px;height:11px;border-radius:99px;background:#09090b;"></span>`;
-      else if (camLayout === 'triple') cam = `<span style="position:absolute;top:10px;left:10px;width:10px;height:10px;border-radius:99px;background:#09090b;"></span><span style="position:absolute;top:23px;left:10px;width:10px;height:10px;border-radius:99px;background:#09090b;"></span><span style="position:absolute;top:36px;left:10px;width:10px;height:10px;border-radius:99px;background:#09090b;"></span>`;
-      else if (camLayout === 'ring') cam = `<div style="position:absolute;top:12px;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:99px;background:rgba(0,0,0,0.48);border:1.5px solid rgba(255,255,255,0.35);display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:4px;"><span style="width:7px;height:7px;border-radius:99px;background:#09090b;"></span><span style="width:7px;height:7px;border-radius:99px;background:#09090b;"></span><span style="width:7px;height:7px;border-radius:99px;background:#09090b;"></span><span style="width:5px;height:5px;border-radius:99px;background:#fde68a;"></span></div>`;
-      else if (camLayout === 'visor') cam = `<div style="position:absolute;top:14px;left:6px;right:6px;height:14px;border-radius:99px;background:rgba(0,0,0,0.55);display:flex;align-items:center;gap:3px;padding:0 5px;"><span style="width:7px;height:7px;border-radius:99px;background:#09090b;"></span><span style="width:7px;height:7px;border-radius:99px;background:#09090b;"></span></div>`;
-      else cam = `<div style="position:absolute;top:10px;left:10px;width:24px;height:24px;border-radius:7px;background:rgba(0,0,0,0.42);display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:3px;"><span style="width:6px;height:6px;border-radius:99px;background:#09090b;"></span><span style="width:6px;height:6px;border-radius:99px;background:#09090b;"></span><span style="width:6px;height:6px;border-radius:99px;background:#09090b;"></span><span style="width:4px;height:4px;border-radius:99px;background:#fef3c7;"></span></div>`;
-      return `<div class="relative flex items-center justify-center w-36 h-28">
-        <div class="phone-illus absolute -translate-x-5 rotate-[-8deg] w-14 h-24 rounded-xl border border-slate-700 overflow-hidden" style="background:linear-gradient(155deg,#1d4ed8,#fef08a 55%,#0f172a);"><div class="w-4 h-1 rounded-full bg-black/70 mx-auto mt-1.5"></div></div>
-        <div class="phone-illus relative translate-x-5 rotate-[6deg] w-14 h-24 rounded-xl border border-black/15" style="background:linear-gradient(145deg,${backHex},${backHex}cc);">${cam}</div>
-      </div>`;
-    }
-
     function getRankedShops(ids) {
       let list = shops.filter(s => ids.includes(s.id));
       if (state.sort === 'delivery') list = list.filter(s => s.sameDay).concat(list.filter(s => !s.sameDay));
       else if (state.sort === 'emi') list = list.filter(s => s.emi).concat(list.filter(s => !s.emi));
       const local = list.filter(s => s.zone === state.zone);
       const other = list.filter(s => s.zone !== state.zone).sort((a, b) => parseFloat(a.dist[state.zone]) - parseFloat(b.dist[state.zone]));
-      if (state.sort === 'nearest') {
-        local.sort((a, b) => parseFloat(a.dist[state.zone]) - parseFloat(b.dist[state.zone]));
-        return local.concat(other);
-      }
-      if (local.length > 1) {
-        const sh = state.rotationOffset % local.length;
-        return local.slice(sh).concat(local.slice(0, sh)).concat(other);
-      }
-      if (!local.length && other.length > 1) {
-        const sh = state.rotationOffset % other.length;
-        return other.slice(sh).concat(other.slice(0, sh));
-      }
+      if (state.sort === 'nearest') { local.sort((a, b) => parseFloat(a.dist[state.zone]) - parseFloat(b.dist[state.zone])); return local.concat(other); }
+      if (local.length > 1) { const sh = state.rotationOffset % local.length; return local.slice(sh).concat(local.slice(0, sh)).concat(other); }
+      if (!local.length && other.length > 1) { const sh = state.rotationOffset % other.length; return other.slice(sh).concat(other.slice(0, sh)); }
       return local.concat(other);
     }
 
@@ -638,7 +767,7 @@
       document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('hidden', p.id !== `view-${nav}`));
       if (nav === 'new') {
         document.getElementById('newCatalogSection').classList.remove('hidden');
-        document.getElementById('newDetailSection').classList.add('hidden');
+        document.getElementById('detailSection').classList.add('hidden');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -676,62 +805,107 @@
       grid.innerHTML = list.map(p => {
         const inCmp = state.compareIds.includes(p.id);
         return `<article class="product-win p-3.5 flex flex-col gap-3">
-          <div class="rounded-xl bg-[#F1F5F9] h-36 flex items-center justify-center relative">
-            <span class="absolute bottom-2 left-2.5 text-[10px] font-medium text-[#64748B]">Illustration</span>
-            ${dualPhoneArt(p.color, p.cam)}
-          </div>
+          <button data-open="${p.id}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-44 p-3 flex items-center justify-center relative cursor-pointer w-full">
+            <img referrerpolicy="no-referrer" loading="lazy" src="${p.img}" alt="${p.name}" class="max-h-full max-w-full object-contain transition-transform hover:scale-105" />
+          </button>
           <div class="flex flex-wrap gap-1.5">
             <span class="px-2 py-0.5 rounded-md ${p.shops.length ? 'bg-[#ECFDF5] text-[#047857]' : 'bg-[#FFFBEB] text-[#B45309]'} text-[11px] font-bold">${p.shops.length ? p.shops.length + ' shop offers' : 'Request only'}</span>
             <span class="px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-bold">${p.badge}</span>
           </div>
           <div class="space-y-0.5 flex-1">
-            <h3 class="text-sm font-extrabold text-[#0F172A]">${p.name}</h3>
-            <div class="text-xs text-[#64748B]">${p.spec}</div>
+            <button data-open="${p.id}" type="button" class="text-left text-sm font-extrabold text-[#0F172A] hover:text-[#1D4ED8] cursor-pointer">${p.name}</button>
+            <div class="text-xs text-[#64748B]">${p.spec} • ${p.full.Battery.split(',')[0]}</div>
           </div>
           <div>
             <div class="text-xl font-extrabold tabular-nums text-[#0F172A]">${fmtINR(p.price)}</div>
-            <div class="text-[11px] text-[#64748B]">Demo price • +₹199 booking fee</div>
+            <div class="text-[11px] text-[#64748B]">Demo price • Full specs inside</div>
           </div>
           <div class="flex items-center gap-2 pt-1">
-            <button data-open="${p.id}" type="button" class="flex-1 py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">${p.shops.length ? 'View offers' : 'Request match'}</button>
+            <button data-open="${p.id}" type="button" class="flex-1 py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Specs &amp; offers</button>
             <button data-cmp="${p.id}" type="button" class="px-3 py-2 rounded-xl border text-xs font-bold cursor-pointer ${inCmp ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-[#1D4ED8] border-[#E2E8F0] hover:border-[#1D4ED8]'}">${inCmp ? '✓ Added' : '+ Compare'}</button>
           </div>
         </article>`;
       }).join('');
-      grid.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openNewDetail(b.dataset.open)));
+      grid.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openDetail('new', b.dataset.open)));
       grid.querySelectorAll('[data-cmp]').forEach(b => b.addEventListener('click', () => toggleCompare(b.dataset.cmp)));
     }
 
-    function openNewDetail(id) {
+    // ==================== FULL PRODUCT DETAIL & SPECS PAGE ====================
+    function openDetail(kind, id) {
+      state.detailKind = kind;
       state.selectedId = id;
       state.expandedWhy = {};
+      state.nav = 'new';
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const a = btn.dataset.nav === (kind === 'used' ? 'used' : 'new');
+        btn.className = `nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer ${a ? 'bg-[#1D4ED8] text-white shadow-sm' : 'text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]'}`;
+      });
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'view-new'));
       document.getElementById('newCatalogSection').classList.add('hidden');
-      document.getElementById('newDetailSection').classList.remove('hidden');
+      document.getElementById('detailSection').classList.remove('hidden');
       document.getElementById('rotationNote').classList.add('hidden');
-      renderNewDetail();
+      renderDetail();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function renderNewDetail() {
-      const p = newPhones.find(x => x.id === state.selectedId);
-      if (!p) return;
-      document.getElementById('detailArt').innerHTML = dualPhoneArt(p.color, p.cam);
-      document.getElementById('detailBrand').textContent = p.brand;
-      document.getElementById('detailSeg').textContent = segLabels[p.seg];
-      document.getElementById('detailName').textContent = p.name;
-      document.getElementById('detailSpec').textContent = `${p.spec} • ${p.needs.join(', ')}`;
-      document.getElementById('detailPrice').textContent = fmtINR(p.price);
+    function renderDetail() {
+      const isUsed = state.detailKind === 'used';
+      const item = (isUsed ? usedPhones : newPhones).find(x => x.id === state.selectedId);
+      if (!item) return;
 
+      document.getElementById('detailBreadcrumb').textContent = `${isUsed ? 'Used phones' : 'New phones'} / ${item.brand} / ${item.name}`;
+      document.getElementById('detailImg').src = item.img;
+      document.getElementById('detailImg').alt = item.name;
+      document.getElementById('detailPhotoTag').textContent = isUsed ? 'Model Photo • Inspect Unit' : 'Official Photo';
+      document.getElementById('detailBrand').textContent = item.brand;
+      document.getElementById('detailBadge').textContent = isUsed ? 'Shop-listed used' : (item.badge || segLabels[item.seg]);
+      document.getElementById('detailName').textContent = item.name;
+      document.getElementById('detailSubline').textContent = item.spec;
+      document.getElementById('detailPrice').textContent = fmtINR(item.price);
+
+      // Highlight tiles
+      const hiPairs = [
+        ['Display', item.full.Display],
+        ['Processor', item.full.Processor],
+        ['Camera', item.full['Rear Camera']],
+        ['Battery', item.full.Battery]
+      ];
+      document.getElementById('detailHighlights').innerHTML = hiPairs.map(([k, v]) => `
+        <div class="rounded-2xl bg-[#F8FAFC] border border-[#EEF2F6] p-3 space-y-0.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">${k}</div>
+          <div class="text-xs font-bold text-[#0F172A] leading-snug">${v}</div>
+        </div>`).join('');
+
+      // Used condition box
+      const ucBox = document.getElementById('usedConditionBox');
+      if (isUsed) {
+        ucBox.classList.remove('hidden');
+        document.getElementById('usedConditionText').textContent = `${item.cond} Listed by ${item.shop} (${zoneLabels[item.zone]}).`;
+      } else ucBox.classList.add('hidden');
+
+      // Compare btn (for new phones)
       const cmpBtn = document.getElementById('detailCmpBtn');
-      cmpBtn.textContent = state.compareIds.includes(p.id) ? '✓ Added to compare' : '+ Compare';
-      cmpBtn.onclick = () => { toggleCompare(p.id); renderNewDetail(); };
+      cmpBtn.classList.toggle('hidden', isUsed);
+      if (!isUsed) {
+        cmpBtn.textContent = state.compareIds.includes(item.id) ? '✓ Added to compare' : '+ Compare specs';
+        cmpBtn.onclick = () => { toggleCompare(item.id); renderDetail(); };
+      }
 
+      // Full specifications table
+      document.getElementById('fullSpecsTable').innerHTML = Object.entries(item.full).map(([key, val]) => `
+        <div class="px-5 sm:px-7 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 text-xs sm:text-sm">
+          <div class="sm:col-span-4 font-bold text-[#475569]">${key}</div>
+          <div class="sm:col-span-8 font-medium text-[#0F172A]">${val}</div>
+        </div>`).join('');
+
+      // Shop offers list
       const listEl = document.getElementById('detailShopsList');
-      if (!p.shops.length) {
-        listEl.innerHTML = `<div class="rounded-3xl bg-[#FFFBEB] border border-[#FDE68A] p-6 space-y-3"><div class="text-base font-extrabold text-[#0F172A]">${p.name} isn’t currently in live shelf stock.</div><p class="text-xs text-[#78350F]">Send one request — Vapi shops able to arrange it will reply directly.</p><button onclick="document.getElementById('openReqBtn').click()" class="px-5 py-2.5 rounded-xl btn-navy text-xs font-bold cursor-pointer">Request exact match</button></div>`;
+      if (!item.shops.length) {
+        listEl.innerHTML = `<div class="rounded-3xl bg-[#FFFBEB] border border-[#FDE68A] p-6 space-y-3"><div class="text-base font-extrabold text-[#0F172A]">${item.name} isn’t currently in live shop stock.</div><p class="text-xs text-[#78350F]">Send one request — Vapi shops able to source it will reply directly.</p><button onclick="document.getElementById('openReqBtn').click()" class="px-5 py-2.5 rounded-xl btn-navy text-xs font-bold cursor-pointer">Request exact match</button></div>`;
         return;
       }
-      const ranked = getRankedShops(p.shops);
+
+      const ranked = getRankedShops(item.shops);
       listEl.innerHTML = ranked.map((s, idx) => {
         const isLocal = s.zone === state.zone;
         const why = !!state.expandedWhy[s.id];
@@ -748,21 +922,22 @@
             </div>
             <div class="sm:text-right shrink-0">
               <div class="text-[11px] text-[#64748B]">Shop Price</div>
-              <div class="text-xl font-extrabold tabular-nums text-[#0F172A]">${fmtINR(p.price)}</div>
+              <div class="text-xl font-extrabold tabular-nums text-[#0F172A]">${fmtINR(item.price)}</div>
               <div class="text-[11px] font-semibold text-[#1D4ED8]">+ ₹199 booking fee</div>
             </div>
           </div>
-          ${why ? `<div class="rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] p-3 text-xs text-[#1E3A8A]"><strong>Why matched:</strong> ${isLocal ? 'Located inside ' + zoneLabels[state.zone] : 'Nearby verified shop'}. High stock accuracy (${s.accuracy}). Fair rotation shares orders across good shops instead of rewarding price wars.</div>` : ''}
+          ${why ? `<div class="rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] p-3 text-xs text-[#1E3A8A]"><strong>Why matched:</strong> ${isLocal ? 'Located inside ' + zoneLabels[state.zone] : 'Nearby verified shop'}. Stock accuracy <strong>${s.accuracy}</strong>. Fair rotation shares orders across active shops without price wars.</div>` : ''}
           <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#F1F5F9]">
             <button data-why="${s.id}" class="text-xs font-bold text-[#1D4ED8] hover:underline cursor-pointer">${why ? 'Hide reason' : 'Why this shop?'}</button>
-            <button data-book="${s.id}" class="px-5 py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Reserve at Shop</button>
+            <button data-book="${s.id}" class="px-5 py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">${isUsed ? 'Hold & Inspect Unit' : 'Reserve at Shop'}</button>
           </div>
         </div>`;
       }).join('');
-      listEl.querySelectorAll('[data-why]').forEach(b => b.addEventListener('click', () => { state.expandedWhy[b.dataset.why] = !state.expandedWhy[b.dataset.why]; renderNewDetail(); }));
+
+      listEl.querySelectorAll('[data-why]').forEach(b => b.addEventListener('click', () => { state.expandedWhy[b.dataset.why] = !state.expandedWhy[b.dataset.why]; renderDetail(); }));
       listEl.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => {
         const s = shops.find(x => x.id === b.dataset.book);
-        createPass({ type: 'New Phone Reservation', item: `${p.name} (${p.spec})`, shop: s.name, area: zoneLabels[s.zone], price: p.price, fee: 199 });
+        createPass({ type: isUsed ? 'Used Phone Inspection Hold' : 'New Phone Reservation', item: `${item.name} (${item.spec})`, shop: s.name, area: zoneLabels[s.zone], price: item.price, fee: 199 });
       }));
     }
 
@@ -775,29 +950,25 @@
       document.getElementById('usedCountLabel').textContent = `${list.length} shop-listed used phone${list.length === 1 ? '' : 's'}`;
       document.getElementById('usedGrid').innerHTML = list.map(u => `
         <article class="product-win p-3.5 flex flex-col gap-3">
-          <div class="rounded-xl bg-[#F1F5F9] h-36 flex items-center justify-center relative">
-            <span class="absolute bottom-2 left-2.5 text-[10px] font-medium text-[#64748B]">Shop unit</span>
-            ${dualPhoneArt(u.color, u.cam)}
-          </div>
+          <button data-uopen="${u.id}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-44 p-3 flex items-center justify-center cursor-pointer w-full">
+            <img referrerpolicy="no-referrer" loading="lazy" src="${u.img}" alt="${u.name}" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform" />
+          </button>
           <div class="flex flex-wrap gap-1.5">
             <span class="px-2 py-0.5 rounded-md bg-[#FEF3C7] text-[#B45309] text-[11px] font-bold">Used by shop</span>
             <span class="px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#047857] text-[11px] font-bold">${zoneLabels[u.zone].split(',')[0]}</span>
           </div>
           <div class="space-y-0.5 flex-1">
-            <h3 class="text-sm font-extrabold text-[#0F172A]">${u.name}</h3>
+            <button data-uopen="${u.id}" type="button" class="text-left text-sm font-extrabold text-[#0F172A] hover:text-[#1D4ED8] cursor-pointer">${u.name}</button>
             <div class="text-xs text-[#64748B]">${u.spec}</div>
-            <div class="text-[11px] text-[#334155]">${u.cond} • <strong>${u.shop}</strong></div>
+            <div class="text-[11px] text-[#334155] font-medium">${u.shop}</div>
           </div>
           <div>
             <div class="text-xl font-extrabold tabular-nums text-[#0F172A]">${fmtINR(u.price)}</div>
-            <div class="text-[11px] text-[#64748B]">Inspect directly at shop • +₹199 fee</div>
+            <div class="text-[11px] text-[#64748B]">Inspect at counter • +₹199 fee</div>
           </div>
-          <button data-u="${u.id}" class="w-full py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Hold &amp; Inspect at Shop</button>
+          <button data-uopen="${u.id}" class="w-full py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Specs &amp; Hold Unit</button>
         </article>`).join('');
-      document.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => {
-        const u = usedPhones.find(x => x.id === b.dataset.u);
-        createPass({ type: 'Used Phone Inspection Hold', item: `${u.name} (${u.spec})`, shop: u.shop, area: zoneLabels[u.zone], price: u.price, fee: 199 });
-      }));
+      document.querySelectorAll('[data-uopen]').forEach(b => b.addEventListener('click', () => openDetail('used', b.dataset.uopen)));
     }
 
     // ==================== TAB 3: SELL PHONE ====================
@@ -815,13 +986,13 @@
       document.getElementById('sellBidsList').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base font-extrabold text-[#0F172A]">4 Direct Shop Bids for ${mName}</h2>
-          <span class="text-xs text-[#64748B]">₹199 customer + ₹199 shop fee on closing</span>
+          <span class="text-xs text-[#64748B]">₹199 customer + ₹199 shop fee on close</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">${bids.map(b => `
           <div class="bg-white rounded-2xl p-4 flex items-center justify-between gap-3 ${b.badge ? 'border-2 border-[#1D4ED8]' : b.safe ? 'border border-[#E2E8F0]' : 'border border-[#FDE68A] bg-[#FFFBEB]'}">
             <div class="space-y-1 min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-sm font-extrabold text-[#0F172A]">${b.shop}</span>
+                <span class="text-sm font-extrabold truncate">${b.shop}</span>
                 ${b.badge ? `<span class="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold">${b.badge}</span>` : ''}
                 ${!b.safe ? `<span class="px-2 py-0.5 rounded-full bg-white text-[#B45309] border border-[#FDE68A] text-[10px] font-bold">Low Reliability</span>` : ''}
               </div>
@@ -861,14 +1032,19 @@
       }));
     }
 
-    // ==================== TAB 5: SHOP OFFERS ====================
+    // ==================== TAB 5: ADS & OFFERS ====================
     function renderOffers() {
-      document.getElementById('offersGrid').innerHTML = shopOffers.map(o => `<article class="rounded-3xl bg-gradient-to-br ${o.accent} border p-6 space-y-3">
-        <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-bold uppercase">${o.tag}</span><span class="text-[11px] font-semibold text-[#475569]">${o.validity}</span></div>
+      const filters = ['All', 'Brand Ads', 'Shop Festival', 'Partner / Bundle'];
+      document.getElementById('adFilterPills').innerHTML = filters.map(f => `<button data-af="${f}" class="px-3.5 py-1.5 rounded-xl border font-semibold cursor-pointer ${f === state.adFilter ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-[#475569] border-[#E2E8F0]'}">${f}</button>`).join('');
+      document.querySelectorAll('[data-af]').forEach(b => b.addEventListener('click', () => { state.adFilter = b.dataset.af; renderOffers(); }));
+
+      const list = adsData.filter(a => state.adFilter === 'All' || a.kind === state.adFilter);
+      document.getElementById('offersGrid').innerHTML = list.map(o => `<article class="rounded-3xl bg-gradient-to-br ${o.accent} border p-6 space-y-3">
+        <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white text-[10px] font-bold uppercase">${o.tag}</span><span class="text-[11px] font-semibold text-[#475569]">${o.valid}</span></div>
         <h3 class="text-lg font-extrabold text-[#0F172A]">${o.title}</h3>
         <p class="text-xs text-[#334155] leading-relaxed">${o.desc}</p>
-        <div class="pt-3 border-t border-black/10 flex items-center justify-between">
-          <span class="text-xs font-bold text-[#0F172A]">${o.shop}</span>
+        <div class="pt-3 border-t border-black/10 flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[#0F172A]">${o.sponsor}</span>
           <button data-goto-new="1" class="px-3 py-1.5 rounded-xl btn-navy text-xs font-bold cursor-pointer">Browse Phones</button>
         </div>
       </article>`).join('');
@@ -939,13 +1115,26 @@
       document.getElementById('passModal').classList.remove('hidden');
     }
 
+    function openAdBookModal(slotName = '') {
+      document.getElementById('adConfirmMsg').classList.add('hidden');
+      if (slotName) {
+        const sel = document.getElementById('adSlot');
+        for (const opt of sel.options) {
+          if (opt.text.toLowerCase().includes(slotName.toLowerCase())) { sel.value = opt.text; break; }
+        }
+      }
+      document.getElementById('adBookModal').classList.remove('hidden');
+    }
+
     // ==================== EVENTS ====================
     document.getElementById('brandHomeBtn').addEventListener('click', () => goTo('new'));
     document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => goTo(b.dataset.nav)));
     document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => goTo(b.dataset.goto)));
+    document.querySelectorAll('[data-open-ad-model]').forEach(b => b.addEventListener('click', () => openDetail('new', b.dataset.openAdModel)));
+    document.querySelectorAll('[data-open-ad-book]').forEach(b => b.addEventListener('click', () => openAdBookModal(b.dataset.openAdBook)));
     document.getElementById('zoneSelect').addEventListener('change', e => {
       state.zone = e.target.value;
-      if (!document.getElementById('newDetailSection').classList.contains('hidden')) renderNewDetail();
+      if (!document.getElementById('detailSection').classList.contains('hidden')) renderDetail();
     });
     document.getElementById('newSearch').addEventListener('input', e => { state.search = e.target.value; renderNew(); });
     document.getElementById('ddBrand').addEventListener('change', e => { state.brand = e.target.value; renderNew(); });
@@ -959,15 +1148,20 @@
       document.getElementById('ddSort').value = 'fair';
       renderNew();
     });
-    document.getElementById('backToNewBtn').addEventListener('click', () => {
-      document.getElementById('newDetailSection').classList.add('hidden');
-      document.getElementById('newCatalogSection').classList.remove('hidden');
+    document.getElementById('backFromDetailBtn').addEventListener('click', () => {
+      if (state.detailKind === 'used') goTo('used');
+      else {
+        document.getElementById('detailSection').classList.add('hidden');
+        document.getElementById('newCatalogSection').classList.remove('hidden');
+      }
     });
+    document.getElementById('scrollToShopsBtn').addEventListener('click', () => document.getElementById('detailShopsAnchor').scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('detailAskBtn').addEventListener('click', () => { document.getElementById('reqMsg').classList.add('hidden'); document.getElementById('reqModal').classList.remove('hidden'); });
     document.getElementById('rotateBtn').addEventListener('click', () => {
       state.rotationOffset += 1;
-      renderNewDetail();
+      renderDetail();
       const n = document.getElementById('rotationNote');
-      n.textContent = `Fair rotation simulated (Customer #${state.rotationOffset + 1}) — spotlight rotated to the next eligible shop in ${zoneLabels[state.zone]}!`;
+      n.textContent = `Fair rotation simulated (Customer #${state.rotationOffset + 1}) — spotlight moved to the next eligible shop in ${zoneLabels[state.zone]}!`;
       n.classList.remove('hidden');
     });
     document.getElementById('usedBrandFilter').addEventListener('change', e => { state.usedBrand = e.target.value; renderUsed(); });
@@ -978,18 +1172,31 @@
     document.getElementById('clearCmpBtn').addEventListener('click', () => { state.compareIds = []; document.getElementById('compareBar').classList.add('hidden'); renderNew(); });
     document.getElementById('openCmpBtn').addEventListener('click', () => {
       const items = state.compareIds.map(id => newPhones.find(x => x.id === id)).filter(Boolean);
-      document.getElementById('cmpTableWrap').innerHTML = `<table class="w-full text-xs text-left"><thead><tr class="border-b border-[#E2E8F0]"><th class="p-2.5 text-[#64748B]">Feature</th>${items.map(i => `<th class="p-2.5 font-extrabold">${i.name}</th>`).join('')}</tr></thead><tbody class="divide-y divide-[#F1F5F9]"><tr><td class="p-2.5 text-[#64748B]">Brand</td>${items.map(i => `<td class="p-2.5 font-semibold">${i.brand}</td>`).join('')}</tr><tr><td class="p-2.5 text-[#64748B]">Segment</td>${items.map(i => `<td class="p-2.5">${segLabels[i.seg]}</td>`).join('')}</tr><tr><td class="p-2.5 text-[#64748B]">Specs</td>${items.map(i => `<td class="p-2.5">${i.spec}</td>`).join('')}</tr><tr><td class="p-2.5 text-[#64748B]">Best For</td>${items.map(i => `<td class="p-2.5">${i.needs.join(', ')}</td>`).join('')}</tr><tr><td class="p-2.5 text-[#64748B]">Price</td>${items.map(i => `<td class="p-2.5 font-extrabold text-[#1D4ED8] tabular-nums">${fmtINR(i.price)}</td>`).join('')}</tr></tbody></table>`;
+      const specKeys = ['Display', 'Processor', 'RAM & Storage', 'Rear Camera', 'Front Camera', 'Battery', 'OS', 'Build'];
+      document.getElementById('cmpTableWrap').innerHTML = `
+        <table class="w-full text-xs text-left">
+          <thead><tr class="border-b border-[#E2E8F0]"><th class="p-3 text-[#64748B]">Spec</th>${items.map(i => `<th class="p-3 text-center"><img referrerpolicy="no-referrer" src="${i.img}" alt="${i.name}" class="h-20 mx-auto object-contain mb-2"/><div class="font-extrabold text-[#0F172A]">${i.name}</div><div class="text-[#1D4ED8] font-extrabold">${fmtINR(i.price)}</div></th>`).join('')}</tr></thead>
+          <tbody class="divide-y divide-[#F1F5F9]">${specKeys.map(k => `<tr><td class="p-3 font-bold text-[#475569]">${k}</td>${items.map(i => `<td class="p-3">${i.full[k] || '—'}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>`;
       document.getElementById('cmpModal').classList.remove('hidden');
     });
     document.getElementById('closeCmpModal').addEventListener('click', () => document.getElementById('cmpModal').classList.add('hidden'));
     document.getElementById('closePassModal').addEventListener('click', () => document.getElementById('passModal').classList.add('hidden'));
+    document.getElementById('closeAdModal').addEventListener('click', () => document.getElementById('adBookModal').classList.add('hidden'));
+    document.getElementById('adForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const msg = document.getElementById('adConfirmMsg');
+      msg.textContent = `Ad request submitted for “${document.getElementById('adBizName').value.trim()}” — team will confirm placement shortly!`;
+      msg.classList.remove('hidden');
+      e.target.reset();
+    });
     document.getElementById('openReqBtn').addEventListener('click', () => { document.getElementById('reqMsg').classList.add('hidden'); document.getElementById('reqModal').classList.remove('hidden'); });
     document.getElementById('closeReqModal').addEventListener('click', () => document.getElementById('reqModal').classList.add('hidden'));
     document.getElementById('reqForm').addEventListener('submit', e => { e.preventDefault(); const m = document.getElementById('reqMsg'); m.textContent = `Sent to Vapi shops for “${document.getElementById('reqModel').value.trim()}”!`; m.classList.remove('hidden'); e.target.reset(); });
     document.getElementById('openOrdersBtn').addEventListener('click', () => {
       document.getElementById('ordersList').innerHTML = state.orders.length
         ? state.orders.map(o => `<div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 space-y-0.5"><div class="flex justify-between"><span class="font-mono font-extrabold text-[#1D4ED8]">${o.code}</span><span class="text-[11px] text-[#64748B]">${o.time}</span></div><div class="font-bold text-[#0F172A]">${o.item}</div><div class="text-[#64748B]">${o.shop} • ${fmtINR(o.price)}</div></div>`).join('')
-        : `<div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 text-center text-[#64748B]">No active orders yet. Reserve a phone, accept a C2B bid, or hold an accessory.</div>`;
+        : `<div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 text-center text-[#64748B]">No active orders yet. Reserve a phone or accept a C2B bid!</div>`;
       document.getElementById('ordersModal').classList.remove('hidden');
     });
     document.getElementById('closeOrdersModal').addEventListener('click', () => document.getElementById('ordersModal').classList.add('hidden'));
