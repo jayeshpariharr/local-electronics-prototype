@@ -116,7 +116,7 @@
         <button data-nav="used" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Used phones</button>
         <button data-nav="sell" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Sell phone</button>
         <button data-nav="accessories" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Accessories</button>
-        <button data-nav="directory" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Shops</button>
+        <button data-nav="directory" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">Shops (173)</button>
       </nav>
     </div>
   </header>
@@ -525,18 +525,59 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- TAB 5: SHOPS DIRECTORY (Pure Customer View)           -->
+    <!-- TAB 5: REAL SHOPS DIRECTORY (All 173 Listed Shops!)   -->
     <!-- ===================================================== -->
-    <section id="view-directory" class="view-panel hidden space-y-6">
-      <div class="space-y-4">
-        <div class="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 class="text-2xl font-extrabold text-[#0F172A]">Verified Mobile Shops in Vapi</h1>
-            <p class="text-xs sm:text-sm text-[#64748B]">Explore trusted physical mobile stores near your area with live stock confirmation &amp; timings.</p>
-          </div>
-          <div id="dirFilterPills" class="flex gap-1.5 text-xs"></div>
+    <section id="view-directory" class="view-panel hidden space-y-5">
+      <div class="hero-navy rounded-3xl p-6 sm:p-8 text-white grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-8 space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#93C5FD]">Public Directory Leads • Checked 25-Dec-2026</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">173 Mobile &amp; Electronics Shops Listed</h1>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">Vapi, Daman, Silvassa, Valsad, Pardi, Umbergaon, Sarigam, Bhilad &amp; Dharampur. Search by shop name, road, pincode, phone, or chain.</p>
         </div>
-        <div id="dirGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div class="lg:col-span-4 grid grid-cols-2 gap-2.5 text-center text-xs">
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3"><div class="text-xl font-extrabold text-[#93C5FD]">53</div><div class="text-slate-300">Vapi Belt</div></div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3"><div class="text-xl font-extrabold text-[#93C5FD]">38</div><div class="text-slate-300">Silvassa</div></div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3"><div class="text-xl font-extrabold text-[#93C5FD]">35</div><div class="text-slate-300">Daman Belt</div></div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3"><div class="text-xl font-extrabold text-[#93C5FD]">47</div><div class="text-slate-300">Valsad &amp; Nearby</div></div>
+        </div>
+      </div>
+
+      <!-- Search + Filters -->
+      <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+          <input id="dirSearch" type="text" placeholder="Search shop name, address, road, pincode (396191/396195), phone or chain..."
+            class="md:col-span-6 h-10 px-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1D4ED8] focus:bg-white text-xs sm:text-sm focus:outline-none" />
+          <select id="dirCatFilter" class="md:col-span-3 h-10 px-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold cursor-pointer">
+            <option value="all">All categories</option>
+            <option value="retail">Mobile / Electronics Retailer</option>
+            <option value="used">Used / Second Hand</option>
+            <option value="accessories">Accessories / Audio</option>
+            <option value="repair">Repair / Service</option>
+            <option value="brand">Brand / Chain Store</option>
+            <option value="wholesale">Spare Parts / Wholesale</option>
+          </select>
+          <select id="dirPrioFilter" class="md:col-span-3 h-10 px-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold cursor-pointer">
+            <option value="all">All priority tiers</option>
+            <option value="A">Priority A (Web / Chain / Top)</option>
+            <option value="B">Priority B (Google Listed)</option>
+            <option value="C">Priority C (Directory Lead)</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="dirFilterPills" class="flex flex-wrap gap-1.5 text-xs"></div>
+          <span id="dirCountLabel" class="text-xs font-bold text-[#475569]"></span>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] px-4 py-2 text-[11px] text-[#92400E]">
+        <strong>Note:</strong> Compiled from public directories (MyVapi, Cybo, Justdial, Google &amp; official sites). Confirm active status, stock, hours &amp; GST directly by call before visiting.
+      </div>
+
+      <div id="dirGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div id="dirLoadMoreWrap" class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+        <button id="dirLoadMoreBtn" type="button" class="px-5 py-2.5 rounded-xl btn-blue text-xs font-bold cursor-pointer">Load more shops</button>
+        <button id="dirShowAllBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0F172A] text-xs font-bold text-[#0F172A] cursor-pointer">Show all matching</button>
       </div>
     </section>
 
@@ -681,6 +722,7 @@
     </div>
   </div>
 
+  <script src="./shops-data.js"></script>
   <script>
     // ==================== VERIFIED DATA ====================
     const zoneLabels = { gunjan: 'Gunjan, Vapi', chala: 'Chala, Vapi', gidc: 'GIDC, Vapi' };
@@ -1334,21 +1376,97 @@
       }));
     }
 
-    // ==================== TAB 5: SHOPS DIRECTORY ====================
+    // ==================== TAB 5: ALL 173 REAL SHOPS DIRECTORY ====================
+    let dirState = { belt: 'all', q: '', cat: 'all', prio: 'all', limit: 24 };
+
+    function shopBelt(city) {
+      const c = (city || '').toLowerCase();
+      if (c.includes('vapi')) return 'vapi';
+      if (c.includes('daman') || c.includes('dabhel') || c.includes('dunetha')) return 'daman';
+      if (c.includes('silvassa')) return 'silvassa';
+      if (c === 'valsad') return 'valsad';
+      return 'nearby';
+    }
+
+    function matchDirCat(catStr, wanted) {
+      const c = (catStr || '').toLowerCase();
+      if (wanted === 'all') return true;
+      if (wanted === 'used') return c.includes('used') || c.includes('refurb');
+      if (wanted === 'accessories') return c.includes('accessor') || c.includes('audio');
+      if (wanted === 'repair') return c.includes('repair') || c.includes('service');
+      if (wanted === 'brand') return c.includes('brand') || c.includes('chain') || c.includes('apple') || c.includes('samsung') || c.includes('jio');
+      if (wanted === 'wholesale') return c.includes('spare') || c.includes('wholesale') || c.includes('b2b') || c.includes('supplier');
+      return c.includes('retailer') || c.includes('dealer') || c.includes('sales') || c.includes('electronics');
+    }
+
     function renderDir() {
-      const filters = ['all', 'gunjan', 'chala', 'gidc'];
-      document.getElementById('dirFilterPills').innerHTML = filters.map(f => `<button data-df="${f}" class="px-3 py-1.5 rounded-xl border font-semibold capitalize cursor-pointer ${f === state.dirFilter ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-[#475569] border-[#E2E8F0]'}">${f}</button>`).join('');
-      document.querySelectorAll('[data-df]').forEach(b => b.addEventListener('click', () => { state.dirFilter = b.dataset.df; renderDir(); }));
-      const list = shops.filter(s => state.dirFilter === 'all' || s.zone === state.dirFilter);
-      document.getElementById('dirGrid').innerHTML = list.map(s => `<article class="product-win p-4 space-y-2.5">
-        <div class="flex items-start justify-between gap-2">
-          <div><span class="inline-block px-2 py-0.5 rounded bg-[#0F172A] text-white text-[10px] font-bold uppercase mb-1">${s.zone} • ${s.pin}</span><h3 class="text-sm font-extrabold text-[#0F172A]">${s.name}</h3></div>
-          <span class="px-2 py-0.5 rounded-lg bg-[#ECFDF5] text-[#047857] text-xs font-bold">${s.rating}★</span>
-        </div>
-        <div class="text-xs text-[#64748B]">${s.addr} • ${s.hours}</div>
-        <div class="flex flex-wrap gap-1">${s.perks.slice(0, 2).map(pk => `<span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-semibold">${pk}</span>`).join('')}</div>
-        <div class="pt-2 border-t border-[#F1F5F9] flex justify-between text-[11px]"><span class="text-[#64748B]">Verified physical store</span><span class="font-bold text-[#047857]">${s.accuracy} stock accuracy</span></div>
-      </article>`).join('');
+      const all = window.REAL_SHOPS || [];
+      const belts = [
+        ['all', `All (${all.length})`],
+        ['vapi', `Vapi (${all.filter(s => shopBelt(s.city) === 'vapi').length})`],
+        ['daman', `Daman (${all.filter(s => shopBelt(s.city) === 'daman').length})`],
+        ['silvassa', `Silvassa (${all.filter(s => shopBelt(s.city) === 'silvassa').length})`],
+        ['valsad', `Valsad (${all.filter(s => shopBelt(s.city) === 'valsad').length})`],
+        ['nearby', `Nearby (${all.filter(s => shopBelt(s.city) === 'nearby').length})`]
+      ];
+      document.getElementById('dirFilterPills').innerHTML = belts.map(([k, lbl]) =>
+        `<button data-df="${k}" class="px-3 py-1.5 rounded-xl border font-semibold cursor-pointer ${k === dirState.belt ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]' : 'bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] hover:border-[#1D4ED8]'}">${lbl}</button>`
+      ).join('');
+      document.querySelectorAll('[data-df]').forEach(b => b.addEventListener('click', () => { dirState.belt = b.dataset.df; dirState.limit = 24; renderDir(); }));
+
+      const q = dirState.q.trim().toLowerCase();
+      const filtered = all.filter(s =>
+        (dirState.belt === 'all' || shopBelt(s.city) === dirState.belt) &&
+        (dirState.prio === 'all' || s.priority === dirState.prio) &&
+        matchDirCat(s.category, dirState.cat) &&
+        (!q || (s.name + ' ' + s.city + ' ' + s.addr + ' ' + s.phone + ' ' + s.chain + ' ' + s.category).toLowerCase().includes(q))
+      );
+
+      document.getElementById('dirCountLabel').textContent = `Showing ${Math.min(filtered.length, dirState.limit)} of ${filtered.length} shops`;
+      const shown = filtered.slice(0, dirState.limit);
+      const grid = document.getElementById('dirGrid');
+      if (!shown.length) {
+        grid.innerHTML = `<div class="md:col-span-2 lg:col-span-3 bg-white border border-[#E2E8F0] rounded-2xl p-8 text-center text-xs text-[#64748B]">No shops matched your search. Try clearing filters or searching “Gunjan”, “Chala”, “396191”, or “Silvassa”.</div>`;
+      } else {
+        grid.innerHTML = shown.map(s => {
+          const prioBadge = s.priority === 'A'
+            ? `<span class="px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#047857] text-[10px] font-bold shrink-0">Priority A</span>`
+            : s.priority === 'B'
+              ? `<span class="px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold shrink-0">Google Listed</span>`
+              : `<span class="px-2 py-0.5 rounded-md bg-[#F1F5F9] text-[#475569] text-[10px] font-bold shrink-0">Directory Lead</span>`;
+          const firstPhone = s.phone ? s.phone.split('/')[0].trim() : '';
+          const telHref = firstPhone ? 'tel:' + firstPhone.replace(/[^+\d]/g, '') : '';
+          return `<article class="product-win p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded bg-[#0F172A] text-white text-[10px] font-bold">${s.city}</span>
+                    ${s.rating ? `<span class="px-1.5 py-0.5 rounded bg-[#FEF3C7] text-[#B45309] text-[10px] font-bold">★ ${s.rating}${s.reviews ? ` (${s.reviews})` : ''}</span>` : ''}
+                  </div>
+                  <h3 class="text-sm font-extrabold text-[#0F172A] leading-snug">${s.name}</h3>
+                </div>
+                ${prioBadge}
+              </div>
+              <div class="text-xs text-[#64748B] leading-relaxed">${s.addr}</div>
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold">
+                <span class="px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#E2E8F0] text-[#334155]">${s.category}</span>
+                ${s.chain ? `<span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8]">${s.chain}</span>` : ''}
+                ${s.social ? `<span class="px-2 py-0.5 rounded bg-[#F3E8FF] text-[#7E22CE]">${s.social}</span>` : ''}
+              </div>
+            </div>
+            <div class="pt-2.5 border-t border-[#F1F5F9] flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+              ${telHref ? `<a href="${telHref}" class="px-2.5 py-1.5 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#DBEAFE]">Call ${firstPhone}</a>` : `<span class="px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] text-[#94A3B8] font-medium">No public phone</span>`}
+              <a href="${s.mapsUrl}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] hover:border-[#1D4ED8]">Maps ↗</a>
+              ${s.website ? `<a href="${s.website}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-[#ECFDF5] text-[#047857] hover:bg-[#D1FAE5]">Website ↗</a>` : ''}
+            </div>
+          </article>`;
+        }).join('');
+      }
+
+      const moreWrap = document.getElementById('dirLoadMoreWrap');
+      moreWrap.classList.toggle('hidden', filtered.length <= dirState.limit);
+      document.getElementById('dirLoadMoreBtn').textContent = `Load more (${Math.min(24, filtered.length - dirState.limit)} more)`;
     }
 
     // ==================== COMPARE ====================
@@ -1463,6 +1581,11 @@
     document.getElementById('reelNextBtn').addEventListener('click', () => openReel(reelState.idx + 1));
     document.getElementById('reelPlayPauseBtn').addEventListener('click', () => { reelState.playing = !reelState.playing; renderReelFrame(); });
     document.getElementById('reelModal').addEventListener('click', e => { if (e.target.id === 'reelModal') closeReel(); });
+    document.getElementById('dirSearch').addEventListener('input', e => { dirState.q = e.target.value; dirState.limit = 24; renderDir(); });
+    document.getElementById('dirCatFilter').addEventListener('change', e => { dirState.cat = e.target.value; dirState.limit = 24; renderDir(); });
+    document.getElementById('dirPrioFilter').addEventListener('change', e => { dirState.prio = e.target.value; dirState.limit = 24; renderDir(); });
+    document.getElementById('dirLoadMoreBtn').addEventListener('click', () => { dirState.limit += 24; renderDir(); });
+    document.getElementById('dirShowAllBtn').addEventListener('click', () => { dirState.limit = 999; renderDir(); });
 
     // ==================== INIT ====================
     goTo('new');
