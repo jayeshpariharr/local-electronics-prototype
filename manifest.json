@@ -1,0 +1,21 @@
+{
+  "name": "Cellio — Local Electronics Marketplace",
+  "short_name": "Cellio",
+  "description": "Discover new phones, RePick previously owned devices, laptops, tablets, accessories, and repairs at nearby local shops.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8FAFD",
+  "theme_color": "#1458DD",
+  "icons": [
+    {
+      "src": "./assets/cellio-icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/cellio-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
