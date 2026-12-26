@@ -66,13 +66,14 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      width: 224px;
+      width: 100%;
       min-height: 404px;
+      height: 100%;
       background: #FFFFFF;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      border: 1px solid #E5EAF2;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px -6px rgba(15, 23, 42, 0.04);
       transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
     }
     .reel-card:hover {
@@ -564,28 +565,7 @@
         <div id="usedFavBrands" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
-      <!-- VERTICAL SHOP REELS CAROUSEL (CLEAN WHITE CARD STYLE + 1-BY-1 AUTOPLAY) -->
-      <div class="space-y-3">
-        <div class="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] flex items-center gap-2">
-              <span class="inline-flex w-2.5 h-2.5 rounded-full bg-[#0F766E]"></span>
-              Used Phone Unit Previews
-            </h2>
-            <p class="text-xs text-[#64748B]">Actual unit videos play one-by-one. Tap <strong>↻ Replay</strong> to watch again, or tap any card for full specs &amp; shop details.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="reelQueueStatus" role="status" aria-live="polite" class="text-[11px] font-bold text-[#0F766E] bg-[#ECFDF5] border border-[#6EE7B7] px-2.5 py-1 rounded-full">Playing 1/11</span>
-            <button id="toggleAutoplayBtn" type="button" aria-pressed="false" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold cursor-pointer">Pause Auto</button>
-            <button id="replayAllReelsBtn" type="button" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-white border border-[#CBD5E1] hover:border-[#1D4ED8] text-xs font-bold text-[#0F172A] cursor-pointer"><span aria-hidden="true">↻</span> Replay All</button>
-          </div>
-        </div>
-        <div class="relative">
-          <div id="usedReelsRow" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-2 scroll-smooth"></div>
-          <button id="reelsScrollNextBtn" type="button" aria-label="Scroll unit previews right" class="hidden sm:flex absolute right-1 top-32 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-[#CBD5E1] shadow-lg items-center justify-center text-lg font-bold text-[#0F172A] hover:border-[#1D4ED8] cursor-pointer z-20"><span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-
+      <!-- USED FILTER TOOLBAR (MIRRORS NEW PHONES!) -->
       <div class="space-y-3 pt-1 border-t border-[#E2E8F0]">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div id="usedCatPills" class="flex flex-wrap gap-1.5 text-xs"></div>
@@ -603,6 +583,27 @@
         </div>
       </div>
 
+      <!-- UNIFIED 4-PER-ROW USED PHONE VIDEO CARDS GRID -->
+      <div id="usedReelsSection" class="space-y-3">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A] flex items-center gap-2">
+              <span class="inline-flex w-2.5 h-2.5 rounded-full bg-[#0F766E]"></span>
+              Used Phone Listings
+            </h2>
+            <p class="text-xs text-[#475569]">Videos play one-by-one. Tap <strong>↻ Replay</strong> to watch again, or tap any card for full specs &amp; hold.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="reelQueueStatus" role="status" aria-live="polite" class="text-[11px] font-bold text-[#0F766E] bg-[#ECFDF5] border border-[#6EE7B7] px-2.5 py-1 rounded-full">Ready</span>
+            <button id="toggleAutoplayBtn" type="button" aria-pressed="false" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold cursor-pointer">Pause Auto</button>
+            <button id="replayAllReelsBtn" type="button" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-white border border-[#CBD5E1] hover:border-[#1D4ED8] text-xs font-bold text-[#0F172A] cursor-pointer"><span aria-hidden="true">↻</span> Replay All</button>
+          </div>
+        </div>
+        <div id="usedReelsRow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <button id="reelsScrollNextBtn" type="button" class="hidden" aria-hidden="true" tabindex="-1"></button>
+      </div>
+
+      <!-- OTHER USED CATEGORIES (LAPTOPS, TABLETS, ACCESSORIES — 4 PER ROW) -->
       <div id="usedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </section>
 
@@ -2545,7 +2546,7 @@
 
       if (!seqState.ordered.length) {
         if (statusEl) statusEl.textContent = '0 matching previews';
-        row.innerHTML = `<div class="w-full rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 text-center text-xs text-[#475569]">No unit previews match the current brand/price filter.</div>`;
+        row.innerHTML = `<div class="sm:col-span-2 lg:col-span-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 text-center text-xs text-[#475569]">No used phones match the current brand/price filter.</div>`;
         return;
       }
       if (statusEl) statusEl.textContent = state.autoplayPaused ? `Paused • ${seqState.ordered.length} previews` : `Ready • ${seqState.ordered.length} previews`;
@@ -2750,14 +2751,17 @@
       function renderUsed() {
         renderUsedCatPills();
         const phoneFilters = document.getElementById('usedPhoneFilters');
+        const reelsSec = document.getElementById('usedReelsSection');
         const showPhones = state.usedCat === 'all' || state.usedCat === 'phones';
         const showLaptops = state.usedCat === 'all' || state.usedCat === 'laptops';
         const showTablets = state.usedCat === 'all' || state.usedCat === 'tablets';
         const showAcc = state.usedCat === 'all' || state.usedCat === 'accessories';
-        if (phoneFilters) phoneFilters.classList.toggle('hidden', !showPhones);
+        if (phoneFilters) phoneFilters.classList.remove('hidden');
+        if (reelsSec) reelsSec.classList.toggle('hidden', !showPhones);
 
         const list = showPhones ? getFilteredUsed() : [];
-        renderUsedReels(showPhones ? getFilteredUsed() : usedPhones);
+        if (showPhones) renderUsedReels(list);
+        else { stopUsedReelSequence(); seqState.ordered = []; }
         const matchExtra = x => (state.usedBrand === 'all' || x.brand === state.usedBrand) && matchUsedPrice(x.price, state.usedPrice);
         const extraCards = [];
         if (showLaptops) usedLaptops.filter(matchExtra).forEach(l => extraCards.push({ kind: 'Laptop', icon: 'laptop', id: l.id, name: l.name, spec: l.spec, shop: l.shop, zone: l.zone, price: l.price }));
@@ -2768,6 +2772,7 @@
         document.getElementById('usedCountLabel').textContent = `${totalShown} used item${totalShown === 1 ? '' : 's'}`;
         const grid = document.getElementById('usedGrid');
         if (!totalShown) {
+          grid.classList.remove('hidden');
           grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-4 bg-white border border-[#E2E8F0] rounded-2xl p-8 text-center space-y-3"><div class="text-sm font-bold text-[#0F172A]">No used items match these filters.</div><button id="emptyResetUsedBtn" type="button" class="min-h-[40px] px-4 py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Show all used stock</button></div>`;
           const urb = document.getElementById('emptyResetUsedBtn');
           if (urb) urb.addEventListener('click', () => {
@@ -2779,36 +2784,9 @@
           syncUsedAutoplay();
           return;
         }
-        const phoneCardsHtml = list.map(u => {
-          const rIdx = usedPhones.findIndex(x => x.id === u.id);
-          return `
-          <article class="product-win p-3.5 flex flex-col gap-2.5 h-full">
-            <div class="rounded-xl border border-[#EEF2F6] h-[240px] shrink-0 ${u.video ? 'bg-[#0F172A] p-0' : 'photo-stage p-3'} flex items-center justify-center relative overflow-hidden">
-              <button data-uopen="${esc(u.id)}" type="button" class="w-full h-full flex items-center justify-center cursor-pointer" aria-label="View full details for ${esc(u.name)}">
-                ${u.video
-                  ? `<video muted playsinline preload="metadata" src="${esc(safeUrl(u.video))}#t=0.5" class="w-full h-full object-cover"></video>`
-                  : `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(safeUrl(u.img))}" alt="${esc(u.name)}" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform" />`}
-              </button>
-              <button data-reel-idx="${rIdx}" type="button" class="absolute bottom-2 right-2 min-h-[32px] px-2.5 py-1 rounded-full ${u.video ? 'bg-[#0F766E] hover:bg-[#115E59]' : 'bg-[#0F172A]/90 hover:bg-[#1D4ED8]'} text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer">${u.video ? '⤢ Watch' : '▶ Preview'}</button>
-            </div>
-            <div class="flex flex-wrap gap-1.5 shrink-0">
-              <span class="px-2 py-0.5 rounded-md bg-[#FEF3C7] text-[#92400E] text-[11px] font-bold">${u.grade === 'Sample' ? 'Used Phone' : esc(u.grade)}</span>
-              <span class="px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#047857] text-[11px] font-bold">${esc(zoneLabels[u.zone].split(',')[0])}</span>
-            </div>
-            <div class="space-y-0.5">
-              <button data-uopen="${esc(u.id)}" type="button" class="text-left text-sm font-extrabold text-[#0F172A] hover:text-[#1D4ED8] cursor-pointer truncate block w-full">${esc(u.name)}</button>
-              <div class="text-xs text-[#475569] truncate">${esc(u.spec)}</div>
-              <div class="text-[11px] text-[#334155] font-medium truncate">${esc(u.shop)}</div>
-            </div>
-            <div class="mt-auto pt-1 space-y-2">
-              <div>
-                <div class="text-xl font-extrabold tabular-nums text-[#0F172A]">${fmtINR(u.price)}</div>
-                <div class="text-[11px] text-[#475569] truncate">Inspect on pickup • Zero phone leak</div>
-              </div>
-              <button data-uopen="${esc(u.id)}" type="button" class="w-full min-h-[38px] py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">Specs &amp; Hold Unit</button>
-            </div>
-          </article>`;
-        }).join('');
+        // Phones are displayed ONCE in the unified 4-per-row card grid above (#usedReelsRow)!
+        const phoneCardsHtml = '';
+        grid.classList.toggle('hidden', !extraCards.length);
 
         const extraCardsHtml = extraCards.map(e => `
           <article class="product-win p-3.5 flex flex-col gap-2.5 h-full">
