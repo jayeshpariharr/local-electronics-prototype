@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cellio">
+  <title>Cellio</title>
+  <!-- Recognizable simplified rounded-square app icon: Royal Blue #1458DD + bold lowercase 'c' + Golden Amber #FFB800 dot -->
+  <rect width="64" height="64" rx="16" fill="#1458DD"/>
+  <path d="M40.5 22.8A13.5 13.5 0 1 0 40.5 41.2" fill="none" stroke="#FFFFFF" stroke-width="8.2" stroke-linecap="round"/>
+  <circle cx="45.5" cy="18.5" r="5.6" fill="#FFB800"/>
+</svg>
