@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cellio — India's Direct Local Electronics Marketplace</title>
   <meta name="description" content="Cellio connects buyers directly with verified local electronics shops across India — starting in Vapi. New & used phones, laptops, tablets, accessories, sell-device bidding, and IVR-protected repairs." />
+  <link rel="icon" type="image/png" href="./assets/cellio-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/cellio-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -153,12 +155,9 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#E2E8F0]">
     <div class="max-w-7xl mx-auto px-3 sm:px-6">
       <div class="h-14 sm:h-16 flex items-center justify-between gap-2 min-w-0">
-        <button id="brandHomeBtn" type="button" class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 min-w-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] rounded-xl">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#0D9488] text-white font-extrabold text-xs sm:text-sm tracking-tight flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">C</div>
-          <div class="leading-tight text-left min-w-0">
-            <div class="text-sm sm:text-lg font-extrabold tracking-tight text-[#0F172A] whitespace-nowrap">Cellio</div>
-            <div class="text-[11px] font-semibold text-[#475569] hidden sm:block">Local Electronics • Vapi Pilot</div>
-          </div>
+        <button id="brandHomeBtn" type="button" class="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E048F] rounded-xl py-1 pr-1" aria-label="Cellio Home">
+          <img src="./assets/cellio-wordmark.png" alt="Cellio" width="374" height="112" class="h-7 sm:h-9 w-auto object-contain shrink-0" />
+          <span class="hidden md:inline-block pl-2.5 border-l border-[#E2E8F0] text-[11px] font-semibold text-[#475569] leading-tight whitespace-nowrap">Local Electronics<br /><span class="text-[#FD5D02] font-bold">Vapi Pilot</span></span>
         </button>
 
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 min-w-0">
@@ -977,7 +976,7 @@
     </section>
 
     <footer class="pt-5 pb-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs text-[#475569]">
-      <div><strong class="text-[#0F172A]">Cellio</strong> — Direct Local Electronics Discovery (Interactive Prototype)</div>
+      <div class="flex items-center gap-2"><img src="./assets/cellio-wordmark.png" alt="Cellio" width="374" height="112" class="h-5 w-auto object-contain" /><span>— Direct Local Electronics Discovery (Interactive Prototype)</span></div>
       <div class="flex flex-wrap items-center gap-3">
         <span>Sample demo data — confirm final price &amp; stock directly with the shop.</span>
         <a href="./merchant-portal.html" class="inline-flex items-center gap-1 min-h-[34px] px-3 py-1 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] font-bold hover:bg-[#DBEAFE]">For Shops &amp; Technicians <span aria-hidden="true">↗</span></a>
