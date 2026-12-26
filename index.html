@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cellio — Local Electronics Marketplace</title>
   <meta name="description" content="Cellio connects people with nearby local electronics shops for new phones, RePick previously owned devices, laptops, tablets, accessories, selling & upgrades, and repairs with private calling." />
+  <meta name="theme-color" content="#1458DD" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./assets/cellio-icon.svg" />
   <link rel="icon" type="image/png" href="./assets/cellio-icon.png" />
   <link rel="apple-touch-icon" href="./assets/cellio-icon.png" />
@@ -90,6 +92,25 @@
       border: 1px solid var(--cellio-blue-soft);
       border-radius: var(--radius-banner);
       color: var(--cellio-ink);
+    }
+    /* Subtle Cellio Signature Visual Motif (gentle rounded C-arc + amber dot watermark) */
+    .cellio-motif-wrap { position: relative; overflow: hidden; }
+    .cellio-motif-wrap::after {
+      content: "";
+      position: absolute;
+      right: -36px;
+      top: -36px;
+      width: 148px;
+      height: 148px;
+      border-radius: 9999px;
+      border: 18px solid rgba(20, 88, 221, 0.06);
+      pointer-events: none;
+    }
+    .cellio-motif-dark::after {
+      border-color: rgba(255, 184, 0, 0.14);
+    }
+    .mobile-bottom-nav {
+      padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
     }
     .product-win {
       background: var(--cellio-surface);
@@ -200,7 +221,7 @@
   </style>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="min-h-screen pb-24">
+<body class="min-h-screen pb-28 lg:pb-12">
   <a href="#mainContent" class="sr-only focus:not-sr-only top-2 left-2 z-50 rounded-xl bg-[#1458DD] text-white text-xs font-bold shadow-lg">Skip to main content</a>
 
   <!-- ===================================================== -->
@@ -258,17 +279,31 @@
     <!-- ===================================================== -->
     <section id="view-all" class="view-panel space-y-8">
 
-      <!-- 2. Prominent Search Bar with Voice Search -->
-      <form id="allHeroSearchForm" class="w-full max-w-3xl mx-auto flex items-center gap-2 bg-white border border-[#E2E8F0] focus-within:border-[#1458DD] rounded-2xl p-1.5 shadow-sm" role="search">
-        <svg class="w-5 h-5 text-[#64748B] ml-2.5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <label for="allHeroSearch" class="sr-only">Search phones, RePick devices, laptops, tablets, or accessories</label>
-        <input id="allHeroSearch" type="search" data-i18n-placeholder="search_ph" placeholder="Search a phone, brand, budget, laptop, or repair..."
-          class="flex-1 w-full min-w-0 h-11 px-2 bg-transparent text-[#172033] text-sm font-medium placeholder:text-[#64748B] focus:outline-none" />
-        <button id="voiceSearchBtn" type="button" aria-label="Search by voice" title="Search by voice" class="min-w-[44px] h-11 rounded-xl bg-[#EFF5FF] hover:bg-[#DCE8FF] text-[#1458DD] flex items-center justify-center cursor-pointer shrink-0">
-          <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
-        </button>
-        <button type="submit" data-i18n="search_btn" class="px-4 sm:px-6 h-11 rounded-xl btn-blue text-xs sm:text-sm font-bold cursor-pointer shrink-0">Search</button>
-      </form>
+      <!-- 2. Prominent Search Bar with Smart Autocomplete & Voice Search -->
+      <div class="w-full max-w-3xl mx-auto space-y-2 relative">
+        <form id="allHeroSearchForm" class="flex items-center gap-2 bg-white border border-[#E2E8F0] focus-within:border-[#1458DD] rounded-2xl p-1.5 shadow-sm" role="search">
+          <svg class="w-5 h-5 text-[#64748B] ml-2.5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <label for="allHeroSearch" class="sr-only">Search phones, RePick devices, laptops, tablets, or accessories</label>
+          <input id="allHeroSearch" type="search" autocomplete="off" data-i18n-placeholder="search_ph" placeholder="Search a phone, brand, budget, laptop, or repair..."
+            aria-autocomplete="list" aria-controls="searchAutocomplete"
+            class="flex-1 w-full min-w-0 h-11 px-2 bg-transparent text-[#172033] text-[15px] font-medium placeholder:text-[#64748B] focus:outline-none" />
+          <button id="voiceSearchBtn" type="button" aria-label="Search by voice" title="Search by voice" class="min-w-[44px] h-11 rounded-xl bg-[#EFF5FF] hover:bg-[#DCE8FF] text-[#1458DD] flex items-center justify-center cursor-pointer shrink-0">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+          </button>
+          <button type="submit" data-i18n="search_btn" class="px-4 sm:px-6 h-11 rounded-xl btn-blue text-xs sm:text-sm font-bold cursor-pointer shrink-0">Search</button>
+        </form>
+        <div id="searchAutocomplete" role="listbox" aria-label="Search suggestions" class="hidden absolute left-0 right-0 top-[62px] z-30 bg-white border border-[#E2E8F0] rounded-2xl shadow-xl p-2 space-y-1 max-h-80 overflow-y-auto"></div>
+        <!-- First-screen clarity strip: immediate orientation without slogans -->
+        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] sm:text-xs font-semibold text-[#475569]">
+          <span data-i18n="hero_pill_1">New &amp; RePick devices</span>
+          <span aria-hidden="true" class="text-[#CBD5E1]">•</span>
+          <span data-i18n="hero_pill_2">Compare by budget</span>
+          <span aria-hidden="true" class="text-[#CBD5E1]">•</span>
+          <span data-i18n="hero_pill_3">Inspect at nearby shops</span>
+          <span aria-hidden="true" class="text-[#CBD5E1]">•</span>
+          <span data-i18n="hero_pill_4">No login needed to browse</span>
+        </div>
+      </div>
       <div id="voiceSearchStatus" role="status" aria-live="polite" class="hidden max-w-3xl mx-auto text-center text-xs font-semibold text-[#103FA3] -mt-5"></div>
 
       <!-- Unified Cross-Category Search Results -->
@@ -405,6 +440,9 @@
           </div>
         </div>
 
+        <!-- Active Filter Chips (Visible & 1-Tap Removable) -->
+        <div id="newActiveFilters" class="hidden flex flex-wrap items-center gap-2 text-xs"></div>
+
         <!-- Results Header -->
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="newCountLabel" role="status" aria-live="polite" class="text-lg font-extrabold text-[#172033]">133 phones</h2>
@@ -484,15 +522,20 @@
               </div>
             </div>
             <button id="detailTopCmpBtn" type="button" class="min-h-[38px] px-4 py-2 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-[#9A3412] text-xs font-extrabold cursor-pointer hover:bg-[#FFEDD5]">+ Compare</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="detailShareBtn" type="button" aria-label="Share this device" class="min-h-[38px] px-3.5 py-2 rounded-xl bg-[#F8FAFD] border border-[#CBD5E1] hover:border-[#1458DD] text-[#172033] text-xs font-bold cursor-pointer">↗ Share</button>
+              <button id="detailWatchBtn" type="button" aria-pressed="false" class="min-h-[38px] px-3.5 py-2 rounded-xl bg-[#F8FAFD] border border-[#CBD5E1] hover:border-[#1458DD] text-[#172033] text-xs font-bold cursor-pointer">🔔 Price Watch</button>
+            </div>
           </div>
 
-          <!-- RePick Device Condition Banner + Fair/Good/Superb Scale (Used phones only) -->
-          <div id="usedConditionBox" class="hidden mx-5 sm:mx-7 mt-4 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-4 text-xs text-[#78350F] space-y-2.5">
+          <!-- RePick Device Condition Banner + 5-Point Separated Checklist -->
+          <div id="usedConditionBox" class="hidden mx-5 sm:mx-7 mt-4 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-4 text-xs text-[#78350F] space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-extrabold text-[#92400E]">RePick Condition (Previously Owned)</div>
+              <div class="font-extrabold text-[#92400E]">RePick Condition (Previously Owned — Demo)</div>
               <div id="usedGradeScale" class="flex items-center gap-1.5 text-[11px] font-bold"></div>
             </div>
             <div id="usedConditionText"></div>
+            <div id="usedInspectionGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1"></div>
           </div>
 
           <!-- 2-COLUMN 91MOBILES SPLIT: LEFT PHOTO + PRICE + MEDIA GRID | RIGHT KEY SPECS -->
@@ -550,6 +593,24 @@
 
               <div id="keySpecsBlocks" class="space-y-5"></div>
 
+              <!-- Upgrade Cost Calculator (Accurate Subtract Estimate) -->
+              <div id="upgradeCalcBox" class="rounded-2xl bg-[#EFF5FF] border border-[#DCE8FF] p-4 space-y-2.5 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-[#103FA3]">Upgrade Cost Calculator</div>
+                  <button type="button" id="ucSellJumpBtn" class="text-[11px] font-bold text-[#1458DD] hover:underline cursor-pointer">Estimate current phone →</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+                  <label class="space-y-1">
+                    <span class="font-semibold text-[#334155]">Your current phone est. value (₹)</span>
+                    <input id="ucTradeInInput" type="number" min="0" max="200000" step="500" value="0" placeholder="e.g. 8500" class="w-full h-10 px-3 rounded-xl bg-white border border-[#CBD5E1] text-sm font-bold tabular-nums text-[#172033]" />
+                  </label>
+                  <div class="rounded-xl bg-white border border-[#DCE8FF] px-3 py-2">
+                    <div class="text-[10px] font-semibold text-[#475569]">Estimated net cost (before final shop check)</div>
+                    <div id="ucNetCostOut" class="text-base font-extrabold tabular-nums text-[#172033]">—</div>
+                  </div>
+                </div>
+              </div>
+
               <!-- Bottom Action Row: Like, Add to Cart, Compare & Specs -->
               <div class="flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-[#EEF2F6]">
                 <div class="flex flex-wrap items-center gap-2">
@@ -557,6 +618,7 @@
                   <button id="detailCartBtn" type="button" class="min-h-[40px] px-4 py-2 rounded-xl bg-[#1458DD] hover:bg-[#103FA3] text-white text-xs font-extrabold cursor-pointer">Add to Cart</button>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
+                  <button id="detailSimilarBtn" type="button" class="min-h-[40px] px-4 py-2 rounded-xl bg-[#EFF5FF] border border-[#DCE8FF] text-[#103FA3] text-xs font-extrabold cursor-pointer hover:bg-[#DCE8FF]">Find Similar</button>
                   <button id="detailCmpBtn" type="button" class="min-h-[40px] px-4 py-2 rounded-xl border-2 border-[#EA580C] text-[#C2410C] text-xs font-extrabold cursor-pointer hover:bg-[#FFF7ED]">Add To Compare</button>
                   <button id="seeFullSpecsBtn" type="button" class="min-h-[40px] px-4 py-2 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] text-xs font-extrabold cursor-pointer hover:bg-[#FFEDD5]">See Full Specs</button>
                 </div>
@@ -673,6 +735,9 @@
           <span id="usedCountLabel" role="status" aria-live="polite" class="text-xs font-bold text-[#475569] whitespace-nowrap"></span>
         </div>
       </div>
+
+      <!-- Active Filter Chips (RePick) -->
+      <div id="usedActiveFilters" class="hidden flex flex-wrap items-center gap-2 text-xs"></div>
 
       <!-- 4-PER-ROW REPICK VIDEO CARDS -->
       <div id="usedReelsSection" class="space-y-3">
@@ -818,9 +883,9 @@
             <label class="block space-y-1.5">
               <span class="font-bold text-[#334155]">Screen &amp; Body Condition</span>
               <select id="sellCondition" class="w-full h-11 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] px-3 text-sm font-semibold cursor-pointer">
-                <option value="flawless" selected>No scratches or dents (Like New)</option>
-                <option value="good">Light micro-marks only (Good)</option>
-                <option value="fair">Visible scratches / minor dent</option>
+                <option value="flawless" selected>Pristine — No visible scratches or dents</option>
+                <option value="good">Excellent — Light micro-marks only</option>
+                <option value="fair">Everyday — Visible scratches / minor dent</option>
                 <option value="damaged">Cracked glass / display issue</option>
               </select>
             </label>
@@ -1071,23 +1136,77 @@
       <div id="repairGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <footer class="pt-6 pb-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-4 text-xs text-[#475569]">
-      <div class="flex items-center gap-2.5">
-        <img src="./assets/cellio-wordmark.png" alt="cellio" width="417" height="112" class="h-6 w-auto object-contain block shrink-0" />
-        <span>Local Electronics Marketplace • Interactive prototype</span>
+    <footer class="pt-8 pb-6 border-t border-[#E2E8F0] cellio-motif-wrap space-y-6 text-xs text-[#475569]">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+        <div class="space-y-2.5">
+          <img src="./assets/cellio-wordmark.png" alt="cellio" width="417" height="112" class="h-7 w-auto object-contain block" />
+          <p class="leading-relaxed" data-i18n="footer_about">Local Electronics Marketplace connecting shoppers and nearby shops in Vapi, Daman, Silvassa &amp; Valsad.</p>
+          <span class="inline-flex px-2.5 py-1 rounded-full bg-[#FFF3D1] border border-[#F3DCA0] text-[10px] font-bold text-[#172033]">Interactive Prototype • Demo Data</span>
+        </div>
+        <div class="space-y-2">
+          <div class="font-extrabold text-[#172033]" data-i18n="footer_cats">Explore</div>
+          <ul class="space-y-1.5">
+            <li><button type="button" data-goto="new" class="hover:text-[#1458DD] cursor-pointer">New Phones</button></li>
+            <li><button type="button" data-goto="used" class="hover:text-[#1458DD] cursor-pointer">RePick Phones</button></li>
+            <li><button type="button" data-goto="sell" class="hover:text-[#1458DD] cursor-pointer">Sell &amp; Upgrade</button></li>
+            <li><button type="button" data-goto="accessories" class="hover:text-[#1458DD] cursor-pointer">Accessories &amp; Audio</button></li>
+            <li><button type="button" data-goto="laptops" class="hover:text-[#1458DD] cursor-pointer">Laptops &amp; Tablets</button></li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <div class="font-extrabold text-[#172033]" data-i18n="footer_trust">Trust &amp; Privacy</div>
+          <ul class="space-y-1.5 leading-relaxed">
+            <li>• Estimated prices — confirm final GST bill at shop</li>
+            <li>• Free to browse — no account required</li>
+            <li>• Reservations stay demo/₹0 in this prototype</li>
+            <li>• Repair calls routed privately (may be recorded)</li>
+          </ul>
+        </div>
+        <div class="space-y-2.5">
+          <div class="font-extrabold text-[#172033]" data-i18n="footer_support">Support &amp; Partners</div>
+          <p class="leading-relaxed">Area coverage around Gunjan, Chala, GIDC, Daman, Silvassa &amp; Valsad.</p>
+          <a href="./merchant-portal.html" class="inline-flex items-center gap-1 min-h-[40px] px-3.5 py-2 rounded-xl bg-[#EFF5FF] border border-[#DCE8FF] text-[#103FA3] font-bold hover:bg-[#DCE8FF]">For Shops &amp; Technicians <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <span>Prices shown are estimates — confirm final price &amp; warranty at the shop.</span>
-        <a href="./merchant-portal.html" class="inline-flex items-center gap-1 min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#EFF5FF] border border-[#DCE8FF] text-[#103FA3] font-bold hover:bg-[#DCE8FF]">For Shops &amp; Technicians <span aria-hidden="true">↗</span></a>
+      <div class="pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-[11px] relative z-10">
+        <span>© 2026 Cellio — Prototype only (no live payments, inventory, or billing).</span>
+        <span>Brand identity: Royal Blue &amp; Golden Amber</span>
       </div>
     </footer>
   </main>
 
+  <!-- MOBILE BOTTOM NAVIGATION (Home, Explore, Saved, Reservations, Profile) -->
+  <nav id="mobileBottomNav" aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#E2E8F0] shadow-[0_-2px_12px_rgba(23,32,51,0.06)] mobile-bottom-nav">
+    <div class="grid grid-cols-5 h-16 max-w-lg mx-auto">
+      <button type="button" data-bnav="all" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-[#1458DD] min-h-[44px] cursor-pointer">
+        <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+        <span data-i18n="bnav_home">Home</span>
+      </button>
+      <button type="button" data-bnav="explore" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[#475569] min-h-[44px] cursor-pointer">
+        <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <span data-i18n="bnav_explore">Explore</span>
+      </button>
+      <button type="button" data-bnav="saved" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[#475569] min-h-[44px] cursor-pointer">
+        <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-8.5C.5 9 2.5 5 6.5 5c2.2 0 3.7 1.3 5.5 3.3C13.8 6.3 15.3 5 17.5 5 21.5 5 23.5 9 21.5 12.5 19 16.5 12 21 12 21z"/></svg>
+        <span data-i18n="bnav_saved">Saved</span>
+      </button>
+      <button type="button" data-bnav="holds" class="relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[#475569] min-h-[44px] cursor-pointer">
+        <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 10h16"/></svg>
+        <span data-i18n="bnav_res">Bookings</span>
+        <span id="bnavBadge" class="hidden absolute top-1.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-[#1458DD] text-white text-[9px] font-bold flex items-center justify-center">0</span>
+      </button>
+      <button type="button" data-bnav="profile" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[#475569] min-h-[44px] cursor-pointer">
+        <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        <span data-i18n="bnav_profile">Profile</span>
+      </button>
+    </div>
+  </nav>
+
   <!-- NON-BLOCKING TOAST NOTIFICATION (Replaces alert()) -->
-  <div id="toastBanner" role="status" aria-live="polite" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 max-w-md w-[90%] px-4 py-2.5 rounded-xl bg-[#172033] text-white text-xs font-semibold text-center shadow-2xl border border-white/15"></div>
+  <div id="toastBanner" role="status" aria-live="polite" class="hidden fixed bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-md w-[90%] px-4 py-2.5 rounded-xl bg-[#172033] text-white text-xs font-semibold text-center shadow-2xl border border-white/15"></div>
 
   <!-- STICKY COMPARE BAR -->
-  <div id="compareBar" role="region" aria-label="Phone comparison tray" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-2xl bg-[#172033] text-white rounded-2xl shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
+  <div id="compareBar" role="region" aria-label="Phone comparison tray" class="hidden fixed bottom-20 lg:bottom-3 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-2xl bg-[#172033] text-white rounded-2xl shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
     <div id="compareBarText" class="text-xs font-semibold truncate"></div>
     <div class="flex items-center gap-2 shrink-0">
       <button id="clearCmpBtn" type="button" class="min-h-[36px] px-3 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Clear</button>
@@ -1125,8 +1244,14 @@
         </div>
       </div>
       <div id="modalDetails" class="space-y-2 text-xs"></div>
-      <div id="modalPolicyNote" class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-3 text-[11px] text-[#78350F] leading-relaxed">
-        <strong>Prototype notice:</strong> No payment is collected here and no real shop has confirmed yet. In the live version, holds require shop confirmation within 15 min and refundable deposits adjust against your final GST bill.
+      <div id="modalPolicyNote" class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-3 text-[11px] text-[#78350F] leading-relaxed space-y-1.5">
+        <div class="font-extrabold text-[#172033]">Reservation Terms (Prototype Preview)</div>
+        <ul class="space-y-0.5">
+          <li>• <strong>Free now:</strong> ₹0 charged, no deposit required in demo.</li>
+          <li>• <strong>Confirmation:</strong> Shop must confirm stock before reservation is finalized.</li>
+          <li>• <strong>Duration &amp; Cancel:</strong> Valid 24 hrs (live) — cancel anytime before handover.</li>
+          <li>• <strong>Inspection:</strong> Inspect the actual device, GST bill &amp; warranty before paying.</li>
+        </ul>
       </div>
       <div id="modalActions" class="flex flex-wrap gap-2"></div>
     </div>
@@ -1291,8 +1416,46 @@
         <h3 id="ordersModalTitle" class="text-base font-extrabold text-[#172033]">My Reservations, Saved &amp; Cart</h3>
         <button id="closeOrdersModal" type="button" class="min-h-[38px] px-3 rounded-lg border border-[#CBD5E1] text-xs font-semibold text-[#334155] hover:border-[#172033] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1458DD]">Close</button>
       </div>
-      <div id="bagTabs" class="grid grid-cols-3 gap-1.5 text-xs"></div>
+      <div id="bagTabs" class="grid grid-cols-4 gap-1.5 text-xs"></div>
       <div id="ordersList" class="space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: MOBILE EXPLORE SHEET -->
+  <div id="exploreSheet" role="dialog" aria-modal="true" aria-labelledby="exploreSheetTitle" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white rounded-t-3xl w-full max-w-lg p-5 space-y-4 shadow-2xl max-h-[82vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="exploreSheetTitle" class="text-base font-extrabold text-[#172033]">Explore Cellio</h3>
+        <button id="closeExploreSheet" type="button" class="min-h-[38px] px-3 rounded-lg border border-[#CBD5E1] text-xs font-bold text-[#334155] cursor-pointer">Close</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <button type="button" data-exp-go="new" class="min-h-[52px] rounded-xl bg-[#EFF5FF] border border-[#DCE8FF] px-3.5 text-left font-bold text-[#103FA3] cursor-pointer">New Phones</button>
+        <button type="button" data-exp-go="used" class="min-h-[52px] rounded-xl bg-[#EFF5FF] border border-[#DCE8FF] px-3.5 text-left font-bold text-[#103FA3] cursor-pointer">RePick</button>
+        <button type="button" data-exp-go="sell" class="min-h-[52px] rounded-xl bg-[#FFF3D1] border border-[#F3DCA0] px-3.5 text-left font-bold text-[#172033] cursor-pointer">Sell &amp; Upgrade</button>
+        <button type="button" data-exp-go="accessories" class="min-h-[52px] rounded-xl bg-[#F8FAFD] border border-[#E2E8F0] px-3.5 text-left font-bold text-[#172033] cursor-pointer">Accessories &amp; Audio</button>
+        <button type="button" data-exp-go="laptops" class="min-h-[52px] rounded-xl bg-[#F8FAFD] border border-[#E2E8F0] px-3.5 text-left font-bold text-[#172033] cursor-pointer">Laptops</button>
+        <button type="button" data-exp-go="tablets" class="min-h-[52px] rounded-xl bg-[#F8FAFD] border border-[#E2E8F0] px-3.5 text-left font-bold text-[#172033] cursor-pointer">Tablets</button>
+        <button type="button" data-exp-go="repair" class="min-h-[52px] rounded-xl bg-[#F8FAFD] border border-[#E2E8F0] px-3.5 text-left font-bold text-[#172033] cursor-pointer">Repair</button>
+        <button type="button" data-exp-go="directory" class="min-h-[52px] rounded-xl bg-[#F8FAFD] border border-[#E2E8F0] px-3.5 text-left font-bold text-[#172033] cursor-pointer">Shops Near You</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MOBILE PROFILE & PREFERENCES SHEET -->
+  <div id="profileSheet" role="dialog" aria-modal="true" aria-labelledby="profileSheetTitle" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white rounded-t-3xl w-full max-w-lg p-5 space-y-4 shadow-2xl max-h-[82vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="profileSheetTitle" class="text-base font-extrabold text-[#172033]">Your Preferences &amp; Support</h3>
+        <button id="closeProfileSheet" type="button" class="min-h-[38px] px-3 rounded-lg border border-[#CBD5E1] text-xs font-bold text-[#334155] cursor-pointer">Close</button>
+      </div>
+      <div class="rounded-2xl bg-[#EFF5FF] border border-[#DCE8FF] p-3.5 text-xs text-[#103FA3]">
+        No login required to browse, compare, or save favourites in this prototype.
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <a href="./merchant-portal.html" class="flex items-center justify-between min-h-[46px] px-4 rounded-xl bg-[#1458DD] text-white font-bold"><span>Merchant &amp; Technician Portal</span><span aria-hidden="true">↗</span></a>
+        <button type="button" id="profSavedBtn" class="w-full flex items-center justify-between min-h-[46px] px-4 rounded-xl bg-[#F8FAFD] border border-[#E2E8F0] text-[#172033] font-bold cursor-pointer"><span>Saved, Price Watch &amp; Cart</span><span aria-hidden="true">→</span></button>
+        <button type="button" id="profShopsBtn" class="w-full flex items-center justify-between min-h-[46px] px-4 rounded-xl bg-[#F8FAFD] border border-[#E2E8F0] text-[#172033] font-bold cursor-pointer"><span>Shops Near You</span><span aria-hidden="true">→</span></button>
+      </div>
     </div>
   </div>
 
@@ -1342,7 +1505,10 @@
           compareIds: state.compareIds,
           orders: state.orders,
           cart: state.cart,
-          likes: state.likes
+          likes: state.likes,
+          priceWatch: state.priceWatch,
+          recentViews: state.recentViews,
+          recentSearches: state.recentSearches
         }));
       } catch (_) {}
     }
@@ -1431,7 +1597,7 @@
       return `<div class="w-full h-full flex flex-col items-center justify-center text-center gap-1.5 select-none">
         <div class="${large ? 'w-16 h-16 text-xl rounded-2xl' : 'w-12 h-12 text-base rounded-xl'} bg-[#EFF5FF] border border-[#DCE8FF] text-[#1458DD] font-extrabold flex items-center justify-center">${esc(monogram(brand))}</div>
         <div class="${large ? 'text-sm' : 'text-xs'} font-extrabold text-[#172033]">${esc(brand)}</div>
-        <div class="text-[10px] font-semibold text-[#64748B]">${esc(label)} • Photo pending</div>
+        <div class="text-[10px] font-semibold text-[#64748B]">${esc(label)} • Official photo not linked yet</div>
       </div>`;
     }
 
@@ -1455,7 +1621,7 @@
         full: { Display: '6.1" Super Retina XDR OLED', Processor: 'Apple A15 Bionic', 'RAM & Storage': '4GB / 128GB', 'Rear Camera': '12MP OIS + 12MP UW', 'Front Camera': '12MP TrueDepth', Battery: '84% health (confirm at pickup)', 'Repair History': 'Confirm at shop', OS: 'iOS 18 ready', Build: 'IP68, Aluminum frame' } },
       { id: 'u11', brand: 'Apple', name: 'Apple iPhone 15', spec: '128GB • Demo Listing • Confirm Bill', storage: '128GB', battery: 'Confirm', bill: 'Confirm bill', repairHist: 'Confirm at shop', price: 42499, mrp: 79900, grade: 'Excellent', isSampleVideo: true, shop: 'Partner #102', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15.jpg', video: './videos/iphone-15-used.mp4', videoDuration: '0:09', cond: 'Previously owned demo video — inspect frame, camera & battery live at the shop.', shops: ['s2'],
         full: { Display: '6.1" Super Retina XDR OLED', Processor: 'Apple A16 Bionic', 'RAM & Storage': '6GB / 128GB', 'Rear Camera': '48MP Main + 12MP Ultrawide', 'Front Camera': '12MP TrueDepth', Battery: 'Confirm exact % at pickup', 'Repair History': 'Confirm at shop', OS: 'iOS 18 ready', Build: 'Dynamic Island, USB-C, IP68' } },
-      { id: 'u7', brand: 'Samsung', name: 'Samsung Galaxy S24 Ultra 5G', spec: '256GB • S-Pen • Demo Video', storage: '256GB', battery: 'Confirm', bill: 'Confirm bill', repairHist: 'Confirm at shop', price: 64900, mrp: 129999, grade: 'Pristine', isSampleVideo: true, shop: 'Partner #103', zone: 'chala', img: 'https://fdn.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-5g.jpg', video: './videos/samsung-s24-ultra-used.mp4', videoDuration: '0:09', cond: 'Previously owned demo video — confirm titanium frame, S-Pen & bill at pickup.', shops: ['s3'],
+      { id: 'u7', brand: 'Samsung', name: 'Samsung Galaxy S24 Ultra 5G', spec: '256GB • S-Pen • Demo Video', storage: '256GB', battery: 'Confirm', bill: 'Confirm bill', repairHist: 'Confirm at shop', price: 64900, mrp: 129999, grade: 'Pristine', isSampleVideo: true, shop: 'Partner #103', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-5g-sm-s928.jpg', video: './videos/samsung-s24-ultra-used.mp4', videoDuration: '0:09', cond: 'Previously owned demo video — confirm titanium frame, S-Pen & bill at pickup.', shops: ['s3'],
         full: { Display: '6.8" QHD+ Dynamic AMOLED 2X, 120Hz', Processor: 'Snapdragon 8 Gen 3 for Galaxy', 'RAM & Storage': '12GB / 256GB', 'Rear Camera': '200MP + 50MP 5x + 10MP 3x + 12MP UW', 'Front Camera': '12MP AF', Battery: '5000 mAh, confirm health', 'Repair History': 'Confirm at shop', OS: 'One UI', Build: 'Titanium frame, Built-in S-Pen, IP68' } },
       { id: 'u9', brand: 'Google', name: 'Google Pixel 8 Pro', spec: '128GB • Camera Flagship • Demo Video', storage: '128GB', battery: 'Confirm', bill: 'Confirm bill', repairHist: 'Confirm at shop', price: 43900, mrp: 105599, grade: 'Excellent', isSampleVideo: true, shop: 'Partner #105', zone: 'gidc', img: 'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg', video: './videos/google-pixel-8-pro-used.mp4', videoDuration: '0:09', cond: 'Previously owned demo video — confirm matte back, camera bar & GST bill at pickup.', shops: ['s5'],
         full: { Display: '6.7" Super Actua LTPO OLED, 120Hz', Processor: 'Google Tensor G3', 'RAM & Storage': '12GB / 128GB', 'Rear Camera': '50MP OIS + 48MP 5x + 48MP UW', 'Front Camera': '10.5MP AF', Battery: '5050 mAh, confirm health', 'Repair History': 'Confirm at shop', OS: 'Android', Build: 'Gorilla Glass Victus 2, IP68' } },
@@ -1542,6 +1708,10 @@
       orders: Array.isArray(saved && saved.orders) ? saved.orders : [],
       cart: Array.isArray(saved && saved.cart) ? saved.cart : [],
       likes: Array.isArray(saved && saved.likes) ? saved.likes : [],
+      priceWatch: Array.isArray(saved && saved.priceWatch) ? saved.priceWatch : [],
+      recentViews: Array.isArray(saved && saved.recentViews) ? saved.recentViews : [],
+      recentSearches: Array.isArray(saved && saved.recentSearches) ? saved.recentSearches : [],
+      lastScrollY: 0,
       bagTab: 'cart',
       timer: null,
       secs: 7199
@@ -2082,11 +2252,22 @@
       syncMegaActive(nav);
       document.title = pageTitles[nav] || pageTitles.all;
       document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('hidden', p.id !== `view-${nav}`));
+      if (nav === 'all') {
+        renderAllHub();
+        applyLang(state.lang || 'en');
+      }
       if (nav === 'new') {
         document.getElementById('newCatalogSection').classList.remove('hidden');
         document.getElementById('detailSection').classList.add('hidden');
       }
       syncUsedAutoplay();
+      document.querySelectorAll('[data-bnav]').forEach(btn => {
+        const active = btn.dataset.bnav === nav;
+        btn.classList.toggle('text-[#1458DD]', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('text-[#475569]', !active);
+        btn.classList.toggle('font-semibold', !active);
+      });
       window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
     }
 
@@ -2159,6 +2340,34 @@
         return (b.price || 0) - (a.price || 0);
       });
       const shown = list.slice(0, state.newLimit);
+      // Render visible, removable Active Filter Chips
+      const nfEl = document.getElementById('newActiveFilters');
+      if (nfEl) {
+        const chips = [];
+        if (state.search.trim()) chips.push(['search', `Search: “${state.search.trim()}”`]);
+        if (state.phoneType !== 'all') chips.push(['phoneType', state.phoneType]);
+        if (state.brand !== 'all') chips.push(['brand', state.brand]);
+        if (state.seg !== 'all') chips.push(['seg', segLabels[state.seg] || state.seg]);
+        if (state.need !== 'all') chips.push(['need', state.need]);
+        if (state.sort !== 'fair') chips.push(['sort', `Sort: ${state.sort}`]);
+        if (!chips.length) { nfEl.classList.add('hidden'); nfEl.innerHTML = ''; }
+        else {
+          nfEl.classList.remove('hidden');
+          nfEl.innerHTML = `<span class="text-[11px] font-bold text-[#475569]">Active filters:</span>`
+            + chips.map(([k, l]) => `<button type="button" data-rm-nf="${esc(k)}" class="inline-flex items-center gap-1 min-h-[30px] px-2.5 rounded-full bg-[#EFF5FF] border border-[#DCE8FF] text-[#103FA3] text-[11px] font-bold cursor-pointer hover:bg-[#DCE8FF]">${esc(l)} <span aria-hidden="true">×</span></button>`).join('')
+            + `<button type="button" id="nfClearAll" class="text-[11px] font-bold text-[#C93636] hover:underline ml-1 cursor-pointer">Clear all</button>`;
+          nfEl.querySelectorAll('[data-rm-nf]').forEach(b => b.addEventListener('click', () => {
+            const k = b.dataset.rmNf;
+            if (k === 'search') { state.search = ''; document.getElementById('newSearch').value = ''; }
+            else if (k === 'sort') { state.sort = 'fair'; document.getElementById('ddSort').value = 'fair'; }
+            else state[k] = 'all';
+            state.newLimit = 24;
+            renderNew();
+          }));
+          const ca = document.getElementById('nfClearAll');
+          if (ca) ca.addEventListener('click', () => document.getElementById('resetNewBtn').click());
+        }
+      }
       document.getElementById('newCountLabel').textContent = `Showing ${shown.length} of ${list.length} phone${list.length === 1 ? '' : 's'}`;
       const grid = document.getElementById('newGrid');
       const moreWrap = document.getElementById('newLoadMoreWrap');
@@ -2201,8 +2410,20 @@
     }
 
     // ==================== FULL PRODUCT DETAIL & SPECS PAGE ====================
+    function recordRecentView(kind, item) {
+      if (!item || !item.id) return;
+      const key = `${kind}:${item.id}`;
+      state.recentViews = [{ key, kind, id: item.id, name: item.name, price: item.price || 0, img: item.img || '', spec: item.spec || item.brand || '' }, ...state.recentViews.filter(x => x.key !== key)].slice(0, 8);
+      saveState();
+    }
+
     function openDetail(kind, id) {
-      if (state.detailSectionOpen !== true) state.prevNav = state.nav;
+      if (state.detailSectionOpen !== true) {
+        state.prevNav = state.nav;
+        state.lastScrollY = window.scrollY || 0;
+      }
+      const foundItem = (kind === 'used' ? usedPhones : newPhones).find(x => x.id === id);
+      if (foundItem) recordRecentView(kind, foundItem);
       state.detailSectionOpen = true;
       state.detailKind = kind;
       state.selectedId = id;
@@ -2373,6 +2594,17 @@
           `<span class="px-2.5 py-0.5 rounded-full border ${g === activeGrade ? 'bg-[#1458DD] text-white border-[#1458DD]' : 'bg-white text-[#92400E] border-[#FCD34D] opacity-70'}">${esc(g === 'Sample' ? 'Sample Demo' : g)}</span>`
         ).join('');
         document.getElementById('usedConditionText').textContent = `${item.cond} Listed by ${item.shop} (${zoneLabels[item.zone]}).`;
+        const inspGrid = document.getElementById('usedInspectionGrid');
+        if (inspGrid) {
+          const checks = [
+            ['Cosmetic', activeGrade === 'Sample' ? 'Demo Unit' : activeGrade],
+            ['Functionality', 'Confirm live at shop'],
+            ['Battery', item.battery && item.battery !== 'Confirm' ? item.battery : 'Check at counter'],
+            ['Repair History', item.repairHist || 'Confirm at shop'],
+            ['Bill & Box', item.bill || 'Confirm at shop']
+          ];
+          inspGrid.innerHTML = checks.map(([lbl, val]) => `<div class="rounded-xl bg-white border border-[#F3DCA0] px-2.5 py-2"><div class="text-[10px] font-bold text-[#64748B] uppercase">${esc(lbl)}</div><div class="text-[11px] font-extrabold text-[#172033] leading-snug mt-0.5">${esc(val)}</div></div>`).join('');
+        }
         const uIdx = usedPhones.findIndex(x => x.id === item.id);
         const dekhoSub = dekhoBtn.querySelector('.text-teal-50');
         if (dekhoSub) dekhoSub.textContent = vidUrl
@@ -2418,6 +2650,53 @@
           cartBtn.textContent = '✓ In Cart';
         };
       }
+
+      // Share, Price Watch, Find Similar & Upgrade Cost Calculator
+      const shareBtn = document.getElementById('detailShareBtn');
+      if (shareBtn) {
+        shareBtn.onclick = async () => {
+          const shareText = `${item.name} (${priceLabel}) on Cellio — inspect locally before buying.`;
+          try {
+            if (navigator.share) await navigator.share({ title: item.name, text: shareText, url: location.href });
+            else if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(`${shareText} ${location.href}`); showToast('Product details copied to clipboard.'); }
+            else showToast(shareText);
+          } catch (_) {}
+        };
+      }
+      const watchBtn = document.getElementById('detailWatchBtn');
+      if (watchBtn) {
+        const refreshWatch = () => {
+          const watching = state.priceWatch.some(w => w.key === detailKey);
+          watchBtn.textContent = watching ? '🔔 Watching' : '🔔 Price Watch';
+          watchBtn.setAttribute('aria-pressed', watching ? 'true' : 'false');
+          watchBtn.className = `min-h-[38px] px-3.5 py-2 rounded-xl border text-xs font-bold cursor-pointer ${watching ? 'bg-[#FFF3D1] border-[#FFB800] text-[#172033]' : 'bg-[#F8FAFD] border-[#CBD5E1] hover:border-[#1458DD] text-[#172033]'}`;
+        };
+        refreshWatch();
+        watchBtn.onclick = () => {
+          if (state.priceWatch.some(w => w.key === detailKey)) {
+            state.priceWatch = state.priceWatch.filter(w => w.key !== detailKey);
+            showToast(`Price watch removed: ${item.name}`);
+          } else {
+            state.priceWatch.unshift(detailPayload);
+            showToast(`Price watch saved locally for ${item.name}`);
+          }
+          saveState(); syncOrdersBadge(); refreshWatch();
+        };
+      }
+      const simBtn = document.getElementById('detailSimilarBtn');
+      if (simBtn) simBtn.onclick = () => setDetailTab('competitors');
+      const ucInput = document.getElementById('ucTradeInInput');
+      const ucOut = document.getElementById('ucNetCostOut');
+      const ucJump = document.getElementById('ucSellJumpBtn');
+      const updateUpgradeCalc = () => {
+        if (!ucOut) return;
+        if (!item.price || item.price <= 0) { ucOut.textContent = 'Confirm price at shop'; return; }
+        const trade = Math.max(0, Number(ucInput?.value) || 0);
+        ucOut.textContent = fmtINR(Math.max(0, item.price - trade));
+      };
+      updateUpgradeCalc();
+      if (ucInput) ucInput.oninput = updateUpgradeCalc;
+      if (ucJump) ucJump.onclick = () => { clearDetailVideo(document.getElementById('detailVid')); state.detailSectionOpen = false; goTo('sell'); };
 
       // Full specifications table
       document.getElementById('fullSpecsTable').innerHTML = Object.entries(itemFull).map(([key, val]) => `
@@ -2978,6 +3257,35 @@
         if (showAcc) usedAccessories.filter(matchExtra).forEach(a => extraCards.push({ kind: 'Accessory', icon: 'audio', id: a.id, name: a.name, spec: a.spec, shop: a.shop, zone: a.zone, price: a.price, img: a.img }));
 
         const totalShown = list.length + extraCards.length;
+        // Render visible, removable Active Filter Chips for RePick
+        const ufEl = document.getElementById('usedActiveFilters');
+        if (ufEl) {
+          const uChips = [];
+          if (state.usedCat !== 'all') uChips.push(['usedCat', `Category: ${state.usedCat}`]);
+          if (state.usedBrand !== 'all') uChips.push(['usedBrand', `Brand: ${state.usedBrand}`]);
+          if (state.usedPrice !== 'all') uChips.push(['usedPrice', `Price: ${state.usedPrice}`]);
+          if (!uChips.length) { ufEl.classList.add('hidden'); ufEl.innerHTML = ''; }
+          else {
+            ufEl.classList.remove('hidden');
+            ufEl.innerHTML = `<span class="text-[11px] font-bold text-[#475569]">Active filters:</span>`
+              + uChips.map(([k, l]) => `<button type="button" data-rm-uf="${esc(k)}" class="inline-flex items-center gap-1 min-h-[30px] px-2.5 rounded-full bg-[#EFF5FF] border border-[#DCE8FF] text-[#103FA3] text-[11px] font-bold cursor-pointer hover:bg-[#DCE8FF]">${esc(l)} <span aria-hidden="true">×</span></button>`).join('')
+              + `<button type="button" id="ufClearAll" class="text-[11px] font-bold text-[#C93636] hover:underline ml-1 cursor-pointer">Clear all</button>`;
+            ufEl.querySelectorAll('[data-rm-uf]').forEach(b => b.addEventListener('click', () => {
+              const k = b.dataset.rmUf;
+              state[k] = 'all';
+              if (k === 'usedBrand') document.getElementById('usedBrandFilter').value = 'all';
+              if (k === 'usedPrice') document.getElementById('usedPriceFilter').value = 'all';
+              renderUsed();
+            }));
+            const uca = document.getElementById('ufClearAll');
+            if (uca) uca.addEventListener('click', () => {
+              state.usedCat = 'all'; state.usedBrand = 'all'; state.usedPrice = 'all';
+              document.getElementById('usedBrandFilter').value = 'all';
+              document.getElementById('usedPriceFilter').value = 'all';
+              renderUsed();
+            });
+          }
+        }
         document.getElementById('usedCountLabel').textContent = `${totalShown} RePick device${totalShown === 1 ? '' : 's'}`;
         const grid = document.getElementById('usedGrid');
         if (!totalShown) {
@@ -3151,12 +3459,86 @@
     function renderLaptops() { renderRichDeviceCatalog(laptops, 'laptopCond', laptopBrand, v => laptopBrand = v, laptopQ, 'laptopTypePills', 'laptopBrandPills', 'laptopCountLabel', 'laptopGrid', 'Laptop', 'laptop'); }
     function renderTablets() { renderRichDeviceCatalog(tablets, 'tabletCond', tabletBrand, v => tabletBrand = v, tabletQ, 'tabletTypePills', 'tabletBrandPills', 'tabletCountLabel', 'tabletGrid', 'Tablet', 'tablet'); }
 
-    // ==================== TAB 0: ALL CATEGORIES HUB + UNIFIED SEARCH ====================
+    // ==================== TAB 0: ALL CATEGORIES HUB + SMART SEARCH ====================
+    const TYPO_MAP = {
+      ipohne: 'iphone', iphne: 'iphone', iphon: 'iphone',
+      samsng: 'samsung', smasung: 'samsung', samung: 'samsung',
+      motrola: 'motorola', motorolla: 'motorola',
+      oneplu: 'oneplus', onepluse: 'oneplus', '1+': 'oneplus',
+      xiomi: 'xiaomi', redm: 'redmi', redmee: 'redmi',
+      iqo: 'iqoo', iq: 'iqoo', realmi: 'realme', relme: 'realme',
+      pixl: 'pixel', macbok: 'macbook', ipd: 'ipad', earbd: 'earbuds'
+    };
+    function normalizeSearchQuery(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return { raw: '', normalized: '', corrected: false };
+      let corrected = false;
+      const parts = s.split(/\s+/).map(tok => {
+        const low = tok.toLowerCase();
+        if (TYPO_MAP[low]) { corrected = true; return TYPO_MAP[low]; }
+        return tok;
+      });
+      return { raw: s, normalized: parts.join(' '), corrected };
+    }
+    function saveRecentSearch(q) {
+      const v = String(q || '').trim();
+      if (v.length < 2) return;
+      state.recentSearches = [v, ...state.recentSearches.filter(x => x.toLowerCase() !== v.toLowerCase())].slice(0, 5);
+      saveState();
+    }
+    function renderSearchAutocomplete(rawQuery) {
+      const ac = document.getElementById('searchAutocomplete');
+      if (!ac) return;
+      const { raw, normalized, corrected } = normalizeSearchQuery(rawQuery);
+      const q = normalized.toLowerCase();
+      if (!q) {
+        if (!state.recentSearches.length) {
+          const quick = ['iPhone 16', 'iQOO 15', 'Samsung S25', 'Under ₹15,000', 'RePick iPhone', 'MacBook'];
+          ac.innerHTML = `<div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Popular Searches</div>`
+            + `<div class="flex flex-wrap gap-1.5 px-2 pb-1.5">`
+            + quick.map(s => `<button type="button" data-ac-pick="${esc(s)}" class="min-h-[32px] px-3 rounded-full bg-[#F8FAFD] border border-[#E2E8F0] hover:border-[#1458DD] text-xs font-semibold text-[#172033] cursor-pointer">${esc(s)}</button>`).join('')
+            + `</div>`;
+        } else {
+          ac.innerHTML = `<div class="flex items-center justify-between px-3 py-1.5"><span class="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Recent Searches</span><button type="button" id="acClearRecent" class="text-[10px] font-bold text-[#1458DD] cursor-pointer">Clear</button></div>`
+            + state.recentSearches.map(s => `<button type="button" data-ac-pick="${esc(s)}" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#EFF5FF] text-xs font-semibold text-[#172033] flex items-center gap-2 cursor-pointer"><span aria-hidden="true" class="text-[#64748B]">↺</span><span>${esc(s)}</span></button>`).join('');
+        }
+        ac.classList.remove('hidden');
+        const clr = document.getElementById('acClearRecent');
+        if (clr) clr.onclick = () => { state.recentSearches = []; saveState(); ac.classList.add('hidden'); };
+        ac.querySelectorAll('[data-ac-pick]').forEach(b => b.addEventListener('click', () => {
+          document.getElementById('allHeroSearch').value = b.dataset.acPick;
+          ac.classList.add('hidden');
+          renderAllSearchResults(b.dataset.acPick);
+        }));
+        return;
+      }
+      const brandHits = allBrands.filter(b => b.toLowerCase().includes(q)).slice(0, 3);
+      const modelHits = newPhones.filter(p => (p.name + ' ' + p.brand).toLowerCase().includes(q)).slice(0, 5);
+      const usedHits = usedPhones.filter(u => u.name.toLowerCase().includes(q)).slice(0, 2);
+      if (!brandHits.length && !modelHits.length && !usedHits.length) {
+        ac.innerHTML = `<div class="px-3 py-2.5 text-xs text-[#475569]">No quick matches for “${esc(raw)}”. Press Enter to search all categories or request it.</div>`;
+        ac.classList.remove('hidden');
+        return;
+      }
+      ac.innerHTML = (corrected ? `<div class="px-3 py-1.5 text-[11px] font-semibold text-[#103FA3] bg-[#EFF5FF] rounded-lg">Showing matches for <strong>${esc(normalized)}</strong></div>` : '')
+        + brandHits.map(b => `<button type="button" data-ac-brand="${esc(b)}" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#EFF5FF] text-xs font-bold text-[#103FA3] flex items-center justify-between cursor-pointer"><span>Brand: ${esc(b)}</span><span class="text-[10px] text-[#475569]">View all →</span></button>`).join('')
+        + modelHits.map(p => `<button type="button" data-ac-new="${esc(p.id)}" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#F8FAFD] text-xs font-semibold text-[#172033] flex items-center justify-between gap-2 cursor-pointer"><span class="truncate">${esc(p.name)}</span><span class="text-[11px] font-bold text-[#475569] shrink-0">${esc(fmtPrice(p))}</span></button>`).join('')
+        + usedHits.map(u => `<button type="button" data-ac-used="${esc(u.id)}" class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#EFF5FF] text-xs font-semibold text-[#172033] flex items-center justify-between gap-2 cursor-pointer"><span class="truncate">${esc(u.name)} <span class="text-[10px] text-[#103FA3] font-bold">(RePick)</span></span><span class="text-[11px] font-bold text-[#103FA3] shrink-0">${esc(fmtINR(u.price))}</span></button>`).join('');
+      ac.classList.remove('hidden');
+      ac.querySelectorAll('[data-ac-brand]').forEach(b => b.addEventListener('click', () => { ac.classList.add('hidden'); runMegaAction({ go: 'new', brand: b.dataset.acBrand }); }));
+      ac.querySelectorAll('[data-ac-new]').forEach(b => b.addEventListener('click', () => { ac.classList.add('hidden'); openDetail('new', b.dataset.acNew); }));
+      ac.querySelectorAll('[data-ac-used]').forEach(b => b.addEventListener('click', () => { ac.classList.add('hidden'); openDetail('used', b.dataset.acUsed); }));
+    }
+
     function renderAllSearchResults(rawQuery) {
       const box = document.getElementById('allSearchResults');
+      const ac = document.getElementById('searchAutocomplete');
+      if (ac) ac.classList.add('hidden');
       if (!box) return;
-      const q = String(rawQuery || '').trim().toLowerCase();
+      const { raw, normalized, corrected } = normalizeSearchQuery(rawQuery);
+      const q = normalized.toLowerCase();
       if (!q) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      saveRecentSearch(raw);
       const nHits = newPhones.filter(p => (p.name + ' ' + p.brand + ' ' + p.spec + ' ' + p.type).toLowerCase().includes(q)).slice(0, 6);
       const uHits = usedPhones.filter(u => (u.name + ' ' + u.brand + ' ' + u.spec + ' ' + u.shop).toLowerCase().includes(q)).slice(0, 4);
       const aHits = accessories.filter(a => (a.name + ' ' + a.cat + ' ' + a.desc).toLowerCase().includes(q)).slice(0, 4);
@@ -3167,7 +3549,7 @@
 
       box.classList.remove('hidden');
       const header = `<div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#E2E8F0]">
-        <div class="text-sm font-extrabold text-[#172033]">Search results for “${esc(rawQuery.trim())}” (${total ? total + ' top matches' : '0 matches'})</div>
+        <div class="text-sm font-extrabold text-[#172033]">Search results for “${esc(corrected ? normalized : raw)}” (${total ? total + ' top matches' : '0 matches'})${corrected ? ` <span class="text-xs font-semibold text-[#103FA3]">(auto-corrected from “${esc(raw)}”)</span>` : ''}</div>
         <button id="clearHomeSearchBtn" type="button" class="min-h-[34px] px-3 rounded-lg bg-[#F1F5F9] hover:bg-[#E2E8F0] text-xs font-bold text-[#172033] cursor-pointer">Clear search</button>
       </div>`;
       if (!total) {
@@ -3353,7 +3735,7 @@
 
         <!-- 8. Relevant Local Sponsored Merchant Banner (Image-led Festive Exchange Poster!) -->
         ${(() => {
-          const midAd = window.CELLIO_ADS ? (window.CELLIO_ADS.getActiveCampaigns({ placement: 'mid', area: state.zone })[0] || window.CELLIO_ADS.getActiveCampaigns({ placement: 'mid' })[0]) : null;
+          const midAd = window.CELLIO_ADS ? ((window.CELLIO_ADS.selectFairCampaigns ? window.CELLIO_ADS.selectFairCampaigns({ placement: 'mid', area: state.zone }, 1, 1)[0] : null) || window.CELLIO_ADS.getActiveCampaigns({ placement: 'mid' })[0]) : null;
           return midAd ? `<section>${renderAdBannerCard(midAd, true)}</section>` : '';
         })()}
 
@@ -3444,7 +3826,30 @@
             <div class="text-xs text-[#475569]">Explore areas around Vapi, Daman, Silvassa &amp; Valsad. Exact shop contact details unlock only after you send a reservation.</div>
           </div>
           <button data-hub-go="directory" type="button" class="min-h-[44px] px-5 rounded-xl bg-[#EFF5FF] border border-[#DCE8FF] hover:border-[#1458DD] text-[#103FA3] text-xs font-bold cursor-pointer shrink-0">Explore Areas</button>
-        </section>`;
+        </section>
+
+        <!-- 15. Recently Viewed (Persisted Locally) -->
+        ${state.recentViews.length ? `<section class="space-y-3">
+          <div class="flex items-baseline justify-between gap-2">
+            <h2 data-i18n="sec_recent" class="text-base sm:text-lg font-extrabold text-[#172033]">Recently Viewed</h2>
+            <button id="clearRecentViewsBtn" type="button" class="text-xs font-bold text-[#64748B] hover:text-[#1458DD] cursor-pointer">Clear history</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${state.recentViews.slice(0, 4).map(rv => `<button type="button" data-rv-kind="${esc(rv.kind)}" data-rv-id="${esc(rv.id)}" class="product-win p-3 text-left flex items-center gap-3 cursor-pointer hover:border-[#1458DD]">
+              <div class="w-12 h-14 rounded-lg bg-[#F8FAFD] border border-[#E2E8F0] p-1 flex items-center justify-center shrink-0">
+                ${rv.img ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(safeUrl(rv.img))}" alt="${esc(rv.name)}" class="max-h-full max-w-full object-contain" />` : `<span class="text-[10px] font-bold text-[#1458DD]">${esc(monogram(rv.name))}</span>`}
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[#172033] truncate">${esc(rv.name)}</div>
+                <div class="text-[11px] font-extrabold text-[#1458DD] tabular-nums">${rv.price > 0 ? fmtINR(rv.price) : 'Quote'}</div>
+              </div>
+            </button>`).join('')}
+          </div>
+        </section>` : ''}`;
+
+      const rvClr = document.getElementById('clearRecentViewsBtn');
+      if (rvClr) rvClr.addEventListener('click', () => { state.recentViews = []; saveState(); renderAllHub(); });
+      document.querySelectorAll('[data-rv-id]').forEach(b => b.addEventListener('click', () => openDetail(b.dataset.rvKind, b.dataset.rvId)));
 
       document.querySelectorAll('[data-hub-brand]').forEach(btn => btn.addEventListener('click', () => runMegaAction({ go: 'new', brand: btn.dataset.hubBrand })));
       wireAdClicks(document.getElementById('allSectionsWrap'));
@@ -3633,9 +4038,9 @@
       const allBidsBonus = window.__bidBonus || 0;
       const safeCap = n => Math.min(Math.round(v.newPrice * 0.96), Math.max(v.baseBid, Math.round(n / 100) * 100));
       const bids = [
-        { shop: 'Gunjan Mobile Zone', amt: safeCap(v.rangeHigh - 200 + allBidsBonus), badge: 'Top Verified Bid', safe: true, note: 'Promoted Bidder • Gunjan belt • Reliability 97% • No phone shown' },
-        { shop: 'Chala Tech Point', amt: safeCap(v.fairValue + Math.round(allBidsBonus * 0.5)), badge: 'Verified Shop', safe: true, note: 'Promoted Bidder • Chala belt • Reliability 95% • No phone shown' },
-        { shop: 'GIDC Telecom Hub', amt: safeCap(v.baseBid + 200), safe: true, note: 'Promoted Bidder • GIDC belt • Reliability 93% • No phone shown' },
+        { shop: 'Gunjan Mobile Zone', amt: safeCap(v.rangeHigh - 200 + allBidsBonus), badge: 'Top Offer (Demo)', safe: true, note: 'Demo Partner Bidder • Gunjan belt • No phone shown' },
+        { shop: 'Chala Tech Point', amt: safeCap(v.fairValue + Math.round(allBidsBonus * 0.5)), badge: 'Partner Bidder (Demo)', safe: true, note: 'Demo Partner Bidder • Chala belt • No phone shown' },
+        { shop: 'GIDC Telecom Hub', amt: safeCap(v.baseBid + 200), safe: true, note: 'Demo Partner Bidder • GIDC belt • No phone shown' },
         { shop: 'Vapi Quick Buyer', amt: safeCap(v.rangeHigh + 500), safe: false, note: 'Unrated bidder • Caution: check final counter quote carefully' }
       ].sort((a, b) => (b.safe ? 1 : 0) - (a.safe ? 1 : 0) || b.amt - a.amt);
 
@@ -3661,7 +4066,7 @@
           <span class="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#16865B] text-[11px] font-bold">Names Shown for Promotion • Zero Phone Numbers</span>
         </div>
         <div class="space-y-2.5">${bids.map(b => `
-          <div class="bg-white rounded-2xl p-4 flex items-center justify-between gap-3 ${b.badge === 'Top Verified Bid' ? 'border-2 border-[#1458DD] shadow-sm' : b.safe ? 'border border-[#E2E8F0]' : 'border border-[#FDE68A] bg-[#FFFBEB]'}">
+          <div class="bg-white rounded-2xl p-4 flex items-center justify-between gap-3 ${b.badge === 'Top Offer (Demo)' ? 'border-2 border-[#1458DD] shadow-sm' : b.safe ? 'border border-[#E2E8F0]' : 'border border-[#FDE68A] bg-[#FFFBEB]'}">
             <div class="space-y-1 min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-sm font-extrabold text-[#172033]">${esc(b.shop)}</span>
@@ -3739,7 +4144,7 @@
       document.querySelectorAll('[data-rb]').forEach(b => b.addEventListener('click', () => { repairBelt = b.dataset.rb; renderRepair(); }));
 
       const list = all.filter(s => repairBelt === 'all' || shopBelt(s.city) === repairBelt);
-      document.getElementById('repairCountLabel').textContent = `${list.length} verified technician slot${list.length === 1 ? '' : 's'}`;
+      document.getElementById('repairCountLabel').textContent = `${list.length} listed technician slot${list.length === 1 ? '' : 's'} (demo)`;
       const grid = document.getElementById('repairGrid');
       if (!list.length) {
         grid.innerHTML = `<div class="md:col-span-2 lg:col-span-3 bg-white border border-[#E2E8F0] rounded-2xl p-8 text-center text-xs text-[#475569]">No technicians available in this radius yet.</div>`;
@@ -3756,12 +4161,12 @@
                   <span class="px-2 py-0.5 rounded bg-[#1458DD] text-white text-[10px] font-bold">${esc(s.city)} Belt</span>
                   <span class="px-2 py-0.5 rounded bg-[#EFF5FF] text-[#1458DD] text-[10px] font-bold">Private Calling</span>
                 </div>
-                <h3 class="text-sm font-extrabold text-[#172033] leading-snug">Certified Technician ${esc(techCode)}</h3>
+                <h3 class="text-sm font-extrabold text-[#172033] leading-snug">Listed Repair Technician ${esc(techCode)}</h3>
               </div>
               <div class="w-9 h-9 rounded-xl bg-[#EFF5FF] text-[#1458DD] flex items-center justify-center shrink-0">${catSvg('repair', 'w-4 h-4')}</div>
             </div>
             <div class="text-xs text-[#475569]">Approx. radius: <strong>${radiusKm}</strong> • Screen, Battery, Charging &amp; Diagnostics</div>
-            <div class="text-[11px] font-semibold text-[#92400E] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-2.5 py-1.5">Phone &amp; Map locked until request is raised</div>
+            <div class="text-[11px] font-semibold text-[#92400E] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-2.5 py-1.5">Phone &amp; Map locked • Confirm inspection fee &amp; warranty before repair</div>
           </div>
           <div class="pt-2.5 mt-auto border-t border-[#F1F5F9]">
             <button type="button" data-open-repair="${idx}" class="w-full min-h-[38px] rounded-xl bg-[#1458DD] hover:bg-[#103FA3] text-white text-xs font-extrabold cursor-pointer">Request Service (Unlock IVR &amp; Map)</button>
@@ -3772,7 +4177,7 @@
         const s = list[Number(btn.dataset.openRepair)];
         const techCode = `TECH-${String(201 + Number(btn.dataset.openRepair))}`;
         activeRepairShop = { s, techCode };
-        document.getElementById('repairModalTitle').textContent = `Certified Technician ${techCode}`;
+        document.getElementById('repairModalTitle').textContent = `Listed Repair Technician ${techCode}`;
         document.getElementById('repairModalArea').textContent = `${s.city} Belt (Approx. location locked)`;
         document.getElementById('repairReqForm').classList.remove('hidden');
         document.getElementById('repairUnlockBox').classList.add('hidden');
@@ -3915,8 +4320,13 @@
       }
     }
     function syncOrdersBadge() {
-      const total = state.cart.length + state.likes.length + state.orders.length;
+      const total = state.cart.length + state.likes.length + state.priceWatch.length + state.orders.length;
       document.getElementById('ordersCount').textContent = total;
+      const bb = document.getElementById('bnavBadge');
+      if (bb) {
+        bb.textContent = state.orders.length;
+        bb.classList.toggle('hidden', state.orders.length === 0);
+      }
     }
 
     modalCloseCallbacks.passModal = () => {
@@ -3976,7 +4386,8 @@
         const tabs = [
           ['cart', `Cart (${state.cart.length})`],
           ['likes', `Liked (${state.likes.length})`],
-          ['holds', `Reservations (${state.orders.length})`]
+          ['watch', `Watch (${state.priceWatch.length})`],
+          ['holds', `Holds (${state.orders.length})`]
         ];
         tabsEl.innerHTML = tabs.map(([k, lbl]) =>
           `<button type="button" data-bag-tab="${k}" aria-pressed="${state.bagTab === k}" class="min-h-[36px] rounded-xl border font-bold cursor-pointer ${state.bagTab === k ? 'bg-[#1458DD] text-white border-[#1458DD]' : 'bg-[#F8FAFC] text-[#334155] border-[#CBD5E1] hover:border-[#1458DD]'}">${esc(lbl)}</button>`
@@ -4034,6 +4445,29 @@
         }));
         return;
       }
+      if (state.bagTab === 'watch') {
+        if (!state.priceWatch.length) { box.innerHTML = `<div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 text-center text-[#475569]">No price watches yet. Open any product and tap <strong>🔔 Price Watch</strong> to track it here.</div>`; return; }
+        box.innerHTML = state.priceWatch.map(w => `<div class="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-3.5 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-[#172033]">${esc(w.name)}</div>
+            <div class="font-extrabold tabular-nums text-[#172033] shrink-0">${w.price > 0 ? fmtINR(w.price) : 'Quote'}</div>
+          </div>
+          <div class="text-[11px] text-[#78350F]">Watching locally (live alerts require backend sync)</div>
+          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-[#F3DCA0]">
+            <button type="button" data-watch-cart="${esc(w.key)}" class="min-h-[32px] px-3 rounded-lg bg-[#1458DD] text-white text-[11px] font-bold cursor-pointer">Add to Cart</button>
+            <button type="button" data-del-watch="${esc(w.key)}" class="min-h-[32px] px-2.5 rounded-lg bg-white border border-[#CBD5E1] text-[11px] font-bold cursor-pointer">Remove</button>
+          </div>
+        </div>`).join('');
+        box.querySelectorAll('[data-del-watch]').forEach(btn => btn.addEventListener('click', () => {
+          state.priceWatch = state.priceWatch.filter(x => x.key !== btn.dataset.delWatch);
+          saveState(); syncOrdersBadge(); renderOrdersList();
+        }));
+        box.querySelectorAll('[data-watch-cart]').forEach(btn => btn.addEventListener('click', () => {
+          const w = state.priceWatch.find(x => x.key === btn.dataset.watchCart);
+          if (w) { addToCartItem(w); renderOrdersList(); }
+        }));
+        return;
+      }
       if (!state.orders.length) {
         box.innerHTML = `<div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 text-center text-[#475569]">No saved holds, offers, or requests yet. Try reserving a phone or saving a model request!</div>`;
         return;
@@ -4068,9 +4502,19 @@
       e.preventDefault();
       renderAllSearchResults(document.getElementById('allHeroSearch').value);
     });
-    document.getElementById('allHeroSearch').addEventListener('input', debounce(e => {
+    const hsInput = document.getElementById('allHeroSearch');
+    hsInput.addEventListener('focus', () => renderSearchAutocomplete(hsInput.value));
+    hsInput.addEventListener('input', debounce(e => {
+      renderSearchAutocomplete(e.target.value);
       if (!e.target.value.trim()) renderAllSearchResults('');
     }, 150));
+    hsInput.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { const ac = document.getElementById('searchAutocomplete'); if (ac) ac.classList.add('hidden'); }
+    });
+    document.addEventListener('click', e => {
+      const ac = document.getElementById('searchAutocomplete');
+      if (ac && !ac.classList.contains('hidden') && !e.target.closest('#allHeroSearchForm') && !e.target.closest('#searchAutocomplete')) ac.classList.add('hidden');
+    });
     document.getElementById('toggleAutoplayBtn').addEventListener('click', () => {
       state.autoplayPaused = !state.autoplayPaused;
       syncUsedAutoplay();
@@ -4121,7 +4565,9 @@
       clearDetailVideo(document.getElementById('detailVid'));
       state.detailSectionOpen = false;
       const ret = state.prevNav || (state.detailKind === 'used' ? 'used' : 'new');
+      const restoreY = state.lastScrollY || 0;
       goTo(ret);
+      setTimeout(() => window.scrollTo({ top: restoreY, behavior: 'auto' }), 30);
     });
     document.getElementById('scrollToShopsBtn').addEventListener('click', () => setDetailTab('prices'));
     document.getElementById('seeFullSpecsBtn').addEventListener('click', () => setDetailTab('specs'));
@@ -4353,7 +4799,7 @@
         return;
       }
       if (raw.length === 15) {
-        st.textContent = '15-digit IMEI format verified (demo — hidden from bidders).';
+        st.textContent = '15-digit IMEI format valid (demo — hidden from bidders). Note: format check alone does NOT prove ownership.';
         st.className = 'text-[11px] font-semibold text-[#16865B]';
       }
       setSellStep(3, true);
@@ -4569,6 +5015,11 @@
         sec_laptops: 'Laptops & Tablets',
         sec_repair: 'Phone Repair Services',
         sec_shops: 'Shops Near You',
+        sec_recent: 'Recently Viewed',
+        hero_pill_1: 'New & RePick devices', hero_pill_2: 'Compare by budget', hero_pill_3: 'Inspect at nearby shops', hero_pill_4: 'No login needed to browse',
+        bnav_home: 'Home', bnav_explore: 'Explore', bnav_saved: 'Saved', bnav_res: 'Bookings', bnav_profile: 'Profile',
+        footer_about: 'Local Electronics Marketplace connecting shoppers and nearby shops in Vapi, Daman, Silvassa & Valsad.',
+        footer_cats: 'Explore', footer_trust: 'Trust & Privacy', footer_support: 'Support & Partners',
         cat_new: 'New Phones', cat_repick: 'RePick Phones', cat_sell: 'Sell & Upgrade',
         cat_acc: 'Accessories', cat_audio: 'Audio', cat_laptop: 'Laptops', cat_tablet: 'Tablets', cat_repair: 'Repair'
       },
@@ -4590,6 +5041,11 @@
         sec_laptops: 'लैपटॉप और टैबलेट',
         sec_repair: 'फोन रिपेयर सेवाएँ',
         sec_shops: 'आपके पास की दुकानें',
+        sec_recent: 'हाल ही में देखे गए',
+        hero_pill_1: 'नए व RePick फोन', hero_pill_2: 'बजट से तुलना करें', hero_pill_3: 'दुकान पर जांचें', hero_pill_4: 'बिना लॉगिन ब्राउज़ करें',
+        bnav_home: 'होम', bnav_explore: 'खोजें', bnav_saved: 'सेव्ड', bnav_res: 'बुकिंग', bnav_profile: 'प्रोफ़ाइल',
+        footer_about: 'लोकल इलेक्ट्रॉनिक्स मार्केटप्लेस — वापी, दमन, सिलवासा और वलसाड की दुकानों से जुड़ें।',
+        footer_cats: 'श्रेणियाँ', footer_trust: 'भरोसा व गोपनीयता', footer_support: 'सपोर्ट व पार्टनर',
         cat_new: 'नए फोन', cat_repick: 'RePick फोन', cat_sell: 'बेचें व अपग्रेड',
         cat_acc: 'एक्सेसरीज़', cat_audio: 'ऑडियो', cat_laptop: 'लैपटॉप', cat_tablet: 'टैबलेट', cat_repair: 'रिपेयर'
       },
@@ -4611,6 +5067,11 @@
         sec_laptops: 'લેપટોપ અને ટેબ્લેટ',
         sec_repair: 'ફોન રિપેર સેવાઓ',
         sec_shops: 'તમારી નજીકની દુકાનો',
+        sec_recent: 'તાજેતરમાં જોયેલા',
+        hero_pill_1: 'નવા અને RePick ફોન', hero_pill_2: 'બજેટ મુજબ સરખાવો', hero_pill_3: 'દુકાને ચકાસો', hero_pill_4: 'લોગિન વગર બ્રાઉઝ કરો',
+        bnav_home: 'હોમ', bnav_explore: 'શોધો', bnav_saved: 'સેવ્ડ', bnav_res: 'બુકિંગ', bnav_profile: 'પ્રોફાઇલ',
+        footer_about: 'લોકલ ઇલેક્ટ્રોનિક્સ માર્કેટપ્લેસ — વાપી, દમણ, સિલવાસા અને વલસાડની દુકાનો સાથે જોડાઓ.',
+        footer_cats: 'કેટેગરી', footer_trust: 'વિશ્વાસ અને ગોપનીયતા', footer_support: 'સપોર્ટ અને પાર્ટનર',
         cat_new: 'નવા ફોન', cat_repick: 'RePick ફોન', cat_sell: 'વેચો અને અપગ્રેડ',
         cat_acc: 'એક્સેસરીઝ', cat_audio: 'ઓડિયો', cat_laptop: 'લેપટોપ', cat_tablet: 'ટેબ્લેટ', cat_repair: 'રિપેર'
       }
@@ -4696,20 +5157,24 @@
         ? 'bg-[#15243B] hover:bg-[#1E3352] text-white'
         : 'bg-white hover:bg-[#EFF5FF] text-[#103FA3]';
       const areaLbl = (window.CELLIO_ADS.AREAS.find(a => a.id === c.area) || { label: 'Local' }).label;
-      return `<div class="${themeCls} rounded-[18px] ${compact ? 'p-4 sm:p-5' : 'px-5 pt-6 pb-12 sm:px-16 sm:pt-8 sm:pb-12'} grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-        <div class="md:col-span-7 space-y-2.5">
+      const badgeTxt = c.isOrganic ? 'Cellio Guide' : 'Sponsored';
+      const desktopImg = c.img || '';
+      const mobileImg = c.mobileImg || c.img || '';
+      return `<div class="${themeCls} cellio-motif-wrap ${isLight ? '' : 'cellio-motif-dark'} rounded-[18px] ${compact ? 'p-4 sm:p-5' : 'px-5 pt-6 pb-12 sm:px-16 sm:pt-8 sm:pb-12'} grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <div class="md:col-span-7 space-y-2.5 relative z-10">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${pillCls}">Sponsored</span>
-            <span class="text-xs font-semibold ${shopCls}">${esc(c.shop)} • ${esc(areaLbl)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${pillCls}">${badgeTxt}</span>
+            <span class="text-xs font-semibold ${shopCls}">${esc(c.shop)}${c.isOrganic ? '' : ' • ' + esc(areaLbl)}</span>
           </div>
           <div class="${compact ? 'text-lg sm:text-xl' : 'text-2xl sm:text-3xl'} font-extrabold leading-tight tracking-tight">${esc(c.title)}</div>
           <p class="text-xs sm:text-sm ${subCls} max-w-xl leading-relaxed">${esc(c.sub)}</p>
-          <div class="pt-1">
+          <div class="pt-1 flex items-center justify-between gap-3">
             <button type="button" data-ad-cta="${esc(c.id)}" data-ad-target="${esc(c.targetTab || 'new')}" class="min-h-[42px] px-5 rounded-xl ${ctaCls} text-xs sm:text-sm font-extrabold cursor-pointer">${esc(c.cta || 'View Offers')}</button>
+            ${mobileImg ? `<div class="md:hidden w-14 h-16 rounded-xl bg-white p-1 shadow shrink-0 flex items-center justify-center"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(safeUrl(mobileImg))}" alt="" class="max-h-full max-w-full object-contain" /></div>` : ''}
           </div>
         </div>
-        <div class="hidden md:flex md:col-span-5 items-center justify-center gap-3">
-          ${c.img ? `<div class="bg-white rounded-2xl p-2.5 shadow-md ${c.img2 ? 'w-32 h-36 -rotate-3' : 'w-40 h-44'} flex items-center justify-center"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(safeUrl(c.img))}" alt="${esc(c.title)}" class="max-h-full max-w-full object-contain" /></div>` : ''}
+        <div class="hidden md:flex md:col-span-5 items-center justify-center gap-3 relative z-10">
+          ${desktopImg ? `<div class="bg-white rounded-2xl p-2.5 shadow-md ${c.img2 ? 'w-32 h-36 -rotate-3' : 'w-40 h-44'} flex items-center justify-center"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(safeUrl(desktopImg))}" alt="${esc(c.title)}" class="max-h-full max-w-full object-contain" /></div>` : ''}
           ${c.img2 ? `<div class="bg-white rounded-2xl p-2.5 shadow-md w-32 h-36 rotate-3 translate-y-2 flex items-center justify-center"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(safeUrl(c.img2))}" alt="" class="max-h-full max-w-full object-contain" /></div>` : ''}
         </div>
       </div>`;
@@ -4748,8 +5213,13 @@
       const dots = document.getElementById('heroCarouselDots');
       const compactBox = document.getElementById('heroCompactPromos');
       if (!track || !window.CELLIO_ADS) return;
-      const slides = window.CELLIO_ADS.getActiveCampaigns({ placement: 'hero', area: state.zone });
-      const activeSlides = slides.length ? slides : window.CELLIO_ADS.getActiveCampaigns({ placement: 'hero' }).slice(0, 3);
+      const fairHero = window.CELLIO_ADS.selectFairCampaigns
+        ? window.CELLIO_ADS.selectFairCampaigns({ placement: 'hero', area: state.zone }, 4, 1)
+        : window.CELLIO_ADS.getActiveCampaigns({ placement: 'hero', area: state.zone }).slice(0, 4);
+      const paidSlides = fairHero.length ? fairHero : (window.CELLIO_ADS.selectFairCampaigns ? window.CELLIO_ADS.selectFairCampaigns({ placement: 'hero' }, 4, 1) : []);
+      // Optional Cellio-owned discovery slide alongside paid inventory (never replaces paid slots!)
+      const guideSlide = window.CELLIO_ADS.getOrganicFallback ? window.CELLIO_ADS.getOrganicFallback('hero') : null;
+      const activeSlides = guideSlide ? [...paidSlides, guideSlide] : paidSlides;
       heroSlidesCount = activeSlides.length;
       track.innerHTML = activeSlides.map(c => `<div class="w-full shrink-0">${renderAdBannerCard(c, false).replace('rounded-[18px]', 'rounded-none')}</div>`).join('');
       if (dots) {
@@ -4800,8 +5270,11 @@
       slots.forEach(([slotId, cat]) => {
         const el = document.getElementById(slotId);
         if (!el || !window.CELLIO_ADS) return;
-        const matches = window.CELLIO_ADS.getActiveCampaigns({ category: cat, area: state.zone });
-        const best = matches.find(c => c.placement === 'cat' || c.placement === 'mid') || matches[0];
+        const matches = window.CELLIO_ADS.selectFairCampaigns
+          ? window.CELLIO_ADS.selectFairCampaigns({ category: cat, area: state.zone }, 3, 1)
+          : window.CELLIO_ADS.getActiveCampaigns({ category: cat, area: state.zone });
+        const best = matches.find(c => c.placement === 'cat' || c.placement === 'mid') || matches[0]
+          || (window.CELLIO_ADS.ORGANIC_FALLBACKS && window.CELLIO_ADS.ORGANIC_FALLBACKS[cat]) || null;
         if (!best) { el.innerHTML = ''; return; }
         el.innerHTML = renderAdBannerCard(best, true);
         wireAdClicks(el);
@@ -4826,6 +5299,21 @@
     }
     const zoneEl = document.getElementById('zoneSelect');
     if (zoneEl) zoneEl.addEventListener('change', () => renderAllAds());
+
+    // Mobile Bottom Navigation & Explore/Profile Sheets
+    document.querySelectorAll('[data-bnav]').forEach(btn => btn.addEventListener('click', () => {
+      const k = btn.dataset.bnav;
+      if (k === 'all') goTo('all');
+      else if (k === 'explore') openModal('exploreSheet', btn);
+      else if (k === 'saved') { state.bagTab = 'likes'; renderOrdersList(); openModal('ordersModal', btn); }
+      else if (k === 'holds') { state.bagTab = 'holds'; renderOrdersList(); openModal('ordersModal', btn); }
+      else if (k === 'profile') openModal('profileSheet', btn);
+    }));
+    document.getElementById('closeExploreSheet')?.addEventListener('click', () => closeModal('exploreSheet'));
+    document.querySelectorAll('[data-exp-go]').forEach(b => b.addEventListener('click', () => { closeModal('exploreSheet'); goTo(b.dataset.expGo); }));
+    document.getElementById('closeProfileSheet')?.addEventListener('click', () => closeModal('profileSheet'));
+    document.getElementById('profSavedBtn')?.addEventListener('click', () => { closeModal('profileSheet'); state.bagTab = 'watch'; renderOrdersList(); openModal('ordersModal'); });
+    document.getElementById('profShopsBtn')?.addEventListener('click', () => { closeModal('profileSheet'); goTo('directory'); });
 
     // ==================== INIT ====================
     document.getElementById('zoneSelect').value = state.zone;
