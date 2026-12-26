@@ -208,15 +208,15 @@
   <!-- ===================================================== -->
   <header class="sticky top-0 z-40 bg-white border-b border-[#E2E8F0]">
     <div class="max-w-7xl mx-auto px-3 sm:px-6">
-      <div class="h-16 flex items-center justify-between gap-2 min-w-0">
+      <div class="h-14 sm:h-16 flex items-center justify-between gap-1 sm:gap-2 min-w-0">
         <!-- Official Cellio Wordmark (Royal Blue #1458DD + Golden Amber #FFB800) -->
-        <button id="brandHomeBtn" type="button" class="flex items-center shrink-0 cursor-pointer rounded-xl py-1 pr-1" aria-label="Cellio Home">
-          <img src="./assets/cellio-wordmark.png" alt="cellio" width="417" height="112" class="h-8 sm:h-9 w-auto object-contain block shrink-0" />
+        <button id="brandHomeBtn" type="button" class="flex items-center shrink-0 cursor-pointer rounded-xl py-1 pr-0.5 sm:pr-1" aria-label="Cellio Home">
+          <img src="./assets/cellio-wordmark.png" alt="cellio" width="417" height="112" class="h-6 sm:h-9 w-auto object-contain block shrink-0" />
         </button>
 
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 min-w-0">
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0 min-w-0">
           <!-- Location Selector -->
-          <label class="flex items-center gap-1 min-h-[40px] px-2 sm:px-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFD] hover:border-[#5487ED] text-[11px] sm:text-xs font-semibold text-[#172033] cursor-pointer max-w-[104px] sm:max-w-none min-w-0">
+          <label class="flex items-center gap-0.5 sm:gap-1 min-h-[36px] sm:min-h-[40px] px-1.5 sm:px-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFD] hover:border-[#5487ED] text-[11px] sm:text-xs font-semibold text-[#172033] cursor-pointer max-w-[82px] sm:max-w-none min-w-0">
             <span class="sr-only">Your area in Vapi</span>
             <svg class="w-3.5 h-3.5 text-[#1458DD] shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
             <select id="zoneSelect" aria-label="Your area in Vapi" class="bg-transparent focus:outline-none cursor-pointer w-full min-w-0 truncate">
@@ -226,7 +226,7 @@
             </select>
           </label>
           <!-- Language Switcher (English, Hindi, Gujarati) -->
-          <label class="flex items-center min-h-[40px] px-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFD] hover:border-[#5487ED] text-[11px] sm:text-xs font-bold text-[#172033] cursor-pointer shrink-0">
+          <label class="flex items-center min-h-[36px] sm:min-h-[40px] px-1.5 sm:px-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFD] hover:border-[#5487ED] text-[11px] sm:text-xs font-bold text-[#172033] cursor-pointer shrink-0">
             <span class="sr-only">Language</span>
             <select id="langSelect" aria-label="Choose language" class="bg-transparent focus:outline-none cursor-pointer">
               <option value="en">EN</option>
@@ -235,10 +235,10 @@
             </select>
           </label>
           <!-- Profile / My Reservations -->
-          <button id="openOrdersBtn" type="button" class="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 sm:px-3.5 rounded-xl border border-[#DCE8FF] bg-[#EFF5FF] hover:bg-[#DCE8FF] text-[11px] sm:text-xs font-bold text-[#103FA3] whitespace-nowrap shrink-0 cursor-pointer" aria-label="My Reservations, Saved and Cart">
+          <button id="openOrdersBtn" type="button" class="inline-flex items-center gap-1 sm:gap-1.5 min-h-[36px] sm:min-h-[40px] px-2 sm:px-3.5 rounded-xl border border-[#DCE8FF] bg-[#EFF5FF] hover:bg-[#DCE8FF] text-[11px] sm:text-xs font-bold text-[#103FA3] whitespace-nowrap shrink-0 cursor-pointer" aria-label="My Reservations, Saved and Cart">
             <svg class="w-4 h-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
             <span class="hidden sm:inline" data-i18n="nav_reservations">My Reservations</span>
-            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#1458DD] text-white text-[11px] font-bold" id="ordersCount">0</span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-[#1458DD] text-white text-[11px] font-bold" id="ordersCount">0</span>
           </button>
         </div>
       </div>
@@ -2972,7 +2972,7 @@
         if (showAcc) usedAccessories.filter(matchExtra).forEach(a => extraCards.push({ kind: 'Accessory', icon: 'audio', id: a.id, name: a.name, spec: a.spec, shop: a.shop, zone: a.zone, price: a.price, img: a.img }));
 
         const totalShown = list.length + extraCards.length;
-        document.getElementById('usedCountLabel').textContent = `${totalShown} used item${totalShown === 1 ? '' : 's'}`;
+        document.getElementById('usedCountLabel').textContent = `${totalShown} RePick device${totalShown === 1 ? '' : 's'}`;
         const grid = document.getElementById('usedGrid');
         if (!totalShown) {
           grid.classList.remove('hidden');
