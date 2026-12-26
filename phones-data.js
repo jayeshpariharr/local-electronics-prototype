@@ -16,8 +16,8 @@ window.PHONE_CATALOG = [
     "img": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-plus.jpg",
     "searchPhotoUrl": "https://www.google.com/search?tbm=isch&q=Apple%20iPhone%2016%20Plus%20phone%20product%20photo",
     "needs": [
-      "5G Budget",
-      "Daily Use"
+      "Flagship",
+      "Camera"
     ],
     "shops": [
       "s1",
@@ -52,8 +52,8 @@ window.PHONE_CATALOG = [
     "img": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17.jpg",
     "searchPhotoUrl": "https://www.google.com/search?tbm=isch&q=Apple%20iPhone%2017%20phone%20product%20photo",
     "needs": [
-      "5G Budget",
-      "Daily Use"
+      "Flagship",
+      "Camera"
     ],
     "shops": [
       "s2",
@@ -89,8 +89,8 @@ window.PHONE_CATALOG = [
     "img": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro.jpg",
     "searchPhotoUrl": "https://www.google.com/search?tbm=isch&q=Apple%20iPhone%2017%20Pro%20phone%20product%20photo",
     "needs": [
-      "5G Budget",
-      "Daily Use"
+      "Flagship",
+      "Camera"
     ],
     "shops": [
       "s3",
@@ -127,8 +127,8 @@ window.PHONE_CATALOG = [
     "img": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro-max.jpg",
     "searchPhotoUrl": "https://www.google.com/search?tbm=isch&q=Apple%20iPhone%2017%20Pro%20Max%20phone%20product%20photo",
     "needs": [
-      "5G Budget",
-      "Daily Use"
+      "Flagship",
+      "Camera"
     ],
     "shops": [
       "s4",
@@ -238,8 +238,8 @@ window.PHONE_CATALOG = [
     "img": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-air.jpg",
     "searchPhotoUrl": "https://www.google.com/search?tbm=isch&q=Apple%20iPhone%20Air%20phone%20product%20photo",
     "needs": [
-      "5G Budget",
-      "Daily Use"
+      "Flagship",
+      "Camera"
     ],
     "shops": [
       "s1",
@@ -274,8 +274,8 @@ window.PHONE_CATALOG = [
     "img": "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-duo.jpg",
     "searchPhotoUrl": "https://www.google.com/search?tbm=isch&q=Apple%20iPhone%20Duo%20phone%20product%20photo",
     "needs": [
-      "5G Budget",
-      "Daily Use"
+      "Flagship",
+      "Camera"
     ],
     "shops": [
       "s2",
