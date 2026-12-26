@@ -1373,37 +1373,44 @@
         full: { Display: '6.67" 1.5K AMOLED, 120Hz', Processor: 'Snapdragon 7s Gen 2', 'RAM & Storage': '8GB / 128GB', 'Rear Camera': '200MP OIS + 8MP UW + 2MP', 'Front Camera': '16MP Selfie', Battery: '5100 mAh, 67W wired', OS: 'HyperOS', Build: 'Gorilla Glass Victus, IP54' } }
     ];
 
+    function mediaThumbHtml(img, alt, iconKind, label, imgClass = 'max-h-full max-w-full object-contain', iconCls = 'w-8 h-8') {
+      const fb = `<div class="w-14 h-14 rounded-2xl bg-white border border-[#DBEAFE] text-[#1D4ED8] flex items-center justify-center shadow-sm">${catSvg(iconKind, iconCls)}</div>${label ? `<span class="text-[11px] font-bold text-[#475569] mt-1.5">${esc(label)}</span>` : ''}`;
+      if (!img) return `<div class="w-full h-full flex flex-col items-center justify-center">${fb}</div>`;
+      return `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(safeUrl(img))}" alt="${esc(alt)}" class="${imgClass}" onerror="handleImgFail(this)" />
+        <div class="hidden w-full h-full flex-col items-center justify-center">${fb}</div>`;
+    }
+
     const accessories = [
-      { id: 'a1', cat: 'Chargers', name: '65W GaN Fast Charger', shop: 'Verified Partner • Gunjan', zone: 'gunjan', price: 1499, desc: 'Dual Type-C • Phone & laptop' },
-      { id: 'a2', cat: 'Cases', name: 'MagSafe Matte Armour Case', shop: 'Verified Partner • Chala', zone: 'chala', price: 699, desc: 'Shockproof • iPhone 13–16' },
-      { id: 'a3', cat: 'Audio', name: 'OnePlus Nord Buds 3', shop: 'Verified Partner • GIDC', zone: 'gidc', price: 2299, desc: 'ANC • 43-hr playback' },
-      { id: 'a4', cat: 'Glass', name: '9H UV Tempered Glass', shop: 'Verified Partner • Gunjan', zone: 'gunjan', price: 399, desc: 'Free installation on pickup' },
-      { id: 'a5', cat: 'Power Bank', name: '20,000mAh PD Power Bank', shop: 'Verified Partner • Chala', zone: 'chala', price: 1899, desc: '22.5W fast output' },
-      { id: 'a6', cat: 'Cables', name: 'Braided 100W Type-C Cable', shop: 'Verified Partner • GIDC', zone: 'gidc', price: 349, desc: '1.5m weave • 6-mo warranty' },
-      { id: 'a7', cat: 'Audio', name: 'Bass Wireless Neckband', shop: 'Verified Partner • Gunjan', zone: 'gunjan', price: 1299, desc: '30-hr battery • Magnetic buds' },
-      { id: 'a8', cat: 'Cases', name: 'Clear Anti-Yellow Cover', shop: 'Verified Partner • Gunjan', zone: 'gunjan', price: 299, desc: 'Samsung, vivo, iQOO models' }
+      { id: 'a1', cat: 'Chargers', name: '65W GaN Fast Charger', shop: 'Verified Partner • Gunjan', zone: 'gunjan', price: 1499, desc: 'Dual Type-C • Phone & laptop', img: 'https://image01.oneplus.net/shop/201904/29/447/dc7f14749e51202a2e2fc335e03c7f83.png' },
+      { id: 'a2', cat: 'Cases', name: 'MagSafe Matte Armour Case', shop: 'Verified Partner • Chala', zone: 'chala', price: 699, desc: 'Shockproof • iPhone 13–16', img: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MK904?wid=890&hei=890&fmt=jpeg&qlt=90&.v=1786559506535' },
+      { id: 'a3', cat: 'Audio', name: 'OnePlus Nord Buds 3', shop: 'Verified Partner • GIDC', zone: 'gidc', price: 2299, desc: 'ANC • 43-hr playback', img: 'https://image01-in.oneplus.net/media/202409/02/94234eb859fb2c66e39137e1d000eb89.png?x-amz-process=image/format,webp/quality,Q_80' },
+      { id: 'a4', cat: 'Glass', name: '9H UV Tempered Glass', shop: 'Verified Partner • Gunjan', zone: 'gunjan', price: 399, desc: 'Free installation on pickup', img: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/HS832?wid=890&hei=890&fmt=jpeg&qlt=90&.v=1761847061145' },
+      { id: 'a5', cat: 'Power Bank', name: '20,000mAh PD Power Bank', shop: 'Verified Partner • Chala', zone: 'chala', price: 1899, desc: '22.5W fast output', img: 'https://i03.appmifile.com/373_item_in/25/06/2026/d10ec3a6d26afc641892d8a02c4249db.png' },
+      { id: 'a6', cat: 'Cables', name: 'Braided 100W Type-C Cable', shop: 'Verified Partner • GIDC', zone: 'gidc', price: 349, desc: '1.5m weave • 6-mo warranty', img: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MQKJ3?wid=890&hei=890&fmt=jpeg&qlt=90&.v=1770844094916' },
+      { id: 'a7', cat: 'Audio', name: 'Bass Wireless Neckband', shop: 'Verified Partner • Gunjan', zone: 'gunjan', price: 1299, desc: '30-hr battery • Magnetic buds', img: 'https://image01-in.oneplus.net/media/202406/19/c75bad81143be557839190d5a663e5cf.png' },
+      { id: 'a8', cat: 'Cases', name: 'Clear Anti-Yellow Cover', shop: 'Verified Partner • Gunjan', zone: 'gunjan', price: 299, desc: 'Samsung, vivo, iQOO models', img: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MA6A4?wid=1144&hei=1144&fmt=jpeg&qlt=90&.v=Q2JSbkJNNWJiRjhtL1FhVllrV3M0QWtuVHYzMERCZURia3c5SzJFOTlPaTVLSXNiT0ZNb0pFK0FUWXliMlZBQlVSa0JnSnh1SVRYa2JBRDEreGVySHc' }
     ];
 
     const laptops = [
-      { id: 'l1', brand: 'Apple', cond: 'New', name: 'MacBook Air 13" M2', spec: '8GB / 256GB SSD • 13.6" Liquid Retina', price: 79900, shop: 'Verified Partner #L1', zone: 'chala', full: { Processor: 'Apple M2 (8-core)', RAM: '8GB Unified', Storage: '256GB SSD', Display: '13.6" Liquid Retina IPS', Battery: 'Up to 18 hrs', Warranty: '1 Year Apple India' } },
-      { id: 'l2', brand: 'Apple', cond: 'New', name: 'MacBook Air 13" M3', spec: '16GB / 256GB SSD • MagSafe 3', price: 109900, shop: 'Verified Partner #L2', zone: 'gunjan', full: { Processor: 'Apple M3 (8-core)', RAM: '16GB Unified', Storage: '256GB SSD', Display: '13.6" Liquid Retina', Battery: 'Up to 18 hrs', Warranty: '1 Year Apple India' } },
-      { id: 'l3', brand: 'HP', cond: 'New', name: 'HP Pavilion 15', spec: 'i5 13th Gen • 16GB / 512GB • 15.6" FHD', price: 54990, shop: 'Verified Partner #L1', zone: 'gunjan', full: { Processor: 'Intel Core i5-1335U', RAM: '16GB DDR4', Storage: '512GB NVMe SSD', Display: '15.6" FHD Anti-Glare', OS: 'Windows 11 + MS Office', Warranty: '1 Year HP India' } },
-      { id: 'l4', brand: 'ASUS', cond: 'New', name: 'ASUS Vivobook 16X', spec: 'i5 12th Gen • 16GB / 512GB • RTX 2050', price: 58990, shop: 'Verified Partner #L3', zone: 'chala', full: { Processor: 'Intel Core i5-12450H', RAM: '16GB DDR4', Storage: '512GB PCIe SSD', Graphics: 'NVIDIA RTX 2050 4GB', Display: '16" FHD+ 120Hz', Warranty: '1 Year ASUS' } },
-      { id: 'l5', brand: 'Acer', cond: 'New', name: 'Acer Aspire Lite 15', spec: 'Ryzen 5 5500U • 16GB / 512GB SSD', price: 36990, shop: 'Verified Partner #L4', zone: 'gidc', full: { Processor: 'AMD Ryzen 5 5500U', RAM: '16GB DDR4', Storage: '512GB SSD', Display: '15.6" FHD Thin Bezel', OS: 'Windows 11 Home', Warranty: '1 Year Acer' } },
-      { id: 'l6', brand: 'Lenovo', cond: 'New', name: 'Lenovo LOQ Gaming 15', spec: 'i5 12th Gen • RTX 3050 • 16GB / 512GB', price: 66490, shop: 'Verified Partner #L2', zone: 'chala', full: { Processor: 'Intel Core i5-12450HX', RAM: '16GB DDR5', Storage: '512GB SSD', Graphics: 'RTX 3050 6GB', Display: '15.6" FHD 144Hz', Warranty: '1 Year Lenovo' } },
-      { id: 'l7', brand: 'Lenovo', cond: 'Used', name: 'Lenovo IdeaPad Slim 3 (Used)', spec: 'i5 12th Gen • 8GB / 512GB • Bill Ready', price: 31500, shop: 'Verified Partner #L5', zone: 'gidc', full: { Processor: 'Intel Core i5-1235U', RAM: '8GB DDR4', Storage: '512GB SSD', Condition: 'Clean keyboard, GST bill', Battery: '3–4 hrs backup (confirm)', Warranty: 'Confirm seller warranty' } },
-      { id: 'l8', brand: 'Dell', cond: 'Used', name: 'Dell Inspiron 14 (Used)', spec: 'Ryzen 5 • 8GB / 512GB • 3-Mo Warranty', price: 28900, shop: 'Verified Partner #L4', zone: 'chala', full: { Processor: 'AMD Ryzen 5 5500U', RAM: '8GB DDR4', Storage: '512GB SSD', Display: '14" FHD IPS', Condition: 'Light marks, charger ready', Warranty: '3 Months seller check' } }
+      { id: 'l1', brand: 'Apple', cond: 'New', name: 'MacBook Air 13" M2', spec: '8GB / 256GB SSD • 13.6" Liquid Retina', price: 79900, shop: 'Verified Partner #L1', zone: 'chala', img: 'https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111867_SP869-2022-macbook-air-m2-colors.png', full: { Processor: 'Apple M2 (8-core)', RAM: '8GB Unified', Storage: '256GB SSD', Display: '13.6" Liquid Retina IPS', Battery: 'Up to 18 hrs', Warranty: '1 Year Apple India' } },
+      { id: 'l2', brand: 'Apple', cond: 'New', name: 'MacBook Air 13" M3', spec: '16GB / 256GB SSD • MagSafe 3', price: 109900, shop: 'Verified Partner #L2', zone: 'gunjan', img: 'https://www.apple.com/v/macbook-air/z/images/overview/hero/hero_static__c9sislzzicq6_large.png', full: { Processor: 'Apple M3 (8-core)', RAM: '16GB Unified', Storage: '256GB SSD', Display: '13.6" Liquid Retina', Battery: 'Up to 18 hrs', Warranty: '1 Year Apple India' } },
+      { id: 'l3', brand: 'HP', cond: 'New', name: 'HP Pavilion 15', spec: 'i5 13th Gen • 16GB / 512GB • 15.6" FHD', price: 54990, shop: 'Verified Partner #L1', zone: 'gunjan', img: 'https://hp.widen.net/content/njsgcb4hp9/webp/njsgcb4hp9.png', full: { Processor: 'Intel Core i5-1335U', RAM: '16GB DDR4', Storage: '512GB NVMe SSD', Display: '15.6" FHD Anti-Glare', OS: 'Windows 11 + MS Office', Warranty: '1 Year HP India' } },
+      { id: 'l4', brand: 'ASUS', cond: 'New', name: 'ASUS Vivobook 16X', spec: 'i5 12th Gen • 16GB / 512GB • RTX 2050', price: 58990, shop: 'Verified Partner #L3', zone: 'chala', img: 'https://dlcdnwebimgs.asus.com/gain/dd08062b-93d2-432c-b2a4-e6b163501519/w800', full: { Processor: 'Intel Core i5-12450H', RAM: '16GB DDR4', Storage: '512GB PCIe SSD', Graphics: 'NVIDIA RTX 2050 4GB', Display: '16" FHD+ 120Hz', Warranty: '1 Year ASUS' } },
+      { id: 'l5', brand: 'Acer', cond: 'New', name: 'Acer Aspire Lite 15', spec: 'Ryzen 5 5500U • 16GB / 512GB SSD', price: 36990, shop: 'Verified Partner #L4', zone: 'gidc', img: 'https://static-ecapac.acer.com/media/catalog/product/f/r/frame-0_3_un.35msi.00d.jpg', full: { Processor: 'AMD Ryzen 5 5500U', RAM: '16GB DDR4', Storage: '512GB SSD', Display: '15.6" FHD Thin Bezel', OS: 'Windows 11 Home', Warranty: '1 Year Acer' } },
+      { id: 'l6', brand: 'Lenovo', cond: 'New', name: 'Lenovo LOQ Gaming 15', spec: 'i5 12th Gen • RTX 3050 • 16GB / 512GB', price: 66490, shop: 'Verified Partner #L2', zone: 'chala', img: 'https://p4-ofp.static.pub//fes/cms/2024/05/20/bck35fhess1td0jtxhbqx1a2s9ofzk318843.png', full: { Processor: 'Intel Core i5-12450HX', RAM: '16GB DDR5', Storage: '512GB SSD', Graphics: 'RTX 3050 6GB', Display: '15.6" FHD 144Hz', Warranty: '1 Year Lenovo' } },
+      { id: 'l7', brand: 'Lenovo', cond: 'Used', name: 'Lenovo IdeaPad Slim 3 (Used)', spec: 'i5 12th Gen • 8GB / 512GB • Bill Ready', price: 31500, shop: 'Verified Partner #L5', zone: 'gidc', img: 'https://p3-ofp.static.pub//fes/cms/2024/04/29/09bkal2ihkgzk5u7ztpfx54w8xeitl660072.png', full: { Processor: 'Intel Core i5-1235U', RAM: '8GB DDR4', Storage: '512GB SSD', Condition: 'Clean keyboard, GST bill', Battery: '3–4 hrs backup (confirm)', Warranty: 'Confirm seller warranty' } },
+      { id: 'l8', brand: 'Dell', cond: 'Used', name: 'Dell Inspiron 14 (Used)', spec: 'Ryzen 5 • 8GB / 512GB • 3-Mo Warranty', price: 28900, shop: 'Verified Partner #L4', zone: 'chala', img: 'https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/inspiron-notebooks/14-5440/media-gallery/ice-blue/laptop-inspiron-14-5440nt-ice-bl-metal-fpr-gallery-3.psd?fmt=png-alpha', full: { Processor: 'AMD Ryzen 5 5500U', RAM: '8GB DDR4', Storage: '512GB SSD', Display: '14" FHD IPS', Condition: 'Light marks, charger ready', Warranty: '3 Months seller check' } }
     ];
 
     const tablets = [
-      { id: 't1', brand: 'Apple', cond: 'New', name: 'Apple iPad 10th Gen', spec: '64GB Wi-Fi • 10.9" Liquid Retina', price: 33900, shop: 'Verified Partner #T1', zone: 'chala', full: { Processor: 'Apple A14 Bionic', Storage: '64GB', Display: '10.9" Liquid Retina', Connectivity: 'Wi-Fi 6 • USB-C', Stylus: 'Apple Pencil (1st Gen / USB-C)', Warranty: '1 Year Apple' } },
-      { id: 't2', brand: 'Apple', cond: 'New', name: 'Apple iPad Air 11" M2', spec: '128GB Wi-Fi • M2 Chip • USB-C', price: 57900, shop: 'Verified Partner #T2', zone: 'gunjan', full: { Processor: 'Apple M2', Storage: '128GB', Display: '11" Liquid Retina P3', Connectivity: 'Wi-Fi 6E', Stylus: 'Apple Pencil Pro ready', Warranty: '1 Year Apple' } },
-      { id: 't3', brand: 'Samsung', cond: 'New', name: 'Samsung Galaxy Tab S9 FE', spec: '6GB / 128GB • S-Pen Included', price: 36999, shop: 'Verified Partner #T1', zone: 'gunjan', full: { Processor: 'Exynos 1380', RAM: '6GB / 128GB', Display: '10.9" 90Hz LCD • IP68', Stylus: 'S-Pen in the box', Battery: '8000 mAh, 45W', Warranty: '1 Year Samsung' } },
-      { id: 't4', brand: 'Samsung', cond: 'New', name: 'Samsung Galaxy Tab A9+', spec: '8GB / 128GB • Wi-Fi + 5G • 11"', price: 22999, shop: 'Verified Partner #T3', zone: 'chala', full: { Processor: 'Snapdragon 695 5G', RAM: '8GB / 128GB', Display: '11" 90Hz FHD+', Speakers: 'Quad Dolby Atmos', Battery: '7040 mAh', Warranty: '1 Year Samsung' } },
-      { id: 't5', brand: 'OnePlus', cond: 'New', name: 'OnePlus Pad Go', spec: '8GB / 128GB • 11.35" 2.4K Display', price: 19999, shop: 'Verified Partner #T2', zone: 'gunjan', full: { Processor: 'Helio G99', RAM: '8GB / 128GB', Display: '11.35" 2.4K 90Hz', Battery: '8000 mAh, 33W SuperVOOC', Speakers: 'Quad Dolby Atmos', Warranty: '1 Year OnePlus' } },
-      { id: 't6', brand: 'Lenovo', cond: 'New', name: 'Lenovo Tab M11 (Pen)', spec: '8GB / 128GB • Wi-Fi • Stylus Box', price: 15999, shop: 'Verified Partner #T4', zone: 'gidc', full: { Processor: 'Helio G88', RAM: '8GB / 128GB', Display: '11" FHD 90Hz', Stylus: 'Lenovo Tab Pen included', Battery: '7040 mAh', Warranty: '1 Year Lenovo' } },
-      { id: 't7', brand: 'Realme', cond: 'New', name: 'Realme Pad 2 Lite', spec: '4GB / 128GB • 11" 2K 90Hz', price: 14999, shop: 'Verified Partner #T3', zone: 'chala', full: { Processor: 'Helio G99', RAM: '4GB / 128GB', Display: '11" 2K Eye Comfort', Battery: '8300 mAh, 15W', Speakers: 'Quad Stereo', Warranty: '1 Year Realme' } },
-      { id: 't8', brand: 'Xiaomi', cond: 'Used', name: 'Xiaomi Pad 6 (Used)', spec: '6GB / 128GB • Box + Bill • Clean', price: 17500, shop: 'Verified Partner #T5', zone: 'gidc', full: { Processor: 'Snapdragon 870', RAM: '6GB / 128GB', Display: '11" 2.8K 144Hz', Condition: 'Minimal use, box + bill', Battery: '8840 mAh', Warranty: 'Confirm at pickup' } }
+      { id: 't1', brand: 'Apple', cond: 'New', name: 'Apple iPad 10th Gen', spec: '64GB Wi-Fi • 10.9" Liquid Retina', price: 33900, shop: 'Verified Partner #T1', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-10-2022-0.jpg', full: { Processor: 'Apple A14 Bionic', Storage: '64GB', Display: '10.9" Liquid Retina', Connectivity: 'Wi-Fi 6 • USB-C', Stylus: 'Apple Pencil (1st Gen / USB-C)', Warranty: '1 Year Apple' } },
+      { id: 't2', brand: 'Apple', cond: 'New', name: 'Apple iPad Air 11" M2', spec: '128GB Wi-Fi • M2 Chip • USB-C', price: 57900, shop: 'Verified Partner #T2', zone: 'gunjan', img: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/ipad-air-11-inch-m2.png', full: { Processor: 'Apple M2', Storage: '128GB', Display: '11" Liquid Retina P3', Connectivity: 'Wi-Fi 6E', Stylus: 'Apple Pencil Pro ready', Warranty: '1 Year Apple' } },
+      { id: 't3', brand: 'Samsung', cond: 'New', name: 'Samsung Galaxy Tab S9 FE', spec: '6GB / 128GB • S-Pen Included', price: 36999, shop: 'Verified Partner #T1', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s9-fe-10-.jpg', full: { Processor: 'Exynos 1380', RAM: '6GB / 128GB', Display: '10.9" 90Hz LCD • IP68', Stylus: 'S-Pen in the box', Battery: '8000 mAh, 45W', Warranty: '1 Year Samsung' } },
+      { id: 't4', brand: 'Samsung', cond: 'New', name: 'Samsung Galaxy Tab A9+', spec: '8GB / 128GB • Wi-Fi + 5G • 11"', price: 22999, shop: 'Verified Partner #T3', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-a9-plus.jpg', full: { Processor: 'Snapdragon 695 5G', RAM: '8GB / 128GB', Display: '11" 90Hz FHD+', Speakers: 'Quad Dolby Atmos', Battery: '7040 mAh', Warranty: '1 Year Samsung' } },
+      { id: 't5', brand: 'OnePlus', cond: 'New', name: 'OnePlus Pad Go', spec: '8GB / 128GB • 11.35" 2.4K Display', price: 19999, shop: 'Verified Partner #T2', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/oneplus-pad-go.jpg', full: { Processor: 'Helio G99', RAM: '8GB / 128GB', Display: '11.35" 2.4K 90Hz', Battery: '8000 mAh, 33W SuperVOOC', Speakers: 'Quad Dolby Atmos', Warranty: '1 Year OnePlus' } },
+      { id: 't6', brand: 'Lenovo', cond: 'New', name: 'Lenovo Tab M11 (Pen)', spec: '8GB / 128GB • Wi-Fi • Stylus Box', price: 15999, shop: 'Verified Partner #T4', zone: 'gidc', img: 'https://fdn2.gsmarena.com/vv/bigpic/lenovo-tab-m11.jpg', full: { Processor: 'Helio G88', RAM: '8GB / 128GB', Display: '11" FHD 90Hz', Stylus: 'Lenovo Tab Pen included', Battery: '7040 mAh', Warranty: '1 Year Lenovo' } },
+      { id: 't7', brand: 'Realme', cond: 'New', name: 'Realme Pad 2 Lite', spec: '4GB / 128GB • 11" 2K 90Hz', price: 14999, shop: 'Verified Partner #T3', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/realme-pad-2.jpg', full: { Processor: 'Helio G99', RAM: '4GB / 128GB', Display: '11" 2K Eye Comfort', Battery: '8300 mAh, 15W', Speakers: 'Quad Stereo', Warranty: '1 Year Realme' } },
+      { id: 't8', brand: 'Xiaomi', cond: 'Used', name: 'Xiaomi Pad 6 (Used)', spec: '6GB / 128GB • Box + Bill • Clean', price: 17500, shop: 'Verified Partner #T5', zone: 'gidc', img: 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-pad-6.jpg', full: { Processor: 'Snapdragon 870', RAM: '6GB / 128GB', Display: '11" 2.8K 144Hz', Condition: 'Minimal use, box + bill', Battery: '8840 mAh', Warranty: 'Confirm at pickup' } }
     ];
 
     // ==================== STATE ====================
@@ -2720,10 +2727,10 @@
     }
 
       const usedAccessories = [
-        { id: 'ua1', cat: 'Accessories', brand: 'Apple', name: 'Apple AirPods Pro 2 (Used)', spec: 'USB-C • ANC • Box + Bill', price: 14900, shop: 'Verified Partner #A1', zone: 'gunjan', desc: 'Clean case & tips, genuine serial check at pickup.' },
-        { id: 'ua2', cat: 'Accessories', brand: 'Apple', name: 'Apple Pencil 2nd Gen (Used)', spec: 'Magnetic Charge • Like New', price: 6500, shop: 'Verified Partner #A2', zone: 'chala', desc: 'Tested tip pressure & pairing.' },
-        { id: 'ua3', cat: 'Accessories', brand: 'Sony', name: 'Sony WH-1000XM4 (Used)', spec: 'Over-ear ANC • Pouch Ready', price: 12900, shop: 'Verified Partner #A3', zone: 'gidc', desc: 'Strong battery, clean cushions.' },
-        { id: 'ua4', cat: 'Accessories', brand: 'OnePlus', name: '65W Warp Fast Charger (Used)', spec: 'Original Brick + Cable', price: 850, shop: 'Verified Partner #A1', zone: 'gunjan', desc: 'Tested original output.' }
+        { id: 'ua1', cat: 'Accessories', brand: 'Apple', name: 'Apple AirPods Pro 2 (Used)', spec: 'USB-C • ANC • Box + Bill', price: 14900, shop: 'Verified Partner #A1', zone: 'gunjan', img: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/airpods-pro-2.png', desc: 'Clean case & tips, genuine serial check at pickup.' },
+        { id: 'ua2', cat: 'Accessories', brand: 'Apple', name: 'Apple Pencil 2nd Gen (Used)', spec: 'Magnetic Charge • Like New', price: 6500, shop: 'Verified Partner #A2', zone: 'chala', img: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MU8F2_AV2?wid=1144&hei=1144&fmt=jpeg&qlt=90', desc: 'Tested tip pressure & pairing.' },
+        { id: 'ua3', cat: 'Accessories', brand: 'Sony', name: 'Sony WH-1000XM4 (Used)', spec: 'Over-ear ANC • Pouch Ready', price: 12900, shop: 'Verified Partner #A3', zone: 'gidc', img: 'https://www.sony.co.in/image/aecb44d1ed9d12d83c2736daa1786b75?fmt=png-alpha&wid=1578&hei=1050&bgcolor=F6F9FF', desc: 'Strong battery, clean cushions.' },
+        { id: 'ua4', cat: 'Accessories', brand: 'OnePlus', name: '65W Warp Fast Charger (Used)', spec: 'Original Brick + Cable', price: 850, shop: 'Verified Partner #A1', zone: 'gunjan', img: 'https://image01-in.oneplus.net/media/202605/09/964bfb5c99da7adf3389a342a4f2db6a.png', desc: 'Tested original output.' }
       ];
       const usedLaptops = laptops.filter(x => x.cond === 'Used');
       const usedTablets = tablets.filter(x => x.cond === 'Used');
@@ -2764,9 +2771,9 @@
         else { stopUsedReelSequence(); seqState.ordered = []; }
         const matchExtra = x => (state.usedBrand === 'all' || x.brand === state.usedBrand) && matchUsedPrice(x.price, state.usedPrice);
         const extraCards = [];
-        if (showLaptops) usedLaptops.filter(matchExtra).forEach(l => extraCards.push({ kind: 'Laptop', icon: 'laptop', id: l.id, name: l.name, spec: l.spec, shop: l.shop, zone: l.zone, price: l.price }));
-        if (showTablets) usedTablets.filter(matchExtra).forEach(t => extraCards.push({ kind: 'Tablet', icon: 'tablet', id: t.id, name: t.name, spec: t.spec, shop: t.shop, zone: t.zone, price: t.price }));
-        if (showAcc) usedAccessories.filter(matchExtra).forEach(a => extraCards.push({ kind: 'Accessory', icon: 'audio', id: a.id, name: a.name, spec: a.spec, shop: a.shop, zone: a.zone, price: a.price }));
+        if (showLaptops) usedLaptops.filter(matchExtra).forEach(l => extraCards.push({ kind: 'Laptop', icon: 'laptop', id: l.id, name: l.name, spec: l.spec, shop: l.shop, zone: l.zone, price: l.price, img: l.img }));
+        if (showTablets) usedTablets.filter(matchExtra).forEach(t => extraCards.push({ kind: 'Tablet', icon: 'tablet', id: t.id, name: t.name, spec: t.spec, shop: t.shop, zone: t.zone, price: t.price, img: t.img }));
+        if (showAcc) usedAccessories.filter(matchExtra).forEach(a => extraCards.push({ kind: 'Accessory', icon: 'audio', id: a.id, name: a.name, spec: a.spec, shop: a.shop, zone: a.zone, price: a.price, img: a.img }));
 
         const totalShown = list.length + extraCards.length;
         document.getElementById('usedCountLabel').textContent = `${totalShown} used item${totalShown === 1 ? '' : 's'}`;
@@ -2789,27 +2796,24 @@
         grid.classList.toggle('hidden', !extraCards.length);
 
         const extraCardsHtml = extraCards.map(e => `
-          <article class="product-win p-3.5 flex flex-col gap-2.5 h-full">
-            <div class="rounded-xl border border-[#E2E8F0] bg-gradient-to-br from-[#F8FAFC] to-[#F0FDFA] h-[240px] shrink-0 p-4 flex flex-col items-center justify-center gap-2">
-              <div class="w-16 h-16 rounded-2xl bg-white border border-[#99F6E4] text-[#0F766E] flex items-center justify-center shadow-sm">${catSvg(e.icon, 'w-8 h-8')}</div>
-              <div class="text-xs font-extrabold text-[#0F172A]">Used ${esc(e.kind)}</div>
-              <div class="text-[11px] text-[#475569]">Partner listing • Verified</div>
-            </div>
-            <div class="flex flex-wrap gap-1.5 shrink-0">
-              <span class="px-2 py-0.5 rounded-md bg-[#F0FDFA] text-[#115E59] text-[11px] font-bold">Used ${esc(e.kind)}</span>
-              <span class="px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#047857] text-[11px] font-bold">${esc(zoneLabels[e.zone].split(',')[0])}</span>
-            </div>
-            <div class="space-y-0.5">
-              <div class="text-sm font-extrabold text-[#0F172A] truncate">${esc(e.name)}</div>
-              <div class="text-xs text-[#475569] truncate">${esc(e.spec)}</div>
-              <div class="text-[11px] text-[#334155] font-medium truncate">${esc(e.shop)}</div>
-            </div>
-            <div class="mt-auto pt-1 space-y-2">
-              <div>
-                <div class="text-xl font-extrabold tabular-nums text-[#0F172A]">${fmtINR(e.price)}</div>
-                <div class="text-[11px] text-[#475569] truncate">Inspect on pickup • Zero phone leak</div>
+          <article class="reel-card text-left group">
+            <div class="relative w-full h-[252px] shrink-0 bg-white overflow-hidden border-b border-[#F1F5F9] p-4 flex items-center justify-center">
+              <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-20 pointer-events-none">
+                <span class="px-2 py-0.5 rounded-md bg-[#0F766E] text-white text-[10px] font-bold shadow-sm">Used ${esc(e.kind)}</span>
+                <span class="px-1.5 py-0.5 rounded-md bg-white/95 border border-[#CBD5E1] text-[#0F172A] text-[10px] font-bold shadow-sm">${esc(zoneLabels[e.zone].split(',')[0])}</span>
               </div>
-              <button data-uextra-hold="${esc(e.id)}" type="button" class="w-full min-h-[38px] py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold cursor-pointer">Request Hold</button>
+              ${mediaThumbHtml(e.img, e.name, e.icon, `Used ${e.kind}`, 'max-h-48 max-w-full object-contain group-hover:scale-105 transition-transform duration-300', 'w-7 h-7')}
+            </div>
+            <div class="p-3 bg-white flex-1 flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <div class="text-[13px] font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] leading-snug truncate">${esc(e.name)}</div>
+                <div class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(e.price)}</div>
+                <div class="text-[11px] text-[#475569] truncate">${esc(e.spec)}</div>
+                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#CCFBF1] text-[#115E59] text-[10px] font-bold max-w-full truncate">${esc(e.shop)}</div>
+              </div>
+              <div class="pt-2 mt-auto border-t border-[#F1F5F9]">
+                <button data-uextra-hold="${esc(e.id)}" type="button" class="w-full min-h-[34px] py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white text-[11px] font-bold cursor-pointer">Request Hold</button>
+              </div>
             </div>
           </article>`).join('');
 
@@ -2873,23 +2877,21 @@
         return;
       }
       grid.innerHTML = list.map(item => `
-        <article class="product-win p-4 flex flex-col gap-2.5 h-full">
-          <button type="button" data-dev-open="${esc(item.id)}" class="rounded-xl border border-[#E2E8F0] bg-gradient-to-br from-[#F8FAFC] to-[#EFF6FF] h-40 shrink-0 p-4 flex flex-col items-center justify-center gap-2 cursor-pointer w-full">
-            <div class="w-14 h-14 rounded-2xl bg-white border border-[#DBEAFE] text-[#1D4ED8] flex items-center justify-center shadow-sm">${catSvg(iconKind, 'w-7 h-7')}</div>
-            <div class="text-xs font-extrabold text-[#0F172A]">${esc(item.brand)}</div>
-            <div class="text-[11px] font-medium text-[#475569]">Tap for full specs</div>
+        <article class="product-win p-3.5 flex flex-col gap-2.5 h-full group">
+          <button type="button" data-dev-open="${esc(item.id)}" class="photo-stage rounded-xl border border-[#EEF2F6] h-[200px] shrink-0 p-4 flex items-center justify-center cursor-pointer w-full overflow-hidden">
+            ${mediaThumbHtml(item.img, item.name, iconKind, item.brand, 'max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300', 'w-7 h-7')}
           </button>
           <div class="flex flex-wrap gap-1.5">
             <span class="px-2 py-0.5 rounded-md ${item.cond === 'Used' ? 'bg-[#FEF3C7] text-[#92400E]' : 'bg-[#EFF6FF] text-[#1D4ED8]'} text-[11px] font-bold">${item.cond === 'Used' ? 'Used Unit' : 'New Boxed'}</span>
             <span class="px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#047857] text-[11px] font-bold">${esc(zoneLabels[item.zone].split(',')[0])} Area</span>
           </div>
           <div class="space-y-0.5 flex-1">
-            <h3 class="text-sm font-extrabold text-[#0F172A]">${esc(item.name)}</h3>
-            <div class="text-xs text-[#475569]">${esc(item.spec)}</div>
-            <div class="text-[11px] font-medium text-[#334155]">${esc(item.shop)} • Seller ID protected</div>
+            <h3 class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] leading-snug">${esc(item.name)}</h3>
+            <div class="text-xs text-[#475569] truncate">${esc(item.spec)}</div>
+            <div class="text-[11px] font-medium text-[#334155] truncate">${esc(item.shop)} • Seller ID protected</div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-2 mt-auto border-t border-[#F1F5F9]">
-            <span class="text-lg font-extrabold tabular-nums">${fmtINR(item.price)}</span>
+            <span class="text-lg font-extrabold tabular-nums text-[#0F172A]">${fmtINR(item.price)}</span>
             <div class="flex gap-1.5">
               <button data-dev-open="${esc(item.id)}" type="button" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-xs font-bold cursor-pointer">Specs</button>
               <button data-dev-hold="${esc(item.id)}" type="button" class="min-h-[36px] px-3 py-1.5 rounded-xl btn-blue text-xs font-bold cursor-pointer">Hold</button>
@@ -2903,6 +2905,9 @@
         document.getElementById('deviceModalBadge').textContent = `${it.cond} ${labelSingular} • ${it.shop} (Identity Unlocks on Hold)`;
         document.getElementById('deviceModalTitle').textContent = it.name;
         document.getElementById('deviceModalBody').innerHTML = `
+          <div class="photo-stage rounded-2xl border border-[#E2E8F0] h-48 p-4 flex items-center justify-center overflow-hidden">
+            ${mediaThumbHtml(it.img, it.name, iconKind, it.brand, 'max-h-full max-w-full object-contain', 'w-9 h-9')}
+          </div>
           <div class="flex items-baseline justify-between p-3.5 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE]">
             <span class="text-xs font-bold text-[#1E3A8A]">Reference Price (${esc(zoneLabels[it.zone])})</span>
             <span class="text-xl font-extrabold text-[#0F172A] tabular-nums">${fmtINR(it.price)}</span>
@@ -3103,35 +3108,70 @@
 
         <section class="space-y-3">
           <div class="flex items-end justify-between gap-2">
-            <div><h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Earphones, Audio &amp; Accessories</h2><p class="text-xs text-[#475569]">Chargers, covers, earbuds, neckbands, glass &amp; cables (sample catalog)</p></div>
+            <div><h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Earphones, Audio &amp; Accessories</h2><p class="text-xs text-[#475569]">Chargers, covers, earbuds, neckbands, glass &amp; cables</p></div>
             <button data-hub-go="accessories" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer shrink-0">View all ${accessories.length} →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${accPick.map(a => `<article class="product-win p-4 flex flex-col justify-between gap-2 h-full">
-              <div><span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold uppercase">${esc(a.cat)}</span><div class="text-sm font-extrabold text-[#0F172A] mt-1.5">${esc(a.name)}</div><div class="text-xs text-[#475569]">${esc(a.desc)}</div></div>
-              <div class="flex items-center justify-between pt-2 border-t border-[#F1F5F9] mt-auto"><span class="font-extrabold tabular-nums">${fmtINR(a.price)}</span><button data-hub-go="accessories" type="button" class="text-xs font-bold text-[#1D4ED8] cursor-pointer">View →</button></div>
+            ${accPick.map(a => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-full group">
+              <button data-hub-go="accessories" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-[196px] shrink-0 p-4 flex items-center justify-center cursor-pointer overflow-hidden w-full">
+                ${mediaThumbHtml(a.img, a.name, a.cat === 'Audio' ? 'audio' : 'acc', a.cat, 'max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300', 'w-7 h-7')}
+              </button>
+              <div class="space-y-1">
+                <span class="inline-flex px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold uppercase">${esc(a.cat)}</span>
+                <div class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] truncate">${esc(a.name)}</div>
+                <div class="text-xs text-[#475569] truncate">${esc(a.desc)}</div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-[#F1F5F9] mt-auto">
+                <span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(a.price)}</span>
+                <button data-hub-go="accessories" type="button" class="text-xs font-bold text-[#1D4ED8] hover:underline cursor-pointer">View →</button>
+              </div>
             </article>`).join('')}
           </div>
         </section>
 
-        <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 space-y-3">
-            <div class="flex items-end justify-between gap-2">
-              <div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-[#F1F5F9] text-[#0F172A] flex items-center justify-center shrink-0">${catSvg('laptop', 'w-5 h-5')}</div><div><h2 class="text-lg font-extrabold text-[#0F172A] leading-tight">Laptops</h2><p class="text-xs text-[#475569]">Pilot preview • New &amp; used</p></div></div>
-              <button data-hub-go="laptops" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer">View all →</button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${laptops.slice(0, 2).map(l => `<button data-hub-go="laptops" type="button" class="text-left rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1D4ED8] p-3 cursor-pointer"><div class="text-xs font-extrabold text-[#0F172A] truncate">${esc(l.name)}</div><div class="text-[11px] text-[#475569] truncate">${esc(l.spec)}</div><div class="text-sm font-extrabold text-[#1D4ED8] mt-1">${fmtINR(l.price)}</div></button>`).join('')}
-            </div>
+        <section class="space-y-3">
+          <div class="flex items-end justify-between gap-2">
+            <div><h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Laptops</h2><p class="text-xs text-[#475569]">${laptops.length} new &amp; used models • Verified local partner stock</p></div>
+            <button data-hub-go="laptops" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer shrink-0">View all ${laptops.length} →</button>
           </div>
-          <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 space-y-3">
-            <div class="flex items-end justify-between gap-2">
-              <div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center shrink-0">${catSvg('tablet', 'w-5 h-5')}</div><div><h2 class="text-lg font-extrabold text-[#0F172A] leading-tight">Tablets &amp; iPads</h2><p class="text-xs text-[#475569]">Pilot preview • New &amp; used</p></div></div>
-              <button data-hub-go="tablets" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer">View all →</button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${tablets.slice(0, 2).map(t => `<button data-hub-go="tablets" type="button" class="text-left rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#1D4ED8] p-3 cursor-pointer"><div class="text-xs font-extrabold text-[#0F172A] truncate">${esc(t.name)}</div><div class="text-[11px] text-[#475569] truncate">${esc(t.spec)}</div><div class="text-sm font-extrabold text-[#1D4ED8] mt-1">${fmtINR(t.price)}</div></button>`).join('')}
-            </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${laptops.slice(0, 4).map(l => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-full group">
+              <button data-hub-go="laptops" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-[196px] shrink-0 p-4 flex items-center justify-center cursor-pointer overflow-hidden w-full">
+                ${mediaThumbHtml(l.img, l.name, 'laptop', l.brand, 'max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300', 'w-7 h-7')}
+              </button>
+              <div class="space-y-1">
+                <span class="inline-flex px-2 py-0.5 rounded-md ${l.cond === 'Used' ? 'bg-[#FEF3C7] text-[#92400E]' : 'bg-[#EFF6FF] text-[#1D4ED8]'} text-[10px] font-bold uppercase">${l.cond === 'Used' ? 'Used Unit' : 'New Boxed'}</span>
+                <div class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] truncate">${esc(l.name)}</div>
+                <div class="text-xs text-[#475569] truncate">${esc(l.spec)}</div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-[#F1F5F9] mt-auto">
+                <span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(l.price)}</span>
+                <button data-hub-go="laptops" type="button" class="text-xs font-bold text-[#1D4ED8] hover:underline cursor-pointer">Specs →</button>
+              </div>
+            </article>`).join('')}
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <div class="flex items-end justify-between gap-2">
+            <div><h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Tablets &amp; iPads</h2><p class="text-xs text-[#475569]">${tablets.length} new &amp; used models • Stylus, study &amp; flagship picks</p></div>
+            <button data-hub-go="tablets" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer shrink-0">View all ${tablets.length} →</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${tablets.slice(0, 4).map(t => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-full group">
+              <button data-hub-go="tablets" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-[196px] shrink-0 p-4 flex items-center justify-center cursor-pointer overflow-hidden w-full">
+                ${mediaThumbHtml(t.img, t.name, 'tablet', t.brand, 'max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300', 'w-7 h-7')}
+              </button>
+              <div class="space-y-1">
+                <span class="inline-flex px-2 py-0.5 rounded-md ${t.cond === 'Used' ? 'bg-[#FEF3C7] text-[#92400E]' : 'bg-[#EFF6FF] text-[#1D4ED8]'} text-[10px] font-bold uppercase">${t.cond === 'Used' ? 'Used Unit' : 'New Boxed'}</span>
+                <div class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] truncate">${esc(t.name)}</div>
+                <div class="text-xs text-[#475569] truncate">${esc(t.spec)}</div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-[#F1F5F9] mt-auto">
+                <span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(t.price)}</span>
+                <button data-hub-go="tablets" type="button" class="text-xs font-bold text-[#1D4ED8] hover:underline cursor-pointer">Specs →</button>
+              </div>
+            </article>`).join('')}
           </div>
         </section>
 
@@ -3383,15 +3423,18 @@
         grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-4 bg-white border border-[#E2E8F0] rounded-2xl p-8 text-center text-xs text-[#475569]">No sample accessories in this category yet.</div>`;
         return;
       }
-      grid.innerHTML = list.map(a => `<article class="product-win p-4 flex flex-col justify-between gap-3 h-full">
+      grid.innerHTML = list.map(a => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-full group">
+        <div class="photo-stage rounded-xl border border-[#EEF2F6] h-[196px] shrink-0 p-4 flex items-center justify-center overflow-hidden">
+          ${mediaThumbHtml(a.img, a.name, a.cat === 'Audio' ? 'audio' : 'acc', a.cat, 'max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300', 'w-7 h-7')}
+        </div>
         <div class="space-y-1.5">
-          <div class="flex justify-between items-center"><span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold uppercase">${esc(a.cat)}</span><span class="text-[11px] text-[#475569] font-semibold">${esc(zoneLabels[a.zone].split(',')[0])}</span></div>
-          <h3 class="text-sm font-extrabold text-[#0F172A]">${esc(a.name)}</h3>
-          <p class="text-xs text-[#475569]">${esc(a.desc)}</p>
-          <div class="text-[11px] font-medium text-[#334155]">${esc(a.shop)} (sample)</div>
+          <div class="flex justify-between items-center"><span class="px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold uppercase">${esc(a.cat)}</span><span class="text-[11px] text-[#475569] font-semibold">${esc(zoneLabels[a.zone].split(',')[0])}</span></div>
+          <h3 class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] truncate">${esc(a.name)}</h3>
+          <p class="text-xs text-[#475569] truncate">${esc(a.desc)}</p>
+          <div class="text-[11px] font-medium text-[#334155] truncate">${esc(a.shop)}</div>
         </div>
         <div class="flex items-center justify-between pt-2.5 mt-auto border-t border-[#F1F5F9]">
-          <span class="text-lg font-extrabold tabular-nums">${fmtINR(a.price)}</span>
+          <span class="text-lg font-extrabold tabular-nums text-[#0F172A]">${fmtINR(a.price)}</span>
           <button data-aid="${esc(a.id)}" type="button" class="min-h-[36px] px-3.5 py-1.5 rounded-xl btn-blue text-xs font-bold cursor-pointer">Request Hold</button>
         </div>
       </article>`).join('');
