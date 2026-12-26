@@ -4633,7 +4633,7 @@
         ? 'bg-[#15243B] hover:bg-[#1E3352] text-white'
         : 'bg-white hover:bg-[#EFF5FF] text-[#103FA3]';
       const areaLbl = (window.CELLIO_ADS.AREAS.find(a => a.id === c.area) || { label: 'Local' }).label;
-      return `<div class="${themeCls} rounded-[18px] ${compact ? 'p-4 sm:p-5' : 'p-6 sm:p-8'} grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+      return `<div class="${themeCls} rounded-[18px] ${compact ? 'p-4 sm:p-5' : 'px-5 pt-6 pb-12 sm:px-16 sm:pt-8 sm:pb-12'} grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
         <div class="md:col-span-7 space-y-2.5">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${pillCls}">Sponsored</span>
