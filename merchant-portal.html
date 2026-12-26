@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cellio Partner Portal — Plans, Technicians &amp; Local Ads</title>
   <meta name="description" content="Merchant & technician partner portal for Cellio: margin-safe commission vs ₹999/10 listing packs, ₹499–₹599/mo zero-commission repair plans, and hyperlocal 1d/3d/1w/15d/1m ad poster slots." />
+  <link rel="icon" type="image/png" href="./assets/cellio-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/cellio-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -61,13 +63,13 @@
   <!-- TOP BAR -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#E2E8F0]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#0D9488] text-white font-extrabold text-base flex items-center justify-center shrink-0" aria-hidden="true">C</div>
-        <div class="leading-tight min-w-0">
-          <div class="text-sm sm:text-base font-extrabold text-[#0F172A] truncate">Cellio — Partner Portal</div>
-          <div class="text-[11px] font-semibold text-[#475569] hidden sm:block">For Mobile Shops, Accessories Sellers &amp; Repair Technicians</div>
+      <a href="./index.html" class="flex items-center gap-2.5 min-w-0" aria-label="Cellio Partner Portal Home">
+        <img src="./assets/cellio-wordmark.png" alt="Cellio" width="374" height="112" class="h-7 sm:h-8 w-auto object-contain shrink-0" />
+        <div class="leading-tight min-w-0 pl-2.5 border-l border-[#E2E8F0]">
+          <div class="text-xs sm:text-sm font-extrabold text-[#4E048F] truncate">Partner Portal</div>
+          <div class="text-[11px] font-semibold text-[#475569] hidden sm:block">Shops, Accessories &amp; Technicians</div>
         </div>
-      </div>
+      </a>
       <div class="flex items-center gap-2 shrink-0">
         <span class="hidden md:inline-flex px-2.5 py-1 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] text-[11px] font-bold">Proposed Pilot Pricing (Demo)</span>
         <a href="./index.html" class="min-h-[38px] inline-flex items-center px-3.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-bold hover:bg-[#DBEAFE] whitespace-nowrap">← Customer View</a>
@@ -384,7 +386,7 @@
     </section>
 
     <footer class="pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
-      <div><strong class="text-[#0F172A]">Cellio Partner Portal</strong> — Prototype Monetization Blueprint</div>
+      <div class="flex items-center gap-2"><img src="./assets/cellio-wordmark.png" alt="Cellio" width="374" height="112" class="h-5 w-auto object-contain" /><span><strong class="text-[#4E048F]">Partner Portal</strong> — Prototype Monetization Blueprint</span></div>
       <a href="./index.html" class="font-bold text-[#1D4ED8] hover:underline">← Back to Customer Marketplace</a>
     </footer>
   </main>
