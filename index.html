@@ -592,13 +592,13 @@
           <span id="usedCountLabel" role="status" aria-live="polite" class="text-xs font-bold text-[#475569]"></span>
         </div>
         <div id="usedPhoneFilters" class="flex flex-wrap items-center gap-2 text-xs">
-          <label for="usedBrandFilter" class="sr-only">Filter used phones by brand</label>
-          <select id="usedBrandFilter" aria-label="Filter used phones by brand" class="min-h-[38px] px-3 rounded-xl bg-white border border-[#CBD5E1] font-semibold cursor-pointer">
-            <option value="all">All phone brands</option><option value="Apple">Apple</option><option value="Samsung">Samsung</option><option value="Google">Google</option><option value="OPPO">OPPO</option><option value="OnePlus">OnePlus</option><option value="iQOO">iQOO</option><option value="Xiaomi">Xiaomi</option>
+          <label for="usedBrandFilter" class="sr-only">Filter used stock by brand</label>
+          <select id="usedBrandFilter" aria-label="Filter used stock by brand" class="min-h-[38px] px-3 rounded-xl bg-white border border-[#CBD5E1] font-semibold cursor-pointer">
+            <option value="all">All brands</option><option value="Apple">Apple</option><option value="Samsung">Samsung</option><option value="Google">Google</option><option value="OnePlus">OnePlus</option><option value="OPPO">OPPO</option><option value="iQOO">iQOO</option><option value="Xiaomi">Xiaomi</option><option value="Lenovo">Lenovo</option><option value="Dell">Dell</option><option value="Sony">Sony</option>
           </select>
-          <label for="usedPriceFilter" class="sr-only">Filter used phones by price</label>
-          <select id="usedPriceFilter" aria-label="Filter used phones by price" class="min-h-[38px] px-3 rounded-xl bg-white border border-[#CBD5E1] font-semibold cursor-pointer">
-            <option value="all">All prices</option><option value="20000">Under ₹20,000</option><option value="35000">Under ₹35,000</option><option value="60000">₹35,000+</option>
+          <label for="usedPriceFilter" class="sr-only">Filter used stock by price</label>
+          <select id="usedPriceFilter" aria-label="Filter used stock by price" class="min-h-[38px] px-3 rounded-xl bg-white border border-[#CBD5E1] font-semibold cursor-pointer">
+            <option value="all">All prices</option><option value="under-15k">Under ₹15,000</option><option value="15-30k">₹15,000 – ₹30,000</option><option value="30-50k">₹30,000 – ₹50,000</option><option value="50k+">₹50,000+</option>
           </select>
         </div>
       </div>
@@ -1472,7 +1472,7 @@
             title: 'Quick Actions',
             items: [
               { label: 'Sell Old Phone (C2B Bids)', hint: 'Direct local shop offers', act: { go: 'sell' } },
-              { label: 'Watch Sample Video (iPhone 13)', badge: '0:09', act: { go: 'used', openReelId: 'u4' } },
+              { label: 'Watch Sample Video (iPhone 13)', act: { go: 'used', openReelId: 'u4' } },
               { label: 'Request Exact Model', act: { modal: 'req' } },
               { label: 'Find Repair Shops', act: { go: 'directory', belt: 'all', cat: 'repair' } },
               { label: 'My Orders & Holds', act: { modal: 'orders' } }
@@ -1530,27 +1530,40 @@
         key: 'used', label: 'Used', nav: 'used',
         cols: [
           {
-            title: 'Shop-Listed Stock',
+            title: 'By Price Segment',
             items: [
-              { label: 'All Used Phones (11)', hint: '6 sample demo videos', act: { go: 'used', usedBrand: 'all', usedPrice: 'all' } },
-              { label: 'Unit Video Previews', badge: '6 Videos', act: { go: 'used', scrollTo: 'usedReelsRow' } },
-              { label: 'iPhone 13 Preview Video', badge: '0:09', act: { go: 'used', openReelId: 'u4' } },
-              { label: 'iPhone 15 Sample Video', badge: '0:09', act: { go: 'used', openReelId: 'u11' } },
-              { label: 'Galaxy S24 Ultra Video', badge: '0:09', act: { go: 'used', openReelId: 'u7' } },
-              { label: 'Pixel 8 Pro Video', badge: '0:09', act: { go: 'used', openReelId: 'u9' } },
+              { label: 'All Used Stock (18)', act: { go: 'used', usedCat: 'all', usedBrand: 'all', usedPrice: 'all' } },
+              { label: 'Under ₹15,000', hint: 'Accessories & budget picks', act: { go: 'used', usedCat: 'all', usedBrand: 'all', usedPrice: 'under-15k' } },
+              { label: '₹15,000 – ₹30,000', act: { go: 'used', usedCat: 'all', usedBrand: 'all', usedPrice: '15-30k' } },
+              { label: '₹30,000 – ₹50,000', act: { go: 'used', usedCat: 'all', usedBrand: 'all', usedPrice: '30-50k' } },
+              { label: '₹50,000+ Flagships', act: { go: 'used', usedCat: 'all', usedBrand: 'all', usedPrice: '50k+' } }
             ]
           },
           {
-            title: 'By Brand',
+            title: 'By Category',
             items: [
-              { label: 'Apple (iPhone)', act: { go: 'used', usedBrand: 'Apple' } },
-              { label: 'Samsung', act: { go: 'used', usedBrand: 'Samsung' } },
-              { label: 'Google', act: { go: 'used', usedBrand: 'Google' } },
-              { label: 'OPPO', act: { go: 'used', usedBrand: 'OPPO' } },
-              { label: 'OnePlus', act: { go: 'used', usedBrand: 'OnePlus' } },
-              { label: 'iQOO', act: { go: 'used', usedBrand: 'iQOO' } },
-              { label: 'Xiaomi / Redmi', act: { go: 'used', usedBrand: 'Xiaomi' } }
+              { label: 'Used Phones (11)', act: { go: 'used', usedCat: 'phones', usedBrand: 'all', usedPrice: 'all' } },
+              { label: 'Used Laptops (2)', act: { go: 'used', usedCat: 'laptops', usedBrand: 'all', usedPrice: 'all' } },
+              { label: 'Used Tablets (1)', act: { go: 'used', usedCat: 'tablets', usedBrand: 'all', usedPrice: 'all' } },
+              { label: 'Used Accessories (4)', act: { go: 'used', usedCat: 'accessories', usedBrand: 'all', usedPrice: 'all' } },
+              { label: 'Unit Video Previews', act: { go: 'used', usedCat: 'phones', scrollTo: 'usedReelsRow' } }
             ]
+          },
+          {
+            title: 'Popular Brands',
+            items: [
+              { label: 'Apple', act: { go: 'used', usedCat: 'all', usedBrand: 'Apple', usedPrice: 'all' } },
+              { label: 'Samsung', act: { go: 'used', usedCat: 'all', usedBrand: 'Samsung', usedPrice: 'all' } },
+              { label: 'Google', act: { go: 'used', usedCat: 'all', usedBrand: 'Google', usedPrice: 'all' } },
+              { label: 'OnePlus', act: { go: 'used', usedCat: 'all', usedBrand: 'OnePlus', usedPrice: 'all' } },
+              { label: 'OPPO', act: { go: 'used', usedCat: 'all', usedBrand: 'OPPO', usedPrice: 'all' } },
+              { label: 'iQOO', act: { go: 'used', usedCat: 'all', usedBrand: 'iQOO', usedPrice: 'all' } },
+              { label: 'Xiaomi / Redmi', act: { go: 'used', usedCat: 'all', usedBrand: 'Xiaomi', usedPrice: 'all' } },
+              { label: 'Lenovo', act: { go: 'used', usedCat: 'laptops', usedBrand: 'Lenovo', usedPrice: 'all' } },
+              { label: 'Dell', act: { go: 'used', usedCat: 'laptops', usedBrand: 'Dell', usedPrice: 'all' } },
+              { label: 'Sony', act: { go: 'used', usedCat: 'accessories', usedBrand: 'Sony', usedPrice: 'all' } }
+            ],
+            grid2: true
           }
         ]
       },
@@ -1727,6 +1740,7 @@
         return;
       }
       if (act.go === 'used') {
+        if (act.usedCat !== undefined) state.usedCat = act.usedCat;
         if (act.usedBrand !== undefined) { state.usedBrand = act.usedBrand; document.getElementById('usedBrandFilter').value = act.usedBrand; }
         if (act.usedPrice !== undefined) { state.usedPrice = act.usedPrice; document.getElementById('usedPriceFilter').value = act.usedPrice; }
         goTo('used');
@@ -2197,7 +2211,7 @@
       // Honest Media Controls (no fake multi-angle crops!)
       const mediaGrid = document.getElementById('detailMediaGrid');
       if (vidUrl && isUsed) {
-        mediaGrid.innerHTML = `<button id="detailOpenFullVidBtn" type="button" class="col-span-3 min-h-[42px] rounded-xl border border-[#99F6E4] bg-[#F0FDFA] hover:bg-[#CCFBF1] p-3 text-center text-xs font-extrabold text-[#115E59] cursor-pointer"><span aria-hidden="true">⤢</span> Open Full-Screen Video (${esc(item.videoDuration || '0:09')})</button>`;
+        mediaGrid.innerHTML = `<button id="detailOpenFullVidBtn" type="button" class="col-span-3 min-h-[42px] rounded-xl border border-[#99F6E4] bg-[#F0FDFA] hover:bg-[#CCFBF1] p-3 text-center text-xs font-extrabold text-[#115E59] cursor-pointer"><span aria-hidden="true">⤢</span> Open Full-Screen Video</button>`;
         const fullVidBtn = document.getElementById('detailOpenFullVidBtn');
         if (fullVidBtn) fullVidBtn.onclick = () => {
           const uIdx = usedPhones.findIndex(x => x.id === item.id);
@@ -2254,7 +2268,7 @@
         const uIdx = usedPhones.findIndex(x => x.id === item.id);
         const dekhoSub = dekhoBtn.querySelector('.text-teal-50');
         if (dekhoSub) dekhoSub.textContent = vidUrl
-          ? (item.isSampleVideo ? `Sample walkthrough clip (${item.videoDuration || '0:09'}) — confirm live at shop` : `Preview walkthrough clip (${item.videoDuration || '0:09'}) — inspect at counter`)
+          ? (item.isSampleVideo ? 'Sample walkthrough video — confirm live at pickup' : 'Preview walkthrough video — inspect at pickup')
           : 'Open preview card & checklist';
         dekhoBtn.onclick = () => openReel(uIdx >= 0 ? uIdx : 0, dekhoBtn);
       } else {
@@ -2286,7 +2300,7 @@
       document.getElementById('detailPhotosGallery').innerHTML = vidUrl ? `<div class="col-span-2 sm:col-span-4 flex flex-col sm:flex-row items-center gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
           <video controls muted playsinline preload="metadata" src="${esc(vidUrl)}" class="w-44 h-72 rounded-2xl object-contain bg-[#0F172A] shrink-0"></video>
           <div class="space-y-2 text-left">
-            <div class="text-sm font-extrabold text-[#0F172A]">${item.isSampleVideo ? 'Sample Demo Video Walkthrough' : 'Unit Preview Video'} (${esc(item.videoDuration || 'MP4')})</div>
+            <div class="text-sm font-extrabold text-[#0F172A]">${item.isSampleVideo ? 'Sample Demo Video Walkthrough' : 'Unit Preview Video'}</div>
             <div class="text-xs text-[#475569]">In the live marketplace, shops upload a fresh video of the exact handset before listing so you can inspect frame, screen &amp; camera condition prior to visiting.</div>
           </div>
         </div>` : photoUrl ? `<div class="col-span-2 sm:col-span-4 flex flex-col sm:flex-row items-center gap-5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
@@ -2477,10 +2491,19 @@
       playSeqAt(seqState.pos || 0);
     }
 
+    function matchUsedPrice(price, rule) {
+      if (!rule || rule === 'all') return true;
+      if (rule === 'under-15k') return price < 15000;
+      if (rule === '15-30k') return price >= 15000 && price < 30000;
+      if (rule === '30-50k') return price >= 30000 && price < 50000;
+      if (rule === '50k+') return price >= 50000;
+      return true;
+    }
+
     function getFilteredUsed() {
       return usedPhones.filter(u =>
         (state.usedBrand === 'all' || u.brand === state.usedBrand) &&
-        (state.usedPrice === 'all' || (state.usedPrice === '60000' ? u.price >= 35000 : u.price <= Number(state.usedPrice)))
+        matchUsedPrice(u.price, state.usedPrice)
       ).sort((a, b) => (b.video ? 1 : 0) - (a.video ? 1 : 0));
     }
 
@@ -2557,7 +2580,7 @@
                   ${u.mrp ? `<span class="text-[11px] text-[#475569] line-through tabular-nums truncate">${fmtINR(u.mrp)}</span>` : ''}
                 </div>
                 <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#CCFBF1] text-[#115E59]' : 'bg-[#FEF3C7] text-[#92400E]'} text-[10px] font-bold max-w-full truncate">
-                  ${hasVid ? `● Clip ${esc(u.videoDuration || '0:09')}` : 'Sample unit'} • ${esc(u.shop)}
+                  ${esc(u.shop)}
                 </div>
               </button>
               <div class="flex items-center gap-1.5 pt-2 mt-auto border-t border-[#F1F5F9]">
@@ -2667,7 +2690,7 @@
         };
         if (reelState.playing) vid.play().catch(() => {});
         else vid.pause();
-        document.getElementById('reelStepPill').textContent = `${u.isSampleVideo ? 'Sample Demo Video' : 'Preview Unit Video'} • ${u.videoDuration || ''}`;
+        document.getElementById('reelStepPill').textContent = u.isSampleVideo ? 'Sample Demo Video' : 'Preview Unit Video';
         document.getElementById('reelCaption').textContent = `Demo walkthrough • ${u.spec}`;
         if (foot) foot.textContent = u.isSampleVideo ? 'Sample demo clip — live marketplace requires shop-recorded video of exact IMEI unit' : 'Preview clip — confirm live condition & GST bill at counter';
       } else {
@@ -2735,10 +2758,11 @@
 
         const list = showPhones ? getFilteredUsed() : [];
         renderUsedReels(showPhones ? getFilteredUsed() : usedPhones);
+        const matchExtra = x => (state.usedBrand === 'all' || x.brand === state.usedBrand) && matchUsedPrice(x.price, state.usedPrice);
         const extraCards = [];
-        if (showLaptops) usedLaptops.forEach(l => extraCards.push({ kind: 'Laptop', icon: 'laptop', id: l.id, name: l.name, spec: l.spec, shop: l.shop, zone: l.zone, price: l.price }));
-        if (showTablets) usedTablets.forEach(t => extraCards.push({ kind: 'Tablet', icon: 'tablet', id: t.id, name: t.name, spec: t.spec, shop: t.shop, zone: t.zone, price: t.price }));
-        if (showAcc) usedAccessories.forEach(a => extraCards.push({ kind: 'Accessory', icon: 'audio', id: a.id, name: a.name, spec: a.spec, shop: a.shop, zone: a.zone, price: a.price }));
+        if (showLaptops) usedLaptops.filter(matchExtra).forEach(l => extraCards.push({ kind: 'Laptop', icon: 'laptop', id: l.id, name: l.name, spec: l.spec, shop: l.shop, zone: l.zone, price: l.price }));
+        if (showTablets) usedTablets.filter(matchExtra).forEach(t => extraCards.push({ kind: 'Tablet', icon: 'tablet', id: t.id, name: t.name, spec: t.spec, shop: t.shop, zone: t.zone, price: t.price }));
+        if (showAcc) usedAccessories.filter(matchExtra).forEach(a => extraCards.push({ kind: 'Accessory', icon: 'audio', id: a.id, name: a.name, spec: a.spec, shop: a.shop, zone: a.zone, price: a.price }));
 
         const totalShown = list.length + extraCards.length;
         document.getElementById('usedCountLabel').textContent = `${totalShown} used item${totalShown === 1 ? '' : 's'}`;
@@ -2765,7 +2789,7 @@
                   ? `<video muted playsinline preload="metadata" src="${esc(safeUrl(u.video))}#t=0.5" class="w-full h-full object-cover"></video>`
                   : `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(safeUrl(u.img))}" alt="${esc(u.name)}" class="max-h-full max-w-full object-contain hover:scale-105 transition-transform" />`}
               </button>
-              <button data-reel-idx="${rIdx}" type="button" class="absolute bottom-2 right-2 min-h-[32px] px-2.5 py-1 rounded-full ${u.video ? 'bg-[#0F766E] hover:bg-[#115E59]' : 'bg-[#0F172A]/90 hover:bg-[#1D4ED8]'} text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer">${u.video ? `⤢ Clip ${esc(u.videoDuration || '')}` : '▶ Preview'}</button>
+              <button data-reel-idx="${rIdx}" type="button" class="absolute bottom-2 right-2 min-h-[32px] px-2.5 py-1 rounded-full ${u.video ? 'bg-[#0F766E] hover:bg-[#115E59]' : 'bg-[#0F172A]/90 hover:bg-[#1D4ED8]'} text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer">${u.video ? '⤢ Watch' : '▶ Preview'}</button>
             </div>
             <div class="flex flex-wrap gap-1.5 shrink-0">
               <span class="px-2 py-0.5 rounded-md bg-[#FEF3C7] text-[#92400E] text-[11px] font-bold">${u.grade === 'Sample' ? 'Used Phone' : esc(u.grade)}</span>
@@ -3057,7 +3081,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             ${usedPick.map(u => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-full">
               <button data-hub-used="${esc(u.id)}" type="button" class="rounded-xl border border-[#EEF2F6] h-[240px] shrink-0 w-full ${u.video ? 'bg-[#0F172A] p-0' : 'photo-stage p-2.5'} flex items-center justify-center relative overflow-hidden cursor-pointer" aria-label="View details for ${esc(u.name)}">
-                ${u.video ? `<video muted playsinline preload="metadata" src="${esc(safeUrl(u.video))}#t=0.5" class="home-seq-video w-full h-full object-cover"></video><span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#0F766E] text-white text-[10px] font-bold shadow-sm">${u.isSampleVideo ? 'Sample Clip' : 'Clip'} ${esc(u.videoDuration || '')}</span>` : `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(safeUrl(u.img))}" alt="${esc(u.name)}" class="max-h-full max-w-full object-contain" />`}
+                ${u.video ? `<video muted playsinline preload="metadata" src="${esc(safeUrl(u.video))}#t=0.5" class="home-seq-video w-full h-full object-cover"></video>` : `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(safeUrl(u.img))}" alt="${esc(u.name)}" class="max-h-full max-w-full object-contain" />`}
               </button>
               <div class="text-sm font-extrabold text-[#0F172A] truncate">${esc(u.name)}</div>
               <div class="flex items-center justify-between mt-auto"><span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(u.price)}</span><button data-hub-used="${esc(u.id)}" type="button" class="text-xs font-bold text-[#115E59] cursor-pointer">Details →</button></div>
