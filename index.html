@@ -69,7 +69,7 @@
       display: flex;
       flex-direction: column;
       width: 100%;
-      min-height: 404px;
+      min-height: 356px;
       height: 100%;
       background: #FFFFFF;
       border-radius: 16px;
@@ -78,6 +78,8 @@
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px -6px rgba(15, 23, 42, 0.04);
       transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
     }
+    .reel-slide-wrap { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .reel-slide-track { will-change: transform; }
     .reel-card:hover {
       transform: translateY(-3px);
       border-color: #93C5FD;
@@ -170,8 +172,8 @@
               <option value="gidc">GIDC, Vapi</option>
             </select>
           </label>
-          <button id="openOrdersBtn" type="button" class="min-h-[36px] sm:min-h-[38px] px-2.5 sm:px-3.5 rounded-xl border border-[#CBD5E1] bg-white hover:border-[#1D4ED8] text-[11px] sm:text-xs font-bold text-[#0F172A] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]">
-            Holds (<span id="ordersCount">0</span>)
+          <button id="openOrdersBtn" type="button" class="min-h-[36px] sm:min-h-[38px] px-2.5 sm:px-3.5 rounded-xl border border-[#CBD5E1] bg-white hover:border-[#4E048F] text-[11px] sm:text-xs font-bold text-[#0F172A] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E048F]">
+            Bag (<span id="ordersCount">0</span>)
           </button>
         </div>
       </div>
@@ -484,10 +486,16 @@
 
               <div id="keySpecsBlocks" class="space-y-5"></div>
 
-              <!-- Bottom Action Row (Matches Screenshot!) -->
-              <div class="flex flex-wrap items-center justify-end gap-2.5 pt-4 border-t border-[#EEF2F6]">
-                <button id="detailCmpBtn" type="button" class="px-5 py-2.5 rounded-xl border-2 border-[#EA580C] text-[#C2410C] text-xs font-extrabold cursor-pointer hover:bg-[#FFF7ED]">Add To Compare</button>
-                <button id="seeFullSpecsBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] text-xs font-extrabold cursor-pointer hover:bg-[#FFEDD5]">See Full Specs</button>
+              <!-- Bottom Action Row: Like, Add to Cart, Compare & Specs -->
+              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-[#EEF2F6]">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="detailLikeBtn" type="button" aria-pressed="false" class="min-h-[40px] px-4 py-2 rounded-xl bg-white border border-[#CBD5E1] hover:border-[#DC2626] text-[#0F172A] text-xs font-extrabold cursor-pointer">♡ Like</button>
+                  <button id="detailCartBtn" type="button" class="min-h-[40px] px-4 py-2 rounded-xl bg-[#4E048F] hover:bg-[#3B036D] text-white text-xs font-extrabold cursor-pointer">Add to Cart</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="detailCmpBtn" type="button" class="min-h-[40px] px-4 py-2 rounded-xl border-2 border-[#EA580C] text-[#C2410C] text-xs font-extrabold cursor-pointer hover:bg-[#FFF7ED]">Add To Compare</button>
+                  <button id="seeFullSpecsBtn" type="button" class="min-h-[40px] px-4 py-2 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] text-xs font-extrabold cursor-pointer hover:bg-[#FFEDD5]">See Full Specs</button>
+                </div>
               </div>
             </div>
           </div>
@@ -590,7 +598,7 @@
               <span class="inline-flex w-2.5 h-2.5 rounded-full bg-[#0F766E]"></span>
               Used Phone Listings
             </h2>
-            <p class="text-xs text-[#475569]">Videos play one-by-one. Tap <strong>↻ Replay</strong> to watch again, or tap any card for full specs &amp; hold.</p>
+            <p class="text-xs text-[#475569]">Short videos play one-by-one and auto-slide to the phone photo when finished. <strong>Slide right</strong> to rewatch the video, or tap any card to open specs, like, add to cart &amp; hold.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <span id="reelQueueStatus" role="status" aria-live="polite" class="text-[11px] font-bold text-[#0F766E] bg-[#ECFDF5] border border-[#6EE7B7] px-2.5 py-1 rounded-full">Ready</span>
@@ -1185,13 +1193,14 @@
     </div>
   </div>
 
-  <!-- MODAL: MY HOLDS & REQUESTS -->
+  <!-- MODAL: MY BAG, LIKED & HOLDS -->
   <div id="ordersModal" role="dialog" aria-modal="true" aria-labelledby="ordersModalTitle" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-3">
-        <h3 id="ordersModalTitle" class="text-base font-extrabold text-[#0F172A]">My Holds, Offers &amp; Requests</h3>
+        <h3 id="ordersModalTitle" class="text-base font-extrabold text-[#0F172A]">My Cart, Liked &amp; Holds</h3>
         <button id="closeOrdersModal" type="button" class="min-h-[38px] px-3 rounded-lg border border-[#CBD5E1] text-xs font-semibold text-[#334155] hover:border-[#0F172A] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]">Close</button>
       </div>
+      <div id="bagTabs" class="grid grid-cols-3 gap-1.5 text-xs"></div>
       <div id="ordersList" class="space-y-2.5 text-xs"></div>
     </div>
   </div>
@@ -1239,7 +1248,9 @@
         localStorage.setItem(STORE_KEY, JSON.stringify({
           zone: state.zone,
           compareIds: state.compareIds,
-          orders: state.orders
+          orders: state.orders,
+          cart: state.cart,
+          likes: state.likes
         }));
       } catch (_) {}
     }
@@ -1350,15 +1361,15 @@
     const usedPhones = [
       { id: 'u4', brand: 'Apple', name: 'Apple iPhone 13', spec: '128GB • Battery 84% • GST Bill', price: 27500, mrp: 59900, grade: 'Good', isSampleVideo: false, shop: 'Verified Partner #102', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13.jpg', video: './videos/iphone-13-used.mp4', videoDuration: '0:09', cond: 'Sample listing: minor frame mark, Face ID & True Tone noted as working. Confirm live at counter.', shops: ['s2'],
         full: { Display: '6.1" Super Retina XDR OLED', Processor: 'Apple A15 Bionic', 'RAM & Storage': '4GB / 128GB', 'Rear Camera': '12MP OIS + 12MP UW', 'Front Camera': '12MP TrueDepth', Battery: '84% health (confirm at pickup)', OS: 'iOS 18 ready', Build: 'IP68, Aluminum frame' } },
-      { id: 'u11', brand: 'Apple', name: 'Apple iPhone 15', spec: '128GB • Sample Unit • Confirm Bill', price: 42499, mrp: 79900, grade: 'Sample', isSampleVideo: true, shop: 'Verified Partner #102', zone: 'gunjan', img: '', video: './videos/iphone-15-used.mp4', videoDuration: '0:09', cond: 'Sample demo video listing — inspect frame, camera & battery live at pickup.', shops: ['s2'],
+      { id: 'u11', brand: 'Apple', name: 'Apple iPhone 15', spec: '128GB • Sample Unit • Confirm Bill', price: 42499, mrp: 79900, grade: 'Sample', isSampleVideo: true, shop: 'Verified Partner #102', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15.jpg', video: './videos/iphone-15-used.mp4', videoDuration: '0:09', cond: 'Sample demo video listing — inspect frame, camera & battery live at pickup.', shops: ['s2'],
         full: { Display: '6.1" Super Retina XDR OLED', Processor: 'Apple A16 Bionic', 'RAM & Storage': '6GB / 128GB', 'Rear Camera': '48MP Main + 12MP Ultrawide', 'Front Camera': '12MP TrueDepth', Battery: 'Confirm exact % at pickup', OS: 'iOS 18 ready', Build: 'Dynamic Island, USB-C, IP68' } },
-      { id: 'u7', brand: 'Samsung', name: 'Samsung Galaxy S24 Ultra 5G', spec: '256GB • S-Pen • Sample Video', price: 64900, mrp: 129999, grade: 'Sample', isSampleVideo: true, shop: 'Verified Partner #103', zone: 'chala', img: '', video: './videos/samsung-s24-ultra-used.mp4', videoDuration: '0:09', cond: 'Sample demo video listing — confirm titanium frame, S-Pen & bill at pickup.', shops: ['s3'],
+      { id: 'u7', brand: 'Samsung', name: 'Samsung Galaxy S24 Ultra 5G', spec: '256GB • S-Pen • Sample Video', price: 64900, mrp: 129999, grade: 'Sample', isSampleVideo: true, shop: 'Verified Partner #103', zone: 'chala', img: 'https://fdn.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-5g.jpg', video: './videos/samsung-s24-ultra-used.mp4', videoDuration: '0:09', cond: 'Sample demo video listing — confirm titanium frame, S-Pen & bill at pickup.', shops: ['s3'],
         full: { Display: '6.8" QHD+ Dynamic AMOLED 2X, 120Hz', Processor: 'Snapdragon 8 Gen 3 for Galaxy', 'RAM & Storage': '12GB / 256GB', 'Rear Camera': '200MP + 50MP 5x + 10MP 3x + 12MP UW', 'Front Camera': '12MP AF', Battery: '5000 mAh, 45W wired', OS: 'One UI (Galaxy AI)', Build: 'Titanium frame, Built-in S-Pen, IP68' } },
-      { id: 'u9', brand: 'Google', name: 'Google Pixel 8 Pro', spec: '128GB • Flagship Cam • Sample Video', price: 43900, mrp: 105599, grade: 'Sample', isSampleVideo: true, shop: 'Verified Partner #105', zone: 'gidc', img: '', video: './videos/google-pixel-8-pro-used.mp4', videoDuration: '0:09', cond: 'Sample demo video listing — confirm matte back, camera bar & GST bill at pickup.', shops: ['s5'],
+      { id: 'u9', brand: 'Google', name: 'Google Pixel 8 Pro', spec: '128GB • Flagship Cam • Sample Video', price: 43900, mrp: 105599, grade: 'Sample', isSampleVideo: true, shop: 'Verified Partner #105', zone: 'gidc', img: 'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg', video: './videos/google-pixel-8-pro-used.mp4', videoDuration: '0:09', cond: 'Sample demo video listing — confirm matte back, camera bar & GST bill at pickup.', shops: ['s5'],
         full: { Display: '6.7" Super Actua LTPO OLED, 120Hz', Processor: 'Google Tensor G3', 'RAM & Storage': '12GB / 128GB', 'Rear Camera': '50MP OIS + 48MP 5x + 48MP UW', 'Front Camera': '10.5MP AF', Battery: '5050 mAh, 30W wired', OS: 'Android (7 Yrs Updates)', Build: 'Gorilla Glass Victus 2, IP68' } },
-      { id: 'u8', brand: 'Samsung', name: 'Samsung Galaxy S21 Ultra 5G', spec: '256GB • 100x Zoom • Sample Video', price: 38500, mrp: 73600, grade: 'Sample', isSampleVideo: true, shop: 'Verified Partner #101', zone: 'gunjan', img: '', video: './videos/samsung-s21-ultra-used.mp4', videoDuration: '0:09', cond: 'Sample demo video listing — check display, zoom lenses & battery at pickup.', shops: ['s1'],
+      { id: 'u8', brand: 'Samsung', name: 'Samsung Galaxy S21 Ultra 5G', spec: '256GB • 100x Zoom • Sample Video', price: 38500, mrp: 73600, grade: 'Sample', isSampleVideo: true, shop: 'Verified Partner #101', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s21-ultra-5g-.jpg', video: './videos/samsung-s21-ultra-used.mp4', videoDuration: '0:09', cond: 'Sample demo video listing — check display, zoom lenses & battery at pickup.', shops: ['s1'],
         full: { Display: '6.8" QHD+ AMOLED 2X, 120Hz', Processor: 'Exynos 2100', 'RAM & Storage': '12GB / 256GB', 'Rear Camera': '108MP + 10MP 10x + 10MP 3x + 12MP UW', 'Front Camera': '40MP AF', Battery: '5000 mAh, 25W wired', OS: 'One UI (Android)', Build: 'Gorilla Glass Victus, IP68' } },
-      { id: 'u10', brand: 'OPPO', name: 'OPPO Reno15 5G', spec: '256GB • Portrait Cam • Sample Video', price: 58700, mrp: 74999, grade: 'Sample', isSampleVideo: true, shop: 'Verified Partner #104', zone: 'chala', img: '', video: './videos/oppo-reno15-used.mp4', videoDuration: '0:09', cond: 'Sample demo video listing — confirm exact variant & warranty at pickup.', shops: ['s4'],
+      { id: 'u10', brand: 'OPPO', name: 'OPPO Reno15 5G', spec: '256GB • Portrait Cam • Sample Video', price: 58700, mrp: 74999, grade: 'Sample', isSampleVideo: true, shop: 'Verified Partner #104', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno15.jpg', video: './videos/oppo-reno15-used.mp4', videoDuration: '0:09', cond: 'Sample demo video listing — confirm exact variant & warranty at pickup.', shops: ['s4'],
         full: { Display: 'AMOLED 120Hz Display', Processor: 'Confirm chipset at pickup', 'RAM & Storage': 'Confirm variant / 256GB', 'Rear Camera': 'Multi-camera portrait setup', 'Front Camera': 'High-res AF selfie', Battery: 'Fast-charge support', OS: 'ColorOS (Android)', Build: 'Slim glass finish' } },
       { id: 'u1', brand: 'Apple', name: 'Apple iPhone 14', spec: '128GB • Battery 89% • With Bill', price: 34500, mrp: 59900, grade: 'Good', isSampleVideo: false, shop: 'Verified Partner #103', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14.jpg', cond: 'Sample listing: original screen, clean body, GST bill included. Inspect live at pickup.', shops: ['s3'],
         full: { Display: '6.1" Super Retina XDR OLED', Processor: 'Apple A15 Bionic', 'RAM & Storage': '6GB / 128GB', 'Rear Camera': '12MP OIS + 12MP Ultrawide', 'Front Camera': '12MP TrueDepth', Battery: '89% health (confirm at pickup)', OS: 'iOS 18 ready', Build: 'IP68, Ceramic Shield' } },
@@ -1437,6 +1448,9 @@
       laptopCond: 'All',
       tabletCond: 'All',
       orders: Array.isArray(saved && saved.orders) ? saved.orders : [],
+      cart: Array.isArray(saved && saved.cart) ? saved.cart : [],
+      likes: Array.isArray(saved && saved.likes) ? saved.likes : [],
+      bagTab: 'cart',
       timer: null,
       secs: 7199
     };
@@ -2064,37 +2078,32 @@
         return;
       }
       grid.innerHTML = shown.map(p => {
-        const inCmp = state.compareIds.includes(p.id);
         const typeLabel = p.type === 'Feature phone' ? 'Feature phone' : 'Smartphone';
         const priceStr = fmtPrice(p);
         const shopCount = (p.shops || []).length;
         const subNote = p.price > 0 ? (p.variants > 1 ? `${p.variants} variants • Ref. price` : 'Ref. price • Confirm at shop') : 'Quote only • Confirm variant price';
-        return `<article class="product-win p-3.5 flex flex-col gap-2.5 h-full">
-          <button data-open="${esc(p.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-[184px] shrink-0 p-3 flex items-center justify-center relative cursor-pointer w-full overflow-hidden">
-            ${phoneThumbHtml(p, 'max-h-full max-w-full object-contain transition-transform hover:scale-105', false)}
-          </button>
+        return `<article role="button" tabindex="0" data-open="${esc(p.id)}" aria-label="Open details for ${esc(p.name)}" class="product-win p-3.5 flex flex-col gap-2.5 h-full cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E048F]">
+          <div class="photo-stage rounded-xl border border-[#EEF2F6] h-[200px] shrink-0 p-3 flex items-center justify-center relative w-full overflow-hidden">
+            ${phoneThumbHtml(p, 'max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105', false)}
+          </div>
           <div class="flex flex-wrap gap-1.5 shrink-0">
             <span class="px-2 py-0.5 rounded-md ${shopCount ? 'bg-[#ECFDF5] text-[#047857]' : 'bg-[#FFFBEB] text-[#B45309]'} text-[11px] font-bold">${shopCount ? shopCount + ' sample shop' + (shopCount > 1 ? 's' : '') : 'Request quote'}</span>
             <span class="px-2 py-0.5 rounded-md ${p.type === 'Feature phone' ? 'bg-[#F3E8FF] text-[#6B21A8]' : 'bg-[#EFF6FF] text-[#1D4ED8]'} text-[11px] font-bold">${esc(typeLabel)}</span>
           </div>
           <div class="space-y-1">
-            <button data-open="${esc(p.id)}" type="button" class="text-left text-sm font-extrabold text-[#0F172A] hover:text-[#1D4ED8] cursor-pointer leading-snug line-clamp-2 min-h-[2.5rem] block w-full">${esc(p.name)}</button>
+            <h3 class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#4E048F] leading-snug line-clamp-2 min-h-[2.5rem]">${esc(p.name)}</h3>
             <div class="text-xs text-[#475569] truncate">${esc(p.spec || p.brand)}</div>
           </div>
-          <div class="mt-auto pt-1 space-y-2.5">
-            <div>
-              <div class="${p.priceHigh > p.price ? 'text-base' : 'text-xl'} font-extrabold tabular-nums text-[#0F172A] truncate">${esc(priceStr)}</div>
-              <div class="text-[11px] text-[#475569] truncate">${esc(subNote)}</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button data-open="${esc(p.id)}" type="button" class="flex-1 min-h-[38px] py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">${p.price > 0 ? 'Specs &amp; shops' : 'Specs &amp; quote'}</button>
-              <button data-cmp="${esc(p.id)}" type="button" aria-pressed="${inCmp}" class="min-h-[38px] px-3 py-2 rounded-xl border text-xs font-bold cursor-pointer ${inCmp ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-[#1D4ED8] border-[#CBD5E1] hover:border-[#1D4ED8]'}">${inCmp ? '✓ Added' : '+ Compare'}</button>
-            </div>
+          <div class="mt-auto pt-2 border-t border-[#F1F5F9]">
+            <div class="${p.priceHigh > p.price ? 'text-base' : 'text-xl'} font-extrabold tabular-nums text-[#0F172A] truncate">${esc(priceStr)}</div>
+            <div class="text-[11px] text-[#475569] truncate">${esc(subNote)}</div>
           </div>
         </article>`;
       }).join('');
-      grid.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openDetail('new', b.dataset.open)));
-      grid.querySelectorAll('[data-cmp]').forEach(b => b.addEventListener('click', () => toggleCompare(b.dataset.cmp)));
+      grid.querySelectorAll('[data-open]').forEach(el => {
+        el.addEventListener('click', () => openDetail('new', el.dataset.open));
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail('new', el.dataset.open); } });
+      });
       moreWrap.classList.toggle('hidden', list.length <= state.newLimit);
       document.getElementById('newLoadMoreBtn').textContent = `Load more (${Math.min(24, list.length - state.newLimit)} more)`;
     }
@@ -2283,7 +2292,7 @@
         dekhoBtn.classList.add('hidden');
       }
 
-      // Compare buttons
+      // Compare, Like & Add to Cart inside Detail Page
       const syncCmpBtn = (btn) => {
         btn.classList.toggle('hidden', isUsed);
         if (!isUsed) {
@@ -2295,6 +2304,28 @@
       };
       syncCmpBtn(document.getElementById('detailCmpBtn'));
       syncCmpBtn(document.getElementById('detailTopCmpBtn'));
+
+      const detailKey = `${isUsed ? 'used' : 'new'}:${item.id}`;
+      const detailPayload = { key: detailKey, kind: isUsed ? 'Used Phone' : 'New Phone', name: item.name, spec: item.spec || item.brand, price: item.price || 0, shop: isUsed ? item.shop : (itemShops.length ? 'Verified Local Shop' : 'Request Quote'), zone: isUsed ? item.zone : state.zone, img: photoUrl };
+      const likeBtn = document.getElementById('detailLikeBtn');
+      if (likeBtn) {
+        const refreshLike = () => {
+          const liked = isLiked(detailKey);
+          likeBtn.textContent = liked ? '♥ Liked' : '♡ Like';
+          likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+          likeBtn.className = `min-h-[40px] px-4 py-2 rounded-xl border text-xs font-extrabold cursor-pointer ${liked ? 'bg-[#FEF2F2] border-[#FCA5A5] text-[#DC2626]' : 'bg-white border-[#CBD5E1] hover:border-[#DC2626] text-[#0F172A]'}`;
+        };
+        refreshLike();
+        likeBtn.onclick = () => { toggleLikeItem(detailPayload); refreshLike(); };
+      }
+      const cartBtn = document.getElementById('detailCartBtn');
+      if (cartBtn) {
+        cartBtn.textContent = isInCart(detailKey) ? '✓ In Cart' : 'Add to Cart';
+        cartBtn.onclick = () => {
+          addToCartItem(detailPayload);
+          cartBtn.textContent = '✓ In Cart';
+        };
+      }
 
       // Full specifications table
       document.getElementById('fullSpecsTable').innerHTML = Object.entries(itemFull).map(([key, val]) => `
@@ -2401,6 +2432,44 @@
     let reelState = { idx: 0, step: 0, playing: true, timer: null };
     let seqState = { pos: 0, timeoutId: null, intervalId: null, ordered: [], doneSet: new Set() };
 
+    function setReelCardSlide(card, toPhoto, autoReplay = false) {
+      if (!card || card.dataset.hasVid !== '1') return;
+      const track = card.querySelector('.reel-slide-track');
+      const vid = card.querySelector('.reel-card-video');
+      const dotVid = card.querySelector('.dot-vid');
+      const dotImg = card.querySelector('.dot-img');
+      const badge = card.querySelector('.reel-card-badge');
+      const bar = card.querySelector('.reel-hover-bar');
+      const isSample = card.dataset.isSample === '1';
+
+      if (toPhoto) {
+        card.dataset.slide = 'photo';
+        if (track) track.style.transform = 'translateX(-50%)';
+        if (vid) vid.pause();
+        if (dotVid) dotVid.className = 'dot-vid w-1.5 h-1.5 rounded-full bg-white/50 transition-all';
+        if (dotImg) dotImg.className = 'dot-img w-3.5 h-1.5 rounded-full bg-white transition-all';
+        if (badge) {
+          badge.textContent = 'Photo';
+          badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#0F172A]/85 text-white text-[10px] font-bold shadow-sm';
+        }
+        if (bar) bar.classList.add('hidden');
+      } else {
+        card.dataset.slide = 'video';
+        if (track) track.style.transform = 'translateX(0%)';
+        if (dotVid) dotVid.className = 'dot-vid w-3.5 h-1.5 rounded-full bg-white transition-all';
+        if (dotImg) dotImg.className = 'dot-img w-1.5 h-1.5 rounded-full bg-white/50 transition-all';
+        if (badge) {
+          badge.textContent = autoReplay ? '● PLAYING' : (isSample ? 'Sample Video' : 'Preview Video');
+          badge.className = `reel-card-badge px-2 py-0.5 rounded-md ${autoReplay ? 'bg-[#DC2626]' : 'bg-[#0F766E]'} text-white text-[10px] font-bold shadow-sm`;
+        }
+        if (autoReplay && vid) {
+          vid.currentTime = 0;
+          vid.onended = () => setReelCardSlide(card, true, false);
+          vid.play().catch(() => {});
+        }
+      }
+    }
+
     function stopUsedReelSequence() {
       if (seqState.timeoutId) { clearTimeout(seqState.timeoutId); seqState.timeoutId = null; }
       if (seqState.intervalId) { clearInterval(seqState.intervalId); seqState.intervalId = null; }
@@ -2411,19 +2480,15 @@
         const img = card.querySelector('.reel-card-img');
         const bar = card.querySelector('.reel-hover-bar');
         const badge = card.querySelector('.reel-card-badge');
-        const replayBtn = card.querySelector('.reel-replay-btn');
         card.classList.remove('ring-2', 'ring-[#0F766E]', 'shadow-xl');
         if (vid) { vid.pause(); vid.onended = null; vid.ontimeupdate = null; vid.onerror = null; }
         if (img) img.style.transform = 'scale(1)';
         if (bar) bar.classList.add('hidden');
-        if (badge) {
+        if (badge && card.dataset.slide !== 'photo') {
           const hasVid = card.dataset.hasVid === '1';
           const isSample = card.dataset.isSample === '1';
           badge.textContent = hasVid ? (isSample ? 'Sample Video' : 'Preview Video') : 'Shop Card';
           badge.className = `reel-card-badge px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#0F766E]' : 'bg-[#1D4ED8]'} text-white text-[10px] font-bold shadow-sm`;
-        }
-        if (replayBtn) {
-          replayBtn.textContent = seqState.doneSet.has(Number(card.dataset.seqPos)) ? '↻ Replay' : '▶ Play';
         }
       });
     }
@@ -2451,18 +2516,23 @@
       const bar = card.querySelector('.reel-hover-bar');
       const fill = card.querySelector('.reel-hover-fill');
       const badge = card.querySelector('.reel-card-badge');
-      const replayBtn = card.querySelector('.reel-replay-btn');
 
+      if (vid) setReelCardSlide(card, false, false);
       if (bar) bar.classList.remove('hidden');
       if (badge) {
         badge.textContent = '● PLAYING';
         badge.className = 'reel-card-badge px-2 py-0.5 rounded-md bg-[#DC2626] text-white text-[10px] font-bold';
       }
-      if (replayBtn) replayBtn.textContent = '↻ Replay';
 
-      const advance = () => {
+      const advance = (finishedVid) => {
         seqState.doneSet.add(seqState.pos);
-        if (!state.autoplayPaused && !document.hidden) playSeqAt(seqState.pos + 1);
+        // Auto-slide from video -> crisp phone photo after playback completes!
+        if (finishedVid && card.dataset.hasVid === '1') {
+          setReelCardSlide(card, true, false);
+        }
+        if (!state.autoplayPaused && !document.hidden) {
+          seqState.timeoutId = setTimeout(() => playSeqAt(seqState.pos + 1), finishedVid ? 380 : 80);
+        }
       };
 
       if (vid) {
@@ -2470,17 +2540,17 @@
         vid.ontimeupdate = () => {
           if (fill && vid.duration) fill.style.width = `${Math.min(100, (vid.currentTime / vid.duration) * 100)}%`;
         };
-        vid.onended = advance;
-        vid.onerror = () => { seqState.timeoutId = setTimeout(advance, 1200); };
+        vid.onended = () => advance(true);
+        vid.onerror = () => { seqState.timeoutId = setTimeout(() => advance(true), 1200); };
         vid.play().catch(() => {
-          seqState.timeoutId = setTimeout(advance, 5000);
+          seqState.timeoutId = setTimeout(() => advance(true), 5000);
         });
       } else {
         let step = 0;
         const tick = () => {
           if (step >= reelSteps.length) {
             if (seqState.intervalId) { clearInterval(seqState.intervalId); seqState.intervalId = null; }
-            advance();
+            advance(false);
             return;
           }
           const st = reelSteps[step];
@@ -2562,58 +2632,93 @@
         const isSample = !!u.isSampleVideo;
         const pct = u.mrp && u.mrp > u.price ? Math.round(((u.mrp - u.price) / u.mrp) * 100) : 0;
         const mediaHtml = hasVid
-          ? `<video muted playsinline preload="metadata" src="${esc(safeUrl(u.video))}#t=0.5" class="reel-card-video w-full h-full object-cover bg-[#0F172A]"></video>`
+          ? `<div class="reel-slide-track flex w-[200%] h-full transition-transform duration-500 ease-out" style="transform:translateX(0%);">
+              <div class="w-1/2 h-full relative bg-[#0F172A] shrink-0">
+                <video muted playsinline preload="metadata" src="${esc(safeUrl(u.video))}#t=0.5" class="reel-card-video w-full h-full object-cover bg-[#0F172A]"></video>
+              </div>
+              <div class="w-1/2 h-full relative bg-white p-4 flex items-center justify-center shrink-0">
+                ${mediaThumbHtml(u.img, u.name, 'new', u.brand, 'max-h-full max-w-full object-contain', 'w-7 h-7')}
+              </div>
+            </div>
+            <div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2 py-1 rounded-full bg-black/40 backdrop-blur-sm pointer-events-none" aria-hidden="true">
+              <span class="dot-vid w-3.5 h-1.5 rounded-full bg-white transition-all"></span>
+              <span class="dot-img w-1.5 h-1.5 rounded-full bg-white/50 transition-all"></span>
+            </div>`
           : `<div class="w-full h-full flex items-center justify-center p-5 bg-white relative">
-              <img referrerpolicy="no-referrer" loading="lazy" src="${esc(safeUrl(u.img))}" alt="${esc(u.name)}" class="reel-card-img max-h-48 max-w-full object-contain transition-transform duration-700 ease-out" />
-              <span aria-hidden="true" class="w-11 h-11 rounded-full bg-white/95 shadow-lg border border-[#E2E8F0] text-[#0F172A] flex items-center justify-center text-sm pl-0.5 absolute">▶</span>
+              <img referrerpolicy="no-referrer" loading="lazy" src="${esc(safeUrl(u.img))}" alt="${esc(u.name)}" class="reel-card-img max-h-48 max-w-full object-contain transition-transform duration-700 ease-out" onerror="handleImgFail(this)" />
+              <div class="hidden w-full h-full flex-col items-center justify-center">${fallbackBoxHtml(u.brand, 'Smartphone', false)}</div>
             </div>`;
         return `
-          <article data-seq-pos="${seqPos}" data-reel-idx="${i}" data-has-vid="${hasVid ? '1' : '0'}" data-is-sample="${isSample ? '1' : '0'}" class="reel-card shrink-0 text-left group">
-            <button data-seq-detail="${esc(u.id)}" type="button" class="relative w-full h-[252px] shrink-0 bg-[#F8FAFC] overflow-hidden border-b border-[#F1F5F9] cursor-pointer block text-left" aria-label="View details for ${esc(u.name)}">
+          <article role="button" tabindex="0" data-seq-pos="${seqPos}" data-reel-idx="${i}" data-has-vid="${hasVid ? '1' : '0'}" data-is-sample="${isSample ? '1' : '0'}" data-slide="${hasVid ? 'video' : 'photo'}" data-seq-detail="${esc(u.id)}" aria-label="View details for ${esc(u.name)}" class="reel-card shrink-0 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E048F]">
+            <div class="reel-slide-wrap relative w-full h-[252px] shrink-0 bg-[#F8FAFC] overflow-hidden border-b border-[#F1F5F9]">
               <div class="reel-hover-bar hidden absolute top-0 left-0 right-0 h-1 bg-black/20 z-20"><div class="reel-hover-fill h-full bg-[#0F766E] transition-all duration-150" style="width:0%;"></div></div>
               <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-20 pointer-events-none">
                 <span class="reel-card-badge px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#0F766E]' : 'bg-[#1D4ED8]'} text-white text-[10px] font-bold shadow-sm">${hasVid ? (isSample ? 'Sample Video' : 'Preview Video') : 'Shop Card'}</span>
                 <span class="px-1.5 py-0.5 rounded-md bg-white/95 border border-[#CBD5E1] text-[#0F172A] text-[10px] font-bold shadow-sm">${esc(u.grade === 'Sample' ? 'Demo' : u.grade)}</span>
               </div>
               ${mediaHtml}
-            </button>
+            </div>
 
-            <div class="p-3 bg-white flex-1 flex flex-col justify-between gap-2">
-              <button data-seq-detail="${esc(u.id)}" type="button" class="w-full text-left cursor-pointer space-y-1">
-                <div class="text-[13px] font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] leading-snug truncate">${esc(u.name)}</div>
-                <div class="flex items-baseline gap-1.5 whitespace-nowrap overflow-hidden">
-                  ${pct > 0 ? `<span class="text-xs font-extrabold text-[#DC2626] shrink-0">-${pct}%</span>` : ''}
-                  <span class="text-base font-extrabold tabular-nums text-[#0F172A] shrink-0">${fmtINR(u.price)}</span>
-                  ${u.mrp ? `<span class="text-[11px] text-[#475569] line-through tabular-nums truncate">${fmtINR(u.mrp)}</span>` : ''}
-                </div>
-                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#CCFBF1] text-[#115E59]' : 'bg-[#FEF3C7] text-[#92400E]'} text-[10px] font-bold max-w-full truncate">
-                  ${esc(u.shop)}
-                </div>
-              </button>
-              <div class="flex items-center gap-1.5 pt-2 mt-auto border-t border-[#F1F5F9]">
-                <button data-seq-replay="${seqPos}" type="button" class="reel-replay-btn flex-1 min-h-[34px] py-1.5 rounded-lg bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-[11px] font-bold cursor-pointer">▶ Play</button>
-                <button data-seq-modal="${i}" type="button" class="min-h-[34px] px-2.5 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white text-[11px] font-bold cursor-pointer"><span aria-hidden="true">⤢</span> Full</button>
+            <div class="p-3 bg-white flex-1 flex flex-col justify-center gap-1.5">
+              <div class="text-[13px] font-extrabold text-[#0F172A] group-hover:text-[#4E048F] leading-snug truncate">${esc(u.name)}</div>
+              <div class="flex items-baseline gap-1.5 whitespace-nowrap overflow-hidden">
+                ${pct > 0 ? `<span class="text-xs font-extrabold text-[#DC2626] shrink-0">-${pct}%</span>` : ''}
+                <span class="text-base font-extrabold tabular-nums text-[#0F172A] shrink-0">${fmtINR(u.price)}</span>
+                ${u.mrp ? `<span class="text-[11px] text-[#475569] line-through tabular-nums truncate">${fmtINR(u.mrp)}</span>` : ''}
+              </div>
+              <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md ${hasVid ? 'bg-[#CCFBF1] text-[#115E59]' : 'bg-[#FEF3C7] text-[#92400E]'} text-[10px] font-bold max-w-full truncate w-fit">
+                ${esc(u.shop)}
               </div>
             </div>
           </article>`;
       }).join('');
 
-      row.querySelectorAll('[data-seq-detail]').forEach(el => {
-        el.addEventListener('click', () => {
+      row.querySelectorAll('[data-seq-detail]').forEach(card => {
+        let startX = null, wheelLock = 0;
+        const slideWrap = card.querySelector('.reel-slide-wrap');
+        if (slideWrap && card.dataset.hasVid === '1') {
+          slideWrap.addEventListener('pointerdown', e => {
+            startX = e.clientX;
+            card.dataset.justDragged = '';
+          });
+          slideWrap.addEventListener('pointerup', e => {
+            if (startX === null) return;
+            const dx = e.clientX - startX;
+            startX = null;
+            if (Math.abs(dx) > 32) {
+              card.dataset.justDragged = '1';
+              setTimeout(() => { card.dataset.justDragged = ''; }, 250);
+              if (dx > 0) setReelCardSlide(card, false, true);   // Swipe/slide RIGHT -> rewatch video!
+              else setReelCardSlide(card, true, false);          // Swipe/slide LEFT -> view phone photo!
+            }
+          });
+          slideWrap.addEventListener('pointercancel', () => { startX = null; });
+          slideWrap.addEventListener('wheel', e => {
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 18) {
+              e.preventDefault();
+              const now = Date.now();
+              if (now - wheelLock < 350) return;
+              wheelLock = now;
+              if (e.deltaX < 0) setReelCardSlide(card, false, true);  // Scroll/slide RIGHT -> rewatch video
+              else setReelCardSlide(card, true, false);               // Scroll/slide LEFT -> phone photo
+            }
+          }, { passive: false });
+        }
+        card.addEventListener('click', () => {
+          if (card.dataset.justDragged === '1') return;
           stopUsedReelSequence();
-          openDetail('used', el.dataset.seqDetail);
+          openDetail('used', card.dataset.seqDetail);
         });
-      });
-      row.querySelectorAll('[data-seq-replay]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          playSeqAt(Number(btn.dataset.seqReplay), true);
-        });
-      });
-      row.querySelectorAll('[data-seq-modal]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openReel(Number(btn.dataset.seqModal), btn);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            stopUsedReelSequence();
+            openDetail('used', card.dataset.seqDetail);
+          } else if (e.key === 'ArrowRight' && card.dataset.hasVid === '1') {
+            setReelCardSlide(card, false, true);
+          } else if (e.key === 'ArrowLeft' && card.dataset.hasVid === '1') {
+            setReelCardSlide(card, true, false);
+          }
         });
       });
     }
@@ -2795,7 +2900,7 @@
         grid.classList.toggle('hidden', !extraCards.length);
 
         const extraCardsHtml = extraCards.map(e => `
-          <article class="reel-card text-left group">
+          <article role="button" tabindex="0" data-uextra-open="${esc(e.id)}" aria-label="View details for ${esc(e.name)}" class="reel-card text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E048F]">
             <div class="relative w-full h-[252px] shrink-0 bg-white overflow-hidden border-b border-[#F1F5F9] p-4 flex items-center justify-center">
               <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-20 pointer-events-none">
                 <span class="px-2 py-0.5 rounded-md bg-[#0F766E] text-white text-[10px] font-bold shadow-sm">Used ${esc(e.kind)}</span>
@@ -2803,26 +2908,25 @@
               </div>
               ${mediaThumbHtml(e.img, e.name, e.icon, `Used ${e.kind}`, 'max-h-48 max-w-full object-contain group-hover:scale-105 transition-transform duration-300', 'w-7 h-7')}
             </div>
-            <div class="p-3 bg-white flex-1 flex flex-col justify-between gap-2">
-              <div class="space-y-1">
-                <div class="text-[13px] font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] leading-snug truncate">${esc(e.name)}</div>
-                <div class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(e.price)}</div>
-                <div class="text-[11px] text-[#475569] truncate">${esc(e.spec)}</div>
-                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#CCFBF1] text-[#115E59] text-[10px] font-bold max-w-full truncate">${esc(e.shop)}</div>
-              </div>
-              <div class="pt-2 mt-auto border-t border-[#F1F5F9]">
-                <button data-uextra-hold="${esc(e.id)}" type="button" class="w-full min-h-[34px] py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white text-[11px] font-bold cursor-pointer">Request Hold</button>
-              </div>
+            <div class="p-3 bg-white flex-1 flex flex-col justify-center gap-1">
+              <div class="text-[13px] font-extrabold text-[#0F172A] group-hover:text-[#4E048F] leading-snug truncate">${esc(e.name)}</div>
+              <div class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(e.price)}</div>
+              <div class="text-[11px] text-[#475569] truncate">${esc(e.spec)}</div>
+              <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#CCFBF1] text-[#115E59] text-[10px] font-bold max-w-full truncate w-fit">${esc(e.shop)}</div>
             </div>
           </article>`).join('');
 
         grid.innerHTML = phoneCardsHtml + extraCardsHtml;
-        document.querySelectorAll('[data-uopen]').forEach(b => b.addEventListener('click', () => openDetail('used', b.dataset.uopen)));
-        document.querySelectorAll('#usedGrid [data-reel-idx]').forEach(b => b.addEventListener('click', () => openReel(Number(b.dataset.reelIdx), b)));
-        document.querySelectorAll('[data-uextra-hold]').forEach(b => b.addEventListener('click', () => {
-          const item = extraCards.find(x => x.id === b.dataset.uextraHold);
-          if (item) createPass({ type: `Demo Used ${item.kind} Hold`, item: `${item.name} (${item.spec})`, shop: item.shop, area: zoneLabels[item.zone], price: item.price, fee: 0, kind: 'hold' }, b);
-        }));
+        grid.querySelectorAll('[data-uextra-open]').forEach(el => {
+          const openIt = () => {
+            const item = extraCards.find(x => x.id === el.dataset.uextraOpen);
+            if (!item) return;
+            const fullSrc = item.kind === 'Laptop' ? laptops.find(x => x.id === item.id) : (item.kind === 'Tablet' ? tablets.find(x => x.id === item.id) : usedAccessories.find(x => x.id === item.id));
+            openDeviceSheet(fullSrc || item, `Used ${item.kind}`, item.icon, el);
+          };
+          el.addEventListener('click', openIt);
+          el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIt(); } });
+        });
         syncUsedAutoplay();
       }
 
@@ -2844,6 +2948,49 @@
     }
 
     let laptopBrand = 'all', laptopQ = '', tabletBrand = 'all', tabletQ = '';
+    function openDeviceSheet(it, labelSingular, iconKind, triggerEl) {
+      if (!it) return;
+      const key = `${labelSingular.toLowerCase().replace(/\s+/g, '-')}:${it.id}`;
+      const payload = { key, kind: labelSingular, name: it.name, spec: it.spec || it.desc || it.cat || '', price: it.price || 0, shop: it.shop || 'Verified Partner', zone: it.zone || state.zone, img: it.img || '' };
+      document.getElementById('deviceModalBadge').textContent = `${labelSingular} • ${it.shop || 'Verified Partner'} (Identity Unlocks on Hold)`;
+      document.getElementById('deviceModalTitle').textContent = it.name;
+      const details = it.full || (it.desc ? { Category: it.cat || labelSingular, Details: it.desc, Zone: zoneLabels[it.zone] || it.zone } : { Zone: zoneLabels[it.zone] || it.zone });
+      document.getElementById('deviceModalBody').innerHTML = `
+        <div class="photo-stage rounded-2xl border border-[#E2E8F0] h-48 p-4 flex items-center justify-center overflow-hidden">
+          ${mediaThumbHtml(it.img, it.name, iconKind, it.brand || it.cat || labelSingular, 'max-h-full max-w-full object-contain', 'w-9 h-9')}
+        </div>
+        <div class="flex items-baseline justify-between p-3.5 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE]">
+          <span class="text-xs font-bold text-[#1E3A8A]">Reference Price (${esc(zoneLabels[it.zone] || 'Vapi')})</span>
+          <span class="text-xl font-extrabold text-[#0F172A] tabular-nums">${fmtINR(it.price)}</span>
+        </div>
+        <div class="divide-y divide-[#F1F5F9] border border-[#E2E8F0] rounded-2xl overflow-hidden">
+          ${Object.entries(details).map(([k, v]) => `<div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="font-bold text-[#475569]">${esc(k)}</span><span class="font-semibold text-[#0F172A] text-right">${esc(v)}</span></div>`).join('')}
+        </div>
+        <div class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-3 text-[11px] text-[#78350F]">Exact shop name, pickup address &amp; contact unlock after hold confirmation.</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="dmLikeBtn" aria-pressed="false" class="min-h-[40px] rounded-xl border text-xs font-extrabold cursor-pointer"></button>
+          <button type="button" id="dmCartBtn" class="min-h-[40px] rounded-xl bg-[#4E048F] hover:bg-[#3B036D] text-white text-xs font-extrabold cursor-pointer"></button>
+        </div>
+        <button type="button" id="dmHoldBtn" class="w-full min-h-[42px] rounded-xl btn-blue text-xs font-extrabold cursor-pointer">Request Demo Hold / Purchase (₹0 Now)</button>`;
+      const likeBtn = document.getElementById('dmLikeBtn');
+      const syncLike = () => {
+        const liked = isLiked(key);
+        likeBtn.textContent = liked ? '♥ Liked' : '♡ Like';
+        likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+        likeBtn.className = `min-h-[40px] rounded-xl border text-xs font-extrabold cursor-pointer ${liked ? 'bg-[#FEF2F2] border-[#FCA5A5] text-[#DC2626]' : 'bg-white border-[#CBD5E1] hover:border-[#DC2626] text-[#0F172A]'}`;
+      };
+      syncLike();
+      likeBtn.onclick = () => { toggleLikeItem(payload); syncLike(); };
+      const cartBtn = document.getElementById('dmCartBtn');
+      cartBtn.textContent = isInCart(key) ? '✓ In Cart' : 'Add to Cart';
+      cartBtn.onclick = () => { addToCartItem(payload); cartBtn.textContent = '✓ In Cart'; };
+      document.getElementById('dmHoldBtn').onclick = () => {
+        closeModal('deviceModal');
+        createPass({ type: `Demo ${labelSingular} Hold Request`, item: `${it.name}${it.spec ? ' (' + it.spec + ')' : ''}`, shop: `${it.shop} (${zoneLabels[it.zone] || 'Vapi'})`, area: zoneLabels[it.zone] || 'Vapi', price: it.price, fee: 0, kind: 'hold' });
+      };
+      openModal('deviceModal', triggerEl);
+    }
+
     function renderRichDeviceCatalog(items, condKey, brandVal, setBrand, qVal, pillsId, brandPillsId, countId, gridId, labelSingular, iconKind) {
       const conds = ['All', 'New', 'Used'];
       document.getElementById(pillsId).innerHTML = conds.map(c =>
@@ -2876,56 +3023,32 @@
         return;
       }
       grid.innerHTML = list.map(item => `
-        <article class="product-win p-3.5 flex flex-col gap-2.5 h-full group">
-          <button type="button" data-dev-open="${esc(item.id)}" class="photo-stage rounded-xl border border-[#EEF2F6] h-[200px] shrink-0 p-4 flex items-center justify-center cursor-pointer w-full overflow-hidden">
+        <article role="button" tabindex="0" data-dev-open="${esc(item.id)}" aria-label="Open details for ${esc(item.name)}" class="product-win p-3.5 flex flex-col gap-2.5 h-full group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E048F]">
+          <div class="photo-stage rounded-xl border border-[#EEF2F6] h-[200px] shrink-0 p-4 flex items-center justify-center w-full overflow-hidden">
             ${mediaThumbHtml(item.img, item.name, iconKind, item.brand, 'max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300', 'w-7 h-7')}
-          </button>
+          </div>
           <div class="flex flex-wrap gap-1.5">
             <span class="px-2 py-0.5 rounded-md ${item.cond === 'Used' ? 'bg-[#FEF3C7] text-[#92400E]' : 'bg-[#EFF6FF] text-[#1D4ED8]'} text-[11px] font-bold">${item.cond === 'Used' ? 'Used Unit' : 'New Boxed'}</span>
             <span class="px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#047857] text-[11px] font-bold">${esc(zoneLabels[item.zone].split(',')[0])} Area</span>
           </div>
           <div class="space-y-0.5 flex-1">
-            <h3 class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] leading-snug">${esc(item.name)}</h3>
+            <h3 class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#4E048F] leading-snug">${esc(item.name)}</h3>
             <div class="text-xs text-[#475569] truncate">${esc(item.spec)}</div>
             <div class="text-[11px] font-medium text-[#334155] truncate">${esc(item.shop)} • Seller ID protected</div>
           </div>
-          <div class="flex items-center justify-between gap-2 pt-2 mt-auto border-t border-[#F1F5F9]">
+          <div class="pt-2 mt-auto border-t border-[#F1F5F9]">
             <span class="text-lg font-extrabold tabular-nums text-[#0F172A]">${fmtINR(item.price)}</span>
-            <div class="flex gap-1.5">
-              <button data-dev-open="${esc(item.id)}" type="button" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-xs font-bold cursor-pointer">Specs</button>
-              <button data-dev-hold="${esc(item.id)}" type="button" class="min-h-[36px] px-3 py-1.5 rounded-xl btn-blue text-xs font-bold cursor-pointer">Hold</button>
-            </div>
           </div>
         </article>`).join('');
 
-      grid.querySelectorAll('[data-dev-open]').forEach(b => b.addEventListener('click', () => {
-        const it = items.find(x => x.id === b.dataset.devOpen);
-        if (!it) return;
-        document.getElementById('deviceModalBadge').textContent = `${it.cond} ${labelSingular} • ${it.shop} (Identity Unlocks on Hold)`;
-        document.getElementById('deviceModalTitle').textContent = it.name;
-        document.getElementById('deviceModalBody').innerHTML = `
-          <div class="photo-stage rounded-2xl border border-[#E2E8F0] h-48 p-4 flex items-center justify-center overflow-hidden">
-            ${mediaThumbHtml(it.img, it.name, iconKind, it.brand, 'max-h-full max-w-full object-contain', 'w-9 h-9')}
-          </div>
-          <div class="flex items-baseline justify-between p-3.5 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE]">
-            <span class="text-xs font-bold text-[#1E3A8A]">Reference Price (${esc(zoneLabels[it.zone])})</span>
-            <span class="text-xl font-extrabold text-[#0F172A] tabular-nums">${fmtINR(it.price)}</span>
-          </div>
-          <div class="divide-y divide-[#F1F5F9] border border-[#E2E8F0] rounded-2xl overflow-hidden">
-            ${Object.entries(it.full || {}).map(([k, v]) => `<div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="font-bold text-[#475569]">${esc(k)}</span><span class="font-semibold text-[#0F172A] text-right">${esc(v)}</span></div>`).join('')}
-          </div>
-          <div class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-3 text-[11px] text-[#78350F]">Exact shop name, pickup address &amp; contact unlock after hold confirmation.</div>
-          <button type="button" id="dmHoldBtn" class="w-full min-h-[42px] rounded-xl btn-blue text-xs font-extrabold cursor-pointer">Request Demo Hold (₹0 Charged Now)</button>`;
-        document.getElementById('dmHoldBtn').onclick = () => {
-          closeModal('deviceModal');
-          createPass({ type: `Demo ${labelSingular} Hold Request`, item: `${it.name} (${it.spec})`, shop: `${it.shop} (${zoneLabels[it.zone]})`, area: zoneLabels[it.zone], price: it.price, fee: 0, kind: 'hold' });
+      grid.querySelectorAll('[data-dev-open]').forEach(el => {
+        const openIt = () => {
+          const it = items.find(x => x.id === el.dataset.devOpen);
+          openDeviceSheet(it, `${it ? it.cond + ' ' : ''}${labelSingular}`, iconKind, el);
         };
-        openModal('deviceModal', b);
-      }));
-      grid.querySelectorAll('[data-dev-hold]').forEach(b => b.addEventListener('click', () => {
-        const it = items.find(x => x.id === b.dataset.devHold);
-        if (it) createPass({ type: `Demo ${labelSingular} Hold Request`, item: `${it.name} (${it.spec})`, shop: `${it.shop} (${zoneLabels[it.zone]})`, area: zoneLabels[it.zone], price: it.price, fee: 0, kind: 'hold' }, b);
-      }));
+        el.addEventListener('click', openIt);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIt(); } });
+      });
     }
     function renderLaptops() { renderRichDeviceCatalog(laptops, 'laptopCond', laptopBrand, v => laptopBrand = v, laptopQ, 'laptopTypePills', 'laptopBrandPills', 'laptopCountLabel', 'laptopGrid', 'Laptop', 'laptop'); }
     function renderTablets() { renderRichDeviceCatalog(tablets, 'tabletCond', tabletBrand, v => tabletBrand = v, tabletQ, 'tabletTypePills', 'tabletBrandPills', 'tabletCountLabel', 'tabletGrid', 'Tablet', 'tablet'); }
@@ -3047,10 +3170,10 @@
             <button data-hub-go="new" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer shrink-0">View all ${newPhones.length} →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${newPick.map(p => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-full">
-              <button data-hub-new="${esc(p.id)}" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-[240px] shrink-0 p-3 flex items-center justify-center cursor-pointer overflow-hidden w-full">${phoneThumbHtml(p, 'max-h-full max-w-full object-contain', false)}</button>
-              <div class="text-sm font-extrabold text-[#0F172A] truncate">${esc(p.name)}</div>
-              <div class="flex items-center justify-between mt-auto"><span class="text-base font-extrabold tabular-nums text-[#0F172A]">${esc(fmtPrice(p))}</span><button data-hub-new="${esc(p.id)}" type="button" class="text-xs font-bold text-[#1D4ED8] cursor-pointer">Specs →</button></div>
+            ${newPick.map(p => `<article role="button" tabindex="0" data-hub-new="${esc(p.id)}" aria-label="View ${esc(p.name)}" class="product-win p-3.5 flex flex-col gap-2.5 h-full cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E048F]">
+              <div class="photo-stage rounded-xl border border-[#EEF2F6] h-[240px] shrink-0 p-3 flex items-center justify-center overflow-hidden w-full">${phoneThumbHtml(p, 'max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300', false)}</div>
+              <div class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#4E048F] truncate">${esc(p.name)}</div>
+              <div class="mt-auto"><span class="text-base font-extrabold tabular-nums text-[#0F172A]">${esc(fmtPrice(p))}</span></div>
             </article>`).join('')}
           </div>
         </section>
@@ -3061,12 +3184,12 @@
             <button data-hub-go="used" type="button" class="text-xs font-extrabold text-[#115E59] hover:underline cursor-pointer shrink-0">View more →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${usedPick.map(u => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-full">
-              <button data-hub-used="${esc(u.id)}" type="button" class="rounded-xl border border-[#EEF2F6] h-[240px] shrink-0 w-full ${u.video ? 'bg-[#0F172A] p-0' : 'photo-stage p-2.5'} flex items-center justify-center relative overflow-hidden cursor-pointer" aria-label="View details for ${esc(u.name)}">
+            ${usedPick.map(u => `<article role="button" tabindex="0" data-hub-used="${esc(u.id)}" aria-label="View details for ${esc(u.name)}" class="product-win p-3.5 flex flex-col gap-2.5 h-full cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E048F]">
+              <div class="rounded-xl border border-[#EEF2F6] h-[240px] shrink-0 w-full ${u.video ? 'bg-[#0F172A] p-0' : 'photo-stage p-2.5'} flex items-center justify-center relative overflow-hidden">
                 ${u.video ? `<video muted playsinline preload="metadata" src="${esc(safeUrl(u.video))}#t=0.5" class="home-seq-video w-full h-full object-cover"></video>` : `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(safeUrl(u.img))}" alt="${esc(u.name)}" class="max-h-full max-w-full object-contain" />`}
-              </button>
-              <div class="text-sm font-extrabold text-[#0F172A] truncate">${esc(u.name)}</div>
-              <div class="flex items-center justify-between mt-auto"><span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(u.price)}</span><button data-hub-used="${esc(u.id)}" type="button" class="text-xs font-bold text-[#115E59] cursor-pointer">Details →</button></div>
+              </div>
+              <div class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#4E048F] truncate">${esc(u.name)}</div>
+              <div class="mt-auto"><span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(u.price)}</span></div>
             </article>`).join('')}
           </div>
         </section>
@@ -3111,18 +3234,17 @@
             <button data-hub-go="accessories" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer shrink-0">View all ${accessories.length} →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${accPick.map(a => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-full group">
-              <button data-hub-go="accessories" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-[196px] shrink-0 p-4 flex items-center justify-center cursor-pointer overflow-hidden w-full">
+            ${accPick.map(a => `<article role="button" tabindex="0" data-hub-acc="${esc(a.id)}" aria-label="View ${esc(a.name)}" class="product-win p-3.5 flex flex-col gap-2.5 h-full group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E048F]">
+              <div class="photo-stage rounded-xl border border-[#EEF2F6] h-[196px] shrink-0 p-4 flex items-center justify-center overflow-hidden w-full">
                 ${mediaThumbHtml(a.img, a.name, a.cat === 'Audio' ? 'audio' : 'acc', a.cat, 'max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300', 'w-7 h-7')}
-              </button>
+              </div>
               <div class="space-y-1">
                 <span class="inline-flex px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold uppercase">${esc(a.cat)}</span>
-                <div class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] truncate">${esc(a.name)}</div>
+                <div class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#4E048F] truncate">${esc(a.name)}</div>
                 <div class="text-xs text-[#475569] truncate">${esc(a.desc)}</div>
               </div>
-              <div class="flex items-center justify-between pt-2 border-t border-[#F1F5F9] mt-auto">
+              <div class="pt-2 border-t border-[#F1F5F9] mt-auto">
                 <span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(a.price)}</span>
-                <button data-hub-go="accessories" type="button" class="text-xs font-bold text-[#1D4ED8] hover:underline cursor-pointer">View →</button>
               </div>
             </article>`).join('')}
           </div>
@@ -3134,18 +3256,17 @@
             <button data-hub-go="laptops" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer shrink-0">View all ${laptops.length} →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${laptops.slice(0, 4).map(l => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-full group">
-              <button data-hub-go="laptops" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-[196px] shrink-0 p-4 flex items-center justify-center cursor-pointer overflow-hidden w-full">
+            ${laptops.slice(0, 4).map(l => `<article role="button" tabindex="0" data-hub-lap="${esc(l.id)}" aria-label="View ${esc(l.name)}" class="product-win p-3.5 flex flex-col gap-2.5 h-full group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E048F]">
+              <div class="photo-stage rounded-xl border border-[#EEF2F6] h-[196px] shrink-0 p-4 flex items-center justify-center overflow-hidden w-full">
                 ${mediaThumbHtml(l.img, l.name, 'laptop', l.brand, 'max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300', 'w-7 h-7')}
-              </button>
+              </div>
               <div class="space-y-1">
                 <span class="inline-flex px-2 py-0.5 rounded-md ${l.cond === 'Used' ? 'bg-[#FEF3C7] text-[#92400E]' : 'bg-[#EFF6FF] text-[#1D4ED8]'} text-[10px] font-bold uppercase">${l.cond === 'Used' ? 'Used Unit' : 'New Boxed'}</span>
-                <div class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] truncate">${esc(l.name)}</div>
+                <div class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#4E048F] truncate">${esc(l.name)}</div>
                 <div class="text-xs text-[#475569] truncate">${esc(l.spec)}</div>
               </div>
-              <div class="flex items-center justify-between pt-2 border-t border-[#F1F5F9] mt-auto">
+              <div class="pt-2 border-t border-[#F1F5F9] mt-auto">
                 <span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(l.price)}</span>
-                <button data-hub-go="laptops" type="button" class="text-xs font-bold text-[#1D4ED8] hover:underline cursor-pointer">Specs →</button>
               </div>
             </article>`).join('')}
           </div>
@@ -3157,18 +3278,17 @@
             <button data-hub-go="tablets" type="button" class="text-xs font-extrabold text-[#1D4ED8] hover:underline cursor-pointer shrink-0">View all ${tablets.length} →</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${tablets.slice(0, 4).map(t => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-full group">
-              <button data-hub-go="tablets" type="button" class="photo-stage rounded-xl border border-[#EEF2F6] h-[196px] shrink-0 p-4 flex items-center justify-center cursor-pointer overflow-hidden w-full">
+            ${tablets.slice(0, 4).map(t => `<article role="button" tabindex="0" data-hub-tab="${esc(t.id)}" aria-label="View ${esc(t.name)}" class="product-win p-3.5 flex flex-col gap-2.5 h-full group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E048F]">
+              <div class="photo-stage rounded-xl border border-[#EEF2F6] h-[196px] shrink-0 p-4 flex items-center justify-center overflow-hidden w-full">
                 ${mediaThumbHtml(t.img, t.name, 'tablet', t.brand, 'max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300', 'w-7 h-7')}
-              </button>
+              </div>
               <div class="space-y-1">
                 <span class="inline-flex px-2 py-0.5 rounded-md ${t.cond === 'Used' ? 'bg-[#FEF3C7] text-[#92400E]' : 'bg-[#EFF6FF] text-[#1D4ED8]'} text-[10px] font-bold uppercase">${t.cond === 'Used' ? 'Used Unit' : 'New Boxed'}</span>
-                <div class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] truncate">${esc(t.name)}</div>
+                <div class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#4E048F] truncate">${esc(t.name)}</div>
                 <div class="text-xs text-[#475569] truncate">${esc(t.spec)}</div>
               </div>
-              <div class="flex items-center justify-between pt-2 border-t border-[#F1F5F9] mt-auto">
+              <div class="pt-2 border-t border-[#F1F5F9] mt-auto">
                 <span class="text-base font-extrabold tabular-nums text-[#0F172A]">${fmtINR(t.price)}</span>
-                <button data-hub-go="tablets" type="button" class="text-xs font-bold text-[#1D4ED8] hover:underline cursor-pointer">Specs →</button>
               </div>
             </article>`).join('')}
           </div>
@@ -3198,8 +3318,29 @@
         </section>`;
 
       document.querySelectorAll('[data-hub-go]').forEach(b => b.addEventListener('click', () => goTo(b.dataset.hubGo)));
-      document.querySelectorAll('[data-hub-new]').forEach(b => b.addEventListener('click', () => openDetail('new', b.dataset.hubNew)));
-      document.querySelectorAll('[data-hub-used]').forEach(b => b.addEventListener('click', () => openDetail('used', b.dataset.hubUsed)));
+      document.querySelectorAll('[data-hub-new]').forEach(el => {
+        el.addEventListener('click', () => openDetail('new', el.dataset.hubNew));
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail('new', el.dataset.hubNew); } });
+      });
+      document.querySelectorAll('[data-hub-used]').forEach(el => {
+        el.addEventListener('click', () => openDetail('used', el.dataset.hubUsed));
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail('used', el.dataset.hubUsed); } });
+      });
+      document.querySelectorAll('[data-hub-acc]').forEach(el => {
+        const openIt = () => { const a = accessories.find(x => x.id === el.dataset.hubAcc); openDeviceSheet(a, 'Accessory', a && a.cat === 'Audio' ? 'audio' : 'acc', el); };
+        el.addEventListener('click', openIt);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIt(); } });
+      });
+      document.querySelectorAll('[data-hub-lap]').forEach(el => {
+        const openIt = () => { const l = laptops.find(x => x.id === el.dataset.hubLap); openDeviceSheet(l, l ? `${l.cond} Laptop` : 'Laptop', 'laptop', el); };
+        el.addEventListener('click', openIt);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIt(); } });
+      });
+      document.querySelectorAll('[data-hub-tab]').forEach(el => {
+        const openIt = () => { const t = tablets.find(x => x.id === el.dataset.hubTab); openDeviceSheet(t, t ? `${t.cond} Tablet` : 'Tablet', 'tablet', el); };
+        el.addEventListener('click', openIt);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIt(); } });
+      });
     }
 
     // ==================== TAB 3: AI BASE PRICE ESTIMATOR + C2B BIDDING ====================
@@ -3422,25 +3563,28 @@
         grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-4 bg-white border border-[#E2E8F0] rounded-2xl p-8 text-center text-xs text-[#475569]">No sample accessories in this category yet.</div>`;
         return;
       }
-      grid.innerHTML = list.map(a => `<article class="product-win p-3.5 flex flex-col gap-2.5 h-full group">
+      grid.innerHTML = list.map(a => `<article role="button" tabindex="0" data-aid-open="${esc(a.id)}" aria-label="View details for ${esc(a.name)}" class="product-win p-3.5 flex flex-col gap-2.5 h-full group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4E048F]">
         <div class="photo-stage rounded-xl border border-[#EEF2F6] h-[196px] shrink-0 p-4 flex items-center justify-center overflow-hidden">
           ${mediaThumbHtml(a.img, a.name, a.cat === 'Audio' ? 'audio' : 'acc', a.cat, 'max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300', 'w-7 h-7')}
         </div>
         <div class="space-y-1.5">
           <div class="flex justify-between items-center"><span class="px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold uppercase">${esc(a.cat)}</span><span class="text-[11px] text-[#475569] font-semibold">${esc(zoneLabels[a.zone].split(',')[0])}</span></div>
-          <h3 class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#1D4ED8] truncate">${esc(a.name)}</h3>
+          <h3 class="text-sm font-extrabold text-[#0F172A] group-hover:text-[#4E048F] truncate">${esc(a.name)}</h3>
           <p class="text-xs text-[#475569] truncate">${esc(a.desc)}</p>
           <div class="text-[11px] font-medium text-[#334155] truncate">${esc(a.shop)}</div>
         </div>
-        <div class="flex items-center justify-between pt-2.5 mt-auto border-t border-[#F1F5F9]">
+        <div class="pt-2 mt-auto border-t border-[#F1F5F9]">
           <span class="text-lg font-extrabold tabular-nums text-[#0F172A]">${fmtINR(a.price)}</span>
-          <button data-aid="${esc(a.id)}" type="button" class="min-h-[36px] px-3.5 py-1.5 rounded-xl btn-blue text-xs font-bold cursor-pointer">Request Hold</button>
         </div>
       </article>`).join('');
-      document.querySelectorAll('[data-aid]').forEach(b => b.addEventListener('click', () => {
-        const a = accessories.find(x => x.id === b.dataset.aid);
-        createPass({ type: 'Demo Accessory Hold Request', item: a.name, shop: a.shop, area: zoneLabels[a.zone], price: a.price, fee: 0, kind: 'hold' }, b);
-      }));
+      grid.querySelectorAll('[data-aid-open]').forEach(el => {
+        const openIt = () => {
+          const a = accessories.find(x => x.id === el.dataset.aidOpen);
+          openDeviceSheet(a, 'Accessory', a && a.cat === 'Audio' ? 'audio' : 'acc', el);
+        };
+        el.addEventListener('click', openIt);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIt(); } });
+      });
     }
 
     // ==================== TAB 7: REPAIR & TECHNICIANS (IVR + MAP GATED) ====================
@@ -3617,9 +3761,31 @@
       }
     }
 
-    // ==================== PASS MODAL (HONEST DEMO HOLD FLOW) ====================
+    // ==================== LIKE, CART & PASS MODAL ====================
+    function isLiked(key) { return state.likes.some(x => x.key === key); }
+    function isInCart(key) { return state.cart.some(x => x.key === key); }
+    function toggleLikeItem(item) {
+      if (isLiked(item.key)) {
+        state.likes = state.likes.filter(x => x.key !== item.key);
+        showToast(`Removed from Liked: ${item.name}`);
+      } else {
+        state.likes.unshift(item);
+        showToast(`Saved to Liked: ${item.name}`);
+      }
+      saveState(); syncOrdersBadge();
+    }
+    function addToCartItem(item) {
+      if (!isInCart(item.key)) {
+        state.cart.unshift(item);
+        saveState(); syncOrdersBadge();
+        showToast(`Added to Cart: ${item.name}`);
+      } else {
+        showToast(`Already in Cart: ${item.name}`);
+      }
+    }
     function syncOrdersBadge() {
-      document.getElementById('ordersCount').textContent = state.orders.length;
+      const total = state.cart.length + state.likes.length + state.orders.length;
+      document.getElementById('ordersCount').textContent = total;
     }
 
     modalCloseCallbacks.passModal = () => {
@@ -3673,7 +3839,70 @@
     }
 
     function renderOrdersList() {
+      const tabsEl = document.getElementById('bagTabs');
       const box = document.getElementById('ordersList');
+      if (tabsEl) {
+        const tabs = [
+          ['cart', `Cart (${state.cart.length})`],
+          ['likes', `Liked (${state.likes.length})`],
+          ['holds', `Holds (${state.orders.length})`]
+        ];
+        tabsEl.innerHTML = tabs.map(([k, lbl]) =>
+          `<button type="button" data-bag-tab="${k}" aria-pressed="${state.bagTab === k}" class="min-h-[36px] rounded-xl border font-bold cursor-pointer ${state.bagTab === k ? 'bg-[#4E048F] text-white border-[#4E048F]' : 'bg-[#F8FAFC] text-[#334155] border-[#CBD5E1] hover:border-[#4E048F]'}">${esc(lbl)}</button>`
+        ).join('');
+        tabsEl.querySelectorAll('[data-bag-tab]').forEach(b => b.addEventListener('click', () => {
+          state.bagTab = b.dataset.bagTab;
+          renderOrdersList();
+        }));
+      }
+      if (state.bagTab === 'cart') {
+        if (!state.cart.length) { box.innerHTML = `<div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 text-center text-[#475569]">Your cart is empty. Tap any listing card to open details &amp; add to cart.</div>`; return; }
+        box.innerHTML = state.cart.map(c => `<div class="rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] p-3.5 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-[#0F172A]">${esc(c.name)}</div>
+            <div class="font-extrabold tabular-nums text-[#4E048F] shrink-0">${c.price > 0 ? fmtINR(c.price) : 'Quote'}</div>
+          </div>
+          <div class="text-[#475569]">${esc(c.kind)} • ${esc(c.shop || 'Verified Partner')}</div>
+          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-[#E2E8F0]">
+            <button type="button" data-cart-buy="${esc(c.key)}" class="min-h-[32px] px-3 rounded-lg bg-[#4E048F] text-white text-[11px] font-bold cursor-pointer">Request Hold</button>
+            <button type="button" data-del-cart="${esc(c.key)}" class="min-h-[32px] px-2.5 rounded-lg bg-white border border-[#CBD5E1] hover:border-[#DC2626] hover:text-[#DC2626] text-[11px] font-bold cursor-pointer">Remove</button>
+          </div>
+        </div>`).join('');
+        box.querySelectorAll('[data-del-cart]').forEach(btn => btn.addEventListener('click', () => {
+          state.cart = state.cart.filter(x => x.key !== btn.dataset.delCart);
+          saveState(); syncOrdersBadge(); renderOrdersList();
+        }));
+        box.querySelectorAll('[data-cart-buy]').forEach(btn => btn.addEventListener('click', () => {
+          const c = state.cart.find(x => x.key === btn.dataset.cartBuy);
+          if (!c) return;
+          closeModal('ordersModal');
+          createPass({ type: `Demo ${c.kind} Hold`, item: c.name, shop: c.shop || 'Verified Partner', area: zoneLabels[c.zone] || 'Vapi', price: c.price, fee: 0, kind: 'hold' });
+        }));
+        return;
+      }
+      if (state.bagTab === 'likes') {
+        if (!state.likes.length) { box.innerHTML = `<div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 text-center text-[#475569]">No liked items yet. Open any product card and tap <strong>♡ Like</strong> to save it here.</div>`; return; }
+        box.innerHTML = state.likes.map(l => `<div class="rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] p-3.5 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-[#0F172A]">${esc(l.name)}</div>
+            <div class="font-extrabold tabular-nums text-[#0F172A] shrink-0">${l.price > 0 ? fmtINR(l.price) : 'Quote'}</div>
+          </div>
+          <div class="text-[#475569]">${esc(l.kind)} • ${esc(l.spec || '')}</div>
+          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-[#E2E8F0]">
+            <button type="button" data-like-cart="${esc(l.key)}" class="min-h-[32px] px-3 rounded-lg bg-[#4E048F] text-white text-[11px] font-bold cursor-pointer">Add to Cart</button>
+            <button type="button" data-del-like="${esc(l.key)}" class="min-h-[32px] px-2.5 rounded-lg bg-white border border-[#CBD5E1] hover:border-[#DC2626] hover:text-[#DC2626] text-[11px] font-bold cursor-pointer">Unlike</button>
+          </div>
+        </div>`).join('');
+        box.querySelectorAll('[data-del-like]').forEach(btn => btn.addEventListener('click', () => {
+          state.likes = state.likes.filter(x => x.key !== btn.dataset.delLike);
+          saveState(); syncOrdersBadge(); renderOrdersList();
+        }));
+        box.querySelectorAll('[data-like-cart]').forEach(btn => btn.addEventListener('click', () => {
+          const l = state.likes.find(x => x.key === btn.dataset.likeCart);
+          if (l) { addToCartItem(l); renderOrdersList(); }
+        }));
+        return;
+      }
       if (!state.orders.length) {
         box.innerHTML = `<div class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 text-center text-[#475569]">No saved holds, offers, or requests yet. Try reserving a phone or saving a model request!</div>`;
         return;
