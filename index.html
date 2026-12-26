@@ -4267,28 +4267,84 @@
       }));
     }
 
-    function setSellStep(n) {
-      sellStep = Math.min(4, Math.max(1, Number(n) || 1));
-      document.getElementById('sellStepCounter').textContent = `Step ${sellStep} of 4`;
-      document.querySelectorAll('.sw-pane').forEach((el, idx) => el.classList.toggle('hidden', idx + 1 !== sellStep));
-      document.querySelectorAll('.sw-tab').forEach(btn => {
-        const active = Number(btn.dataset.swJump) === sellStep;
-        const done = Number(btn.dataset.swJump) < sellStep;
-        btn.className = `sw-tab min-h-[42px] px-2 rounded-xl border text-center cursor-pointer ${active ? 'bg-[#1458DD] text-white border-[#1458DD] shadow-sm' : done ? 'bg-[#ECFDF5] text-[#16865B] border-[#6EE7B7]' : 'bg-white text-[#475569] border-[#CBD5E1]'}`;
-      });
-      if (sellStep === 4) renderSellBids();
+    let sellMaxUnlocked = 1;
+    function validateSellStep1(silent = false) {
+      const modelEl = document.getElementById('sellModelName');
+      const priceEl = document.getElementById('sellNewPrice');
+      const variantEl = document.getElementById('sellVariant');
+      const modelTxt = (modelEl?.value || '').trim();
+      if (!sellSelectedBrand) {
+        if (!silent) showToast('Select your device brand in Step 1 first.');
+        return false;
+      }
+      if (modelTxt.length < 2) {
+        if (!silent) { showToast('Enter your device model name in Step 1 to continue.'); modelEl?.focus(); }
+        return false;
+      }
+      if (hasContactLeak(modelTxt)) {
+        if (!silent) { showToast('Remove phone numbers, WhatsApp, or email text from model name.'); modelEl?.focus(); }
+        return false;
+      }
+      if (variantEl && !variantEl.value) {
+        if (!silent) { showToast('Choose a storage / variant option in Step 1.'); variantEl.focus(); }
+        return false;
+      }
+      const v = computeAiValuation();
+      if (v.invalid) {
+        if (!silent) { showToast('Enter a valid purchase price (₹1,000 – ₹3,00,000) in Step 1.'); priceEl?.focus(); }
+        return false;
+      }
+      return true;
     }
 
-    document.querySelectorAll('[data-sw-jump]').forEach(b => b.addEventListener('click', () => setSellStep(b.dataset.swJump)));
+    function refreshSellStepTabs() {
+      document.querySelectorAll('.sw-tab').forEach(btn => {
+        const sNum = Number(btn.dataset.swJump);
+        const active = sNum === sellStep;
+        const done = sNum < sellStep && sNum <= sellMaxUnlocked;
+        const locked = sNum > sellMaxUnlocked;
+        btn.setAttribute('aria-disabled', locked ? 'true' : 'false');
+        btn.className = `sw-tab min-h-[44px] px-2 rounded-xl border text-center transition-colors ${active ? 'bg-[#1458DD] text-white border-[#1458DD] shadow-sm cursor-pointer' : done ? 'bg-[#ECFDF5] text-[#16865B] border-[#6EE7B7] cursor-pointer' : locked ? 'bg-[#F8FAFD] text-[#94A3B8] border-[#E2E8F0] opacity-70 cursor-not-allowed' : 'bg-white text-[#475569] border-[#CBD5E1] cursor-pointer hover:border-[#1458DD]'}`;
+      });
+    }
+
+    function setSellStep(n, allowUnlock = false) {
+      const target = Math.min(4, Math.max(1, Number(n) || 1));
+      if (allowUnlock) {
+        if (target >= 2 && !validateSellStep1(false)) return false;
+        sellMaxUnlocked = Math.max(sellMaxUnlocked, target);
+      } else if (target > sellMaxUnlocked) {
+        if (sellMaxUnlocked === 1) {
+          showToast('Complete Step 1 (Device details) first before moving to the next step.');
+        } else {
+          showToast(`Complete Step ${sellMaxUnlocked} first to continue to Step ${target}.`);
+        }
+        return false;
+      } else if (target >= 2 && !validateSellStep1(false)) {
+        sellMaxUnlocked = 1;
+        sellStep = 1;
+        refreshSellStepTabs();
+        return false;
+      }
+      sellStep = target;
+      document.getElementById('sellStepCounter').textContent = `Step ${sellStep} of 4`;
+      document.querySelectorAll('.sw-pane').forEach((el, idx) => el.classList.toggle('hidden', idx + 1 !== sellStep));
+      refreshSellStepTabs();
+      if (sellStep === 4) renderSellBids();
+      return true;
+    }
+
+    document.querySelectorAll('[data-sw-jump]').forEach(b => b.addEventListener('click', () => setSellStep(b.dataset.swJump, false)));
     document.getElementById('swNext1').addEventListener('click', () => {
-      const modelTxt = document.getElementById('sellModelName').value;
-      if (hasContactLeak(modelTxt)) { showToast('Remove phone numbers, WhatsApp, or email text from model name.'); return; }
-      const v = computeAiValuation();
-      if (v.invalid) { showToast('Enter a valid purchase price (₹1,000 – ₹3,00,000) to continue.'); return; }
-      setSellStep(2);
+      if (!validateSellStep1(false)) return;
+      setSellStep(2, true);
     });
-    document.getElementById('swSkipImei').addEventListener('click', () => setSellStep(3));
+    document.getElementById('swSkipImei').addEventListener('click', () => {
+      if (!validateSellStep1(false)) { setSellStep(1); return; }
+      setSellStep(3, true);
+    });
     document.getElementById('swNext2').addEventListener('click', () => {
+      if (!validateSellStep1(false)) { setSellStep(1); return; }
       const raw = document.getElementById('sellImei').value.replace(/\D/g, '');
       const st = document.getElementById('sellImeiStatus');
       if (raw && raw.length !== 15) {
@@ -4300,9 +4356,10 @@
         st.textContent = '15-digit IMEI format verified (demo — hidden from bidders).';
         st.className = 'text-[11px] font-semibold text-[#16865B]';
       }
-      setSellStep(3);
+      setSellStep(3, true);
     });
     document.getElementById('swNext3').addEventListener('click', () => {
+      if (!validateSellStep1(false)) { setSellStep(1); return; }
       const noteTxt = (document.getElementById('sellNoteInput')?.value || '').trim();
       const cw = document.getElementById('sellContactWarn');
       if (hasContactLeak(noteTxt)) {
@@ -4311,7 +4368,7 @@
       }
       if (cw) cw.classList.add('hidden');
       window.__bidBonus = 0;
-      setSellStep(4);
+      setSellStep(4, true);
     });
     document.getElementById('simNewBidBtn').addEventListener('click', () => {
       window.__bidBonus = (window.__bidBonus || 0) + 300;
@@ -4321,7 +4378,13 @@
 
     ['sellModelName', 'sellNewPrice'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.addEventListener('input', debounce(renderSellBids, 150));
+      if (el) el.addEventListener('input', debounce(() => {
+        if (!validateSellStep1(true) && sellMaxUnlocked > 1) {
+          sellMaxUnlocked = 1;
+          refreshSellStepTabs();
+        }
+        renderSellBids();
+      }, 150));
     });
     ['sellAge', 'sellVariant', 'sellCondition', 'sellRepair', 'sellBattery', 'sellHasBill', 'sellHasBox', 'sellHasCharger'].forEach(id => {
       const el = document.getElementById(id);
