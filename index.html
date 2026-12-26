@@ -566,20 +566,20 @@
       </div>
 
       <!-- USED FILTER TOOLBAR (MIRRORS NEW PHONES!) -->
-      <div class="space-y-3 pt-1 border-t border-[#E2E8F0]">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div id="usedCatPills" class="flex flex-wrap gap-1.5 text-xs"></div>
-          <span id="usedCountLabel" role="status" aria-live="polite" class="text-xs font-bold text-[#475569]"></span>
-        </div>
-        <div id="usedPhoneFilters" class="flex flex-wrap items-center gap-2 text-xs">
-          <label for="usedBrandFilter" class="sr-only">Filter used stock by brand</label>
-          <select id="usedBrandFilter" aria-label="Filter used stock by brand" class="min-h-[38px] px-3 rounded-xl bg-white border border-[#CBD5E1] font-semibold cursor-pointer">
-            <option value="all">All brands</option><option value="Apple">Apple</option><option value="Samsung">Samsung</option><option value="Google">Google</option><option value="OnePlus">OnePlus</option><option value="OPPO">OPPO</option><option value="iQOO">iQOO</option><option value="Xiaomi">Xiaomi</option><option value="Lenovo">Lenovo</option><option value="Dell">Dell</option><option value="Sony">Sony</option>
-          </select>
-          <label for="usedPriceFilter" class="sr-only">Filter used stock by price</label>
-          <select id="usedPriceFilter" aria-label="Filter used stock by price" class="min-h-[38px] px-3 rounded-xl bg-white border border-[#CBD5E1] font-semibold cursor-pointer">
-            <option value="all">All prices</option><option value="under-15k">Under ₹15,000</option><option value="15-30k">₹15,000 – ₹30,000</option><option value="30-50k">₹30,000 – ₹50,000</option><option value="50k+">₹50,000+</option>
-          </select>
+      <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[#E2E8F0]">
+        <div id="usedCatPills" class="flex flex-wrap gap-1.5 text-xs"></div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div id="usedPhoneFilters" class="flex flex-wrap items-center gap-2 text-xs">
+            <label for="usedBrandFilter" class="sr-only">Filter used stock by brand</label>
+            <select id="usedBrandFilter" aria-label="Filter used stock by brand" class="min-h-[36px] px-3 rounded-xl bg-white border border-[#CBD5E1] font-semibold cursor-pointer">
+              <option value="all">All brands</option><option value="Apple">Apple</option><option value="Samsung">Samsung</option><option value="Google">Google</option><option value="OnePlus">OnePlus</option><option value="OPPO">OPPO</option><option value="iQOO">iQOO</option><option value="Xiaomi">Xiaomi</option><option value="Lenovo">Lenovo</option><option value="Dell">Dell</option><option value="Sony">Sony</option>
+            </select>
+            <label for="usedPriceFilter" class="sr-only">Filter used stock by price</label>
+            <select id="usedPriceFilter" aria-label="Filter used stock by price" class="min-h-[36px] px-3 rounded-xl bg-white border border-[#CBD5E1] font-semibold cursor-pointer">
+              <option value="all">All prices</option><option value="under-15k">Under ₹15,000</option><option value="15-30k">₹15,000 – ₹30,000</option><option value="30-50k">₹30,000 – ₹50,000</option><option value="50k+">₹50,000+</option>
+            </select>
+          </div>
+          <span id="usedCountLabel" role="status" aria-live="polite" class="text-xs font-bold text-[#475569] whitespace-nowrap"></span>
         </div>
       </div>
 
@@ -1381,7 +1381,7 @@
     }
 
     const accessories = [
-      { id: 'a1', cat: 'Chargers', name: '65W GaN Fast Charger', shop: 'Verified Partner • Gunjan', zone: 'gunjan', price: 1499, desc: 'Dual Type-C • Phone & laptop', img: 'https://image01.oneplus.net/shop/201904/29/447/dc7f14749e51202a2e2fc335e03c7f83.png' },
+      { id: 'a1', cat: 'Chargers', name: '65W GaN Fast Charger', shop: 'Verified Partner • Gunjan', zone: 'gunjan', price: 1499, desc: 'Dual Type-C • Phone & laptop', img: 'https://image01-in.oneplus.net/media/202605/09/964bfb5c99da7adf3389a342a4f2db6a.png' },
       { id: 'a2', cat: 'Cases', name: 'MagSafe Matte Armour Case', shop: 'Verified Partner • Chala', zone: 'chala', price: 699, desc: 'Shockproof • iPhone 13–16', img: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MK904?wid=890&hei=890&fmt=jpeg&qlt=90&.v=1786559506535' },
       { id: 'a3', cat: 'Audio', name: 'OnePlus Nord Buds 3', shop: 'Verified Partner • GIDC', zone: 'gidc', price: 2299, desc: 'ANC • 43-hr playback', img: 'https://image01-in.oneplus.net/media/202409/02/94234eb859fb2c66e39137e1d000eb89.png?x-amz-process=image/format,webp/quality,Q_80' },
       { id: 'a4', cat: 'Glass', name: '9H UV Tempered Glass', shop: 'Verified Partner • Gunjan', zone: 'gunjan', price: 399, desc: 'Free installation on pickup', img: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/HS832?wid=890&hei=890&fmt=jpeg&qlt=90&.v=1761847061145' },
@@ -1403,14 +1403,14 @@
     ];
 
     const tablets = [
-      { id: 't1', brand: 'Apple', cond: 'New', name: 'Apple iPad 10th Gen', spec: '64GB Wi-Fi • 10.9" Liquid Retina', price: 33900, shop: 'Verified Partner #T1', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-10-2022-0.jpg', full: { Processor: 'Apple A14 Bionic', Storage: '64GB', Display: '10.9" Liquid Retina', Connectivity: 'Wi-Fi 6 • USB-C', Stylus: 'Apple Pencil (1st Gen / USB-C)', Warranty: '1 Year Apple' } },
+      { id: 't1', brand: 'Apple', cond: 'New', name: 'Apple iPad 10th Gen', spec: '64GB Wi-Fi • 10.9" Liquid Retina', price: 33900, shop: 'Verified Partner #T1', zone: 'chala', img: 'https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111840_sp884-ipad-10gen-960.png', full: { Processor: 'Apple A14 Bionic', Storage: '64GB', Display: '10.9" Liquid Retina', Connectivity: 'Wi-Fi 6 • USB-C', Stylus: 'Apple Pencil (1st Gen / USB-C)', Warranty: '1 Year Apple' } },
       { id: 't2', brand: 'Apple', cond: 'New', name: 'Apple iPad Air 11" M2', spec: '128GB Wi-Fi • M2 Chip • USB-C', price: 57900, shop: 'Verified Partner #T2', zone: 'gunjan', img: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/ipad-air-11-inch-m2.png', full: { Processor: 'Apple M2', Storage: '128GB', Display: '11" Liquid Retina P3', Connectivity: 'Wi-Fi 6E', Stylus: 'Apple Pencil Pro ready', Warranty: '1 Year Apple' } },
       { id: 't3', brand: 'Samsung', cond: 'New', name: 'Samsung Galaxy Tab S9 FE', spec: '6GB / 128GB • S-Pen Included', price: 36999, shop: 'Verified Partner #T1', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s9-fe-10-.jpg', full: { Processor: 'Exynos 1380', RAM: '6GB / 128GB', Display: '10.9" 90Hz LCD • IP68', Stylus: 'S-Pen in the box', Battery: '8000 mAh, 45W', Warranty: '1 Year Samsung' } },
       { id: 't4', brand: 'Samsung', cond: 'New', name: 'Samsung Galaxy Tab A9+', spec: '8GB / 128GB • Wi-Fi + 5G • 11"', price: 22999, shop: 'Verified Partner #T3', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-a9-plus.jpg', full: { Processor: 'Snapdragon 695 5G', RAM: '8GB / 128GB', Display: '11" 90Hz FHD+', Speakers: 'Quad Dolby Atmos', Battery: '7040 mAh', Warranty: '1 Year Samsung' } },
       { id: 't5', brand: 'OnePlus', cond: 'New', name: 'OnePlus Pad Go', spec: '8GB / 128GB • 11.35" 2.4K Display', price: 19999, shop: 'Verified Partner #T2', zone: 'gunjan', img: 'https://fdn2.gsmarena.com/vv/bigpic/oneplus-pad-go.jpg', full: { Processor: 'Helio G99', RAM: '8GB / 128GB', Display: '11.35" 2.4K 90Hz', Battery: '8000 mAh, 33W SuperVOOC', Speakers: 'Quad Dolby Atmos', Warranty: '1 Year OnePlus' } },
       { id: 't6', brand: 'Lenovo', cond: 'New', name: 'Lenovo Tab M11 (Pen)', spec: '8GB / 128GB • Wi-Fi • Stylus Box', price: 15999, shop: 'Verified Partner #T4', zone: 'gidc', img: 'https://fdn2.gsmarena.com/vv/bigpic/lenovo-tab-m11.jpg', full: { Processor: 'Helio G88', RAM: '8GB / 128GB', Display: '11" FHD 90Hz', Stylus: 'Lenovo Tab Pen included', Battery: '7040 mAh', Warranty: '1 Year Lenovo' } },
-      { id: 't7', brand: 'Realme', cond: 'New', name: 'Realme Pad 2 Lite', spec: '4GB / 128GB • 11" 2K 90Hz', price: 14999, shop: 'Verified Partner #T3', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/bigpic/realme-pad-2.jpg', full: { Processor: 'Helio G99', RAM: '4GB / 128GB', Display: '11" 2K Eye Comfort', Battery: '8300 mAh, 15W', Speakers: 'Quad Stereo', Warranty: '1 Year Realme' } },
-      { id: 't8', brand: 'Xiaomi', cond: 'Used', name: 'Xiaomi Pad 6 (Used)', spec: '6GB / 128GB • Box + Bill • Clean', price: 17500, shop: 'Verified Partner #T5', zone: 'gidc', img: 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-pad-6.jpg', full: { Processor: 'Snapdragon 870', RAM: '6GB / 128GB', Display: '11" 2.8K 144Hz', Condition: 'Minimal use, box + bill', Battery: '8840 mAh', Warranty: 'Confirm at pickup' } }
+      { id: 't7', brand: 'Realme', cond: 'New', name: 'Realme Pad 2 Lite', spec: '4GB / 128GB • 11" 2K 90Hz', price: 14999, shop: 'Verified Partner #T3', zone: 'chala', img: 'https://fdn2.gsmarena.com/vv/pics/realme/realme-pad2-1.jpg', full: { Processor: 'Helio G99', RAM: '4GB / 128GB', Display: '11" 2K Eye Comfort', Battery: '8300 mAh, 15W', Speakers: 'Quad Stereo', Warranty: '1 Year Realme' } },
+      { id: 't8', brand: 'Xiaomi', cond: 'Used', name: 'Xiaomi Pad 6 (Used)', spec: '6GB / 128GB • Box + Bill • Clean', price: 17500, shop: 'Verified Partner #T5', zone: 'gidc', img: 'https://i03.appmifile.com/353_item_in/20/09/2024/6673f3ee0d2f535c262a3ba00b8f33db.png', full: { Processor: 'Snapdragon 870', RAM: '6GB / 128GB', Display: '11" 2.8K 144Hz', Condition: 'Minimal use, box + bill', Battery: '8840 mAh', Warranty: 'Confirm at pickup' } }
     ];
 
     // ==================== STATE ====================
@@ -2728,7 +2728,7 @@
 
       const usedAccessories = [
         { id: 'ua1', cat: 'Accessories', brand: 'Apple', name: 'Apple AirPods Pro 2 (Used)', spec: 'USB-C • ANC • Box + Bill', price: 14900, shop: 'Verified Partner #A1', zone: 'gunjan', img: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/airpods-pro-2.png', desc: 'Clean case & tips, genuine serial check at pickup.' },
-        { id: 'ua2', cat: 'Accessories', brand: 'Apple', name: 'Apple Pencil 2nd Gen (Used)', spec: 'Magnetic Charge • Like New', price: 6500, shop: 'Verified Partner #A2', zone: 'chala', img: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MU8F2_AV2?wid=1144&hei=1144&fmt=jpeg&qlt=90', desc: 'Tested tip pressure & pairing.' },
+        { id: 'ua2', cat: 'Accessories', brand: 'Apple', name: 'Apple Pencil 2nd Gen (Used)', spec: 'Magnetic Charge • Like New', price: 6500, shop: 'Verified Partner #A2', zone: 'chala', img: 'https://cdsassets.apple.com/content/services/pub/image?productid=PP125&size=240x240', desc: 'Tested tip pressure & pairing.' },
         { id: 'ua3', cat: 'Accessories', brand: 'Sony', name: 'Sony WH-1000XM4 (Used)', spec: 'Over-ear ANC • Pouch Ready', price: 12900, shop: 'Verified Partner #A3', zone: 'gidc', img: 'https://www.sony.co.in/image/aecb44d1ed9d12d83c2736daa1786b75?fmt=png-alpha&wid=1578&hei=1050&bgcolor=F6F9FF', desc: 'Strong battery, clean cushions.' },
         { id: 'ua4', cat: 'Accessories', brand: 'OnePlus', name: '65W Warp Fast Charger (Used)', spec: 'Original Brick + Cable', price: 850, shop: 'Verified Partner #A1', zone: 'gunjan', img: 'https://image01-in.oneplus.net/media/202605/09/964bfb5c99da7adf3389a342a4f2db6a.png', desc: 'Tested original output.' }
       ];
