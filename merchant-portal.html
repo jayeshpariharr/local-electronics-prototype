@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cellio Partner Portal — Plans, Technicians &amp; Local Ads</title>
+  <meta name="description" content="Merchant & technician partner portal for Cellio: margin-safe commission vs ₹999/10 listing packs, ₹499–₹599/mo zero-commission repair plans, and hyperlocal 1d/3d/1w/15d/1m ad poster slots." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #F3F5FA;
+      color: #0F172A;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero-navy {
+      background:
+        radial-gradient(520px 260px at 88% 45%, rgba(59, 130, 246, 0.28), transparent 65%),
+        radial-gradient(360px 220px at 12% 0%, rgba(16, 185, 129, 0.16), transparent 60%),
+        linear-gradient(135deg, #090F24 0%, #12204A 58%, #0F172A 100%);
+    }
+    .poster-diwali {
+      background:
+        radial-gradient(420px 220px at 90% 20%, rgba(251, 191, 36, 0.35), transparent 60%),
+        linear-gradient(125deg, #450A0A 0%, #7C2D12 50%, #1E1B4B 100%);
+    }
+    .poster-weekend {
+      background:
+        radial-gradient(420px 220px at 90% 40%, rgba(56, 189, 248, 0.32), transparent 60%),
+        linear-gradient(125deg, #0B1936 0%, #1D4ED8 65%, #0F766E 100%);
+    }
+    .poster-emi {
+      background:
+        radial-gradient(420px 220px at 90% 40%, rgba(52, 211, 153, 0.30), transparent 60%),
+        linear-gradient(125deg, #064E3B 0%, #0F766E 55%, #0F172A 100%);
+    }
+    .poster-exchange {
+      background:
+        radial-gradient(420px 220px at 90% 40%, rgba(196, 181, 253, 0.32), transparent 60%),
+        linear-gradient(125deg, #312E81 0%, #4C1D95 55%, #0F172A 100%);
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- TOP BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#E2E8F0]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#0D9488] text-white font-extrabold text-base flex items-center justify-center shrink-0" aria-hidden="true">C</div>
+        <div class="leading-tight min-w-0">
+          <div class="text-sm sm:text-base font-extrabold text-[#0F172A] truncate">Cellio — Partner Portal</div>
+          <div class="text-[11px] font-semibold text-[#475569] hidden sm:block">For Mobile Shops, Accessories Sellers &amp; Repair Technicians</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden md:inline-flex px-2.5 py-1 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] text-[11px] font-bold">Proposed Pilot Pricing (Demo)</span>
+        <a href="./index.html" class="min-h-[38px] inline-flex items-center px-3.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-bold hover:bg-[#DBEAFE] whitespace-nowrap">← Customer View</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- HERO -->
+    <section class="hero-navy rounded-3xl p-6 sm:p-9 text-white grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-8 space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">Built for Real Shop Margins • Vapi, Daman &amp; Silvassa</div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">Grow walk-ins &amp; online leads without cutting your margin.</h1>
+        <p class="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
+          We know electronics margins are tight (e.g. ~₹5,000 on a ₹1,00,000 flagship or ~₹2,500 on a ₹25,000 phone). Choose either a <strong>small per-sale commission</strong> or a flat <strong>₹999 / 10 listings</strong> pack — plus zero-commission technician visibility and targeted hyperlocal festival ads.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="#pricing-models" class="min-h-[42px] inline-flex items-center px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-extrabold">Explore Plans</a>
+          <a href="#margin-calc" class="min-h-[42px] inline-flex items-center px-4 rounded-xl bg-white text-[#0F172A] text-xs font-extrabold">Margin Calculator</a>
+          <a href="#ad-builder" class="min-h-[42px] inline-flex items-center px-4 rounded-xl bg-white/15 border border-white/25 text-white text-xs font-bold">Ad &amp; Poster Builder</a>
+        </div>
+      </div>
+      <div class="lg:col-span-4 grid grid-cols-2 gap-2.5 text-center text-xs">
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+          <div class="text-xl font-extrabold text-[#93C5FD]">₹999</div>
+          <div class="text-slate-200">10 Listings / mo</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+          <div class="text-xl font-extrabold text-[#6EE7B7]">0% Fee</div>
+          <div class="text-slate-200">On Repairs</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+          <div class="text-xl font-extrabold text-[#FCD34D]">1d – 1m</div>
+          <div class="text-slate-200">Ad Poster Packs</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+          <div class="text-xl font-extrabold text-white">Direct</div>
+          <div class="text-slate-200">Local Audience</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: ALL 5 REVENUE PLANS -->
+    <section id="pricing-models" class="space-y-4 scroll-mt-20">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">Simple Partner Plans by Category</h2>
+          <p class="text-xs sm:text-sm text-[#475569]">Pick what matches your inventory — no forced exclusivity, no hidden price wars.</p>
+        </div>
+        <span class="text-[11px] font-semibold text-[#92400E] bg-[#FFFBEB] border border-[#FDE68A] px-2.5 py-1 rounded-full">Illustrative pilot rates • Validate with Vapi merchants</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Card 1: New & Used Phones (Option A: Commission) -->
+        <article class="card p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-bold">Option A • Flexible</span>
+            <span class="text-xs font-bold text-[#475569]">New &amp; Used Phones</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-[#0F172A]">Low Per-Sale Commission</h3>
+          <div class="text-3xl font-extrabold text-[#0F172A] tabular-nums">₹99 – ₹199 <span class="text-xs font-semibold text-[#475569]">/ closed sale</span></div>
+          <ul class="space-y-1.5 text-xs text-[#334155]">
+            <li>• Zero upfront risk — pay only when a handover closes</li>
+            <li>• Respects tight margins (~₹5k on ₹1L, ~₹2.5k on ₹25k)</li>
+            <li>• Covers New Phones, Used Stock &amp; Sell-to-Shop deals</li>
+            <li>• Fair rotation shares spotlight turns across active shops</li>
+          </ul>
+          <button type="button" data-plan-select="Phone Commission Plan (₹99–₹199/sale)" class="mt-auto min-h-[40px] w-full rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-xs font-extrabold cursor-pointer">Select Draft Plan</button>
+        </article>
+
+        <!-- Card 2: ₹999 / 10 Listings Pack (New + Used) -->
+        <article class="card p-5 flex flex-col gap-3 border-2 border-[#1D4ED8] shadow-md">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#1D4ED8] text-white text-[11px] font-bold">Option B • Best Value</span>
+            <span class="text-xs font-bold text-[#1D4ED8]">New or Used</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-[#0F172A]">10-Phone Listing Pack</h3>
+          <div class="text-3xl font-extrabold text-[#1D4ED8] tabular-nums">₹999 <span class="text-xs font-semibold text-[#475569]">/ month • 10 phones</span></div>
+          <ul class="space-y-1.5 text-xs text-[#334155]">
+            <li>• List any mix of <strong>10 New or Used</strong> phones for 30 days</li>
+            <li>• Keep <strong>100% of your phone margin</strong> on direct sales</li>
+            <li>• Includes vertical unit preview clip slot &amp; shop page</li>
+            <li>• Just ~₹100 per active listing slot per month</li>
+          </ul>
+          <button type="button" data-plan-select="10-Phone Listing Pack (₹999/month)" class="mt-auto min-h-[40px] w-full rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-extrabold cursor-pointer">Select Draft Plan</button>
+        </article>
+
+        <!-- Card 3: Accessories Pack -->
+        <article class="card p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#F5F3FF] text-[#6D28D9] text-[11px] font-bold">Accessories</span>
+            <span class="text-xs font-bold text-[#475569]">Chargers, Audio, Cases</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-[#0F172A]">Accessories Listing Pack</h3>
+          <div class="text-3xl font-extrabold text-[#0F172A] tabular-nums">₹999 <span class="text-xs font-semibold text-[#475569]">/ month • 10 items</span></div>
+          <ul class="space-y-1.5 text-xs text-[#334155]">
+            <li>• List chargers, earbuds, neckbands, covers, glass &amp; cables</li>
+            <li>• Alternative: small per-order commission (pilot ~3–5%)</li>
+            <li>• Appear in Home Accessories strip &amp; unified search</li>
+            <li>• Ideal for upselling phone buyers at pickup</li>
+          </ul>
+          <button type="button" data-plan-select="Accessories Listing Pack (₹999/month)" class="mt-auto min-h-[40px] w-full rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-xs font-extrabold cursor-pointer">Select Draft Plan</button>
+        </article>
+
+        <!-- Card 4: Technician Visibility (0% Commission!) -->
+        <article class="card p-5 flex flex-col gap-3 border-2 border-[#0F766E]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#0F766E] text-white text-[11px] font-bold">0% Commission</span>
+            <span class="text-xs font-bold text-[#115E59]">Repair &amp; Service</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-[#0F172A]">Technician Visibility Plan</h3>
+          <div class="text-3xl font-extrabold text-[#0F766E] tabular-nums">₹499 – ₹599 <span class="text-xs font-semibold text-[#475569]">/ month</span></div>
+          <ul class="space-y-1.5 text-xs text-[#334155]">
+            <li>• <strong>₹499/mo:</strong> Single belt visibility (Gunjan, Chala, or GIDC)</li>
+            <li>• <strong>₹599/mo:</strong> Full Vapi belt + priority service tags</li>
+            <li>• <strong>₹4,999/yr:</strong> Annual onboarding saver plan</li>
+            <li>• <strong>Zero repair commission</strong> — direct customer calls to you</li>
+          </ul>
+          <button type="button" data-plan-select="Technician Visibility Plan (₹499–₹599/mo, 0% fee)" class="mt-auto min-h-[40px] w-full rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-extrabold cursor-pointer">Select Draft Plan</button>
+        </article>
+
+        <!-- Card 5: Laptops & Tablets -->
+        <article class="card p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#FFF7ED] text-[#C2410C] text-[11px] font-bold">Low-Margin Tier</span>
+            <span class="text-xs font-bold text-[#475569]">Laptops &amp; Tablets</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-[#0F172A]">Laptop / Tablet Mode</h3>
+          <div class="text-3xl font-extrabold text-[#0F172A] tabular-nums">₹249 – ₹349 <span class="text-xs font-semibold text-[#475569]">/ closed deal</span></div>
+          <ul class="space-y-1.5 text-xs text-[#334155]">
+            <li>• Flat low fee built for thin hardware margins</li>
+            <li>• Works for both new boxed &amp; shop-listed used units</li>
+            <li>• Direct enquiry leads from dedicated Laptops/Tablets tabs</li>
+            <li>• Zero commission on rejected quotes or enquiries</li>
+          </ul>
+          <button type="button" data-plan-select="Laptop/Tablet Flat Commission (₹249–₹349/sale)" class="mt-auto min-h-[40px] w-full rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-xs font-extrabold cursor-pointer">Select Draft Plan</button>
+        </article>
+
+        <!-- Card 6: Sell Old Phone (C2B Seller → Shop) -->
+        <article class="card p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-[11px] font-bold">C2B Buyback</span>
+            <span class="text-xs font-bold text-[#475569]">Seller → Shop</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-[#0F172A]">Used Buyback Lead Fee</h3>
+          <div class="text-3xl font-extrabold text-[#0F172A] tabular-nums">₹99 – ₹149 <span class="text-xs font-semibold text-[#475569]">/ completed buy</span></div>
+          <ul class="space-y-1.5 text-xs text-[#334155]">
+            <li>• Receive verified sellers with rule-based starting price</li>
+            <li>• Pay only if deal closes after physical counter check</li>
+            <li>• Reliable bidders rank higher (no unfair last-minute cuts)</li>
+            <li>• Platform buys zero inventory directly</li>
+          </ul>
+          <button type="button" data-plan-select="C2B Buyback Fee (₹99–₹149/deal)" class="mt-auto min-h-[40px] w-full rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-xs font-extrabold cursor-pointer">Select Draft Plan</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MARGIN-SAFE COMMISSION VS ₹999 PACK CALCULATOR -->
+    <section id="margin-calc" class="card p-5 sm:p-7 space-y-5 scroll-mt-20">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#0F172A]">Shop Margin Calculator — Commission vs. ₹999 Pack</h2>
+          <p class="text-xs sm:text-sm text-[#475569]">Verify exact rupee impact on real shop margins before choosing a plan.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button type="button" data-calc-preset="flagship" class="min-h-[34px] px-3 rounded-lg bg-[#EFF6FF] border border-[#93C5FD] text-[#1D4ED8] font-bold cursor-pointer">₹1L Phone (₹5k margin)</button>
+          <button type="button" data-calc-preset="midrange" class="min-h-[34px] px-3 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] font-semibold cursor-pointer">₹25k Phone (₹2.5k margin)</button>
+          <button type="button" data-calc-preset="laptop" class="min-h-[34px] px-3 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] font-semibold cursor-pointer">₹45k Laptop (₹3k margin)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-5 space-y-3.5 text-xs">
+          <label class="block space-y-1">
+            <div class="flex justify-between font-bold text-[#334155]"><span>Selling Price (₹)</span><strong id="mcPriceLbl" class="text-[#0F172A] tabular-nums">₹1,00,000</strong></div>
+            <input id="mcPrice" type="range" min="10000" max="150000" step="5000" value="100000" class="w-full accent-[#1D4ED8] cursor-pointer" />
+          </label>
+          <label class="block space-y-1">
+            <div class="flex justify-between font-bold text-[#334155]"><span>Your Shop Margin per Unit (₹)</span><strong id="mcMarginLbl" class="text-[#047857] tabular-nums">₹5,000</strong></div>
+            <input id="mcMargin" type="range" min="500" max="12000" step="250" value="5000" class="w-full accent-[#0F766E] cursor-pointer" />
+          </label>
+          <label class="block space-y-1">
+            <div class="flex justify-between font-bold text-[#334155]"><span>Expected Sales / Month</span><strong id="mcQtyLbl" class="text-[#1D4ED8] tabular-nums">12 units</strong></div>
+            <input id="mcQty" type="range" min="1" max="40" step="1" value="12" class="w-full accent-[#1D4ED8] cursor-pointer" />
+          </label>
+          <label class="block space-y-1">
+            <div class="flex justify-between font-bold text-[#334155]"><span>Small Commission / Sale (₹)</span><strong id="mcFeeLbl" class="text-[#C2410C] tabular-nums">₹199</strong></div>
+            <input id="mcFee" type="range" min="49" max="399" step="10" value="199" class="w-full accent-[#C2410C] cursor-pointer" />
+          </label>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] p-4 space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">Pay-Per-Sale Commission</div>
+            <div id="mcCommCost" class="text-2xl font-extrabold text-[#C2410C] tabular-nums">₹2,388 / mo</div>
+            <div class="text-xs text-[#475569]">Net margin kept: <strong id="mcCommKept" class="text-[#0F172A]">₹57,612</strong> (<span id="mcCommPct">96.0%</span>)</div>
+            <div class="text-[11px] text-[#475569]">Best when testing with low monthly volume.</div>
+          </div>
+          <div class="rounded-2xl bg-[#EFF6FF] border-2 border-[#1D4ED8] p-4 space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">₹999 / 10 Listings Pack</div>
+            <div id="mcPackCost" class="text-2xl font-extrabold text-[#1D4ED8] tabular-nums">₹999 / mo</div>
+            <div class="text-xs text-[#1E3A8A]">Net margin kept: <strong id="mcPackKept" class="text-[#0F172A]">₹59,001</strong> (<span id="mcPackPct">98.3%</span>)</div>
+            <div id="mcWinnerNote" class="text-[11px] font-bold text-[#047857]">Saves ₹1,389 / month vs. per-sale commission.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HYPERLOCAL AD & FESTIVAL POSTER BUILDER -->
+    <section id="ad-builder" class="space-y-4 scroll-mt-20">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">Hyperlocal Ads &amp; Festival Poster Builder</h2>
+          <p class="text-xs sm:text-sm text-[#475569]">Reach buyers actively searching inside Vapi — choose placement, duration (1 day to 1 month), and preview your poster live.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Controls -->
+        <div class="lg:col-span-6 card p-5 sm:p-6 space-y-4 text-xs">
+          <div class="space-y-2">
+            <div class="font-extrabold text-[#0F172A] uppercase tracking-wider text-[11px]">1. Select Ad Placement Slot</div>
+            <div id="adSlotBtns" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-extrabold text-[#0F172A] uppercase tracking-wider text-[11px]">2. Campaign Duration</div>
+            <div id="adDurBtns" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block space-y-1">
+              <span class="font-bold text-[#334155]">3. Target Location</span>
+              <select id="adZone" class="w-full h-10 px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] font-semibold cursor-pointer">
+                <option value="1">Single Belt (Gunjan / Chala / GIDC)</option>
+                <option value="1.4">Full Vapi City</option>
+                <option value="1.9">Vapi + Daman + Silvassa</option>
+              </select>
+            </label>
+            <label class="block space-y-1">
+              <span class="font-bold text-[#334155]">4. Poster Theme</span>
+              <select id="adTheme" class="w-full h-10 px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] font-semibold cursor-pointer">
+                <option value="poster-diwali">Festival / Diwali Offer</option>
+                <option value="poster-weekend">Weekend Flash Sale</option>
+                <option value="poster-emi">Zero-Down EMI Days</option>
+                <option value="poster-exchange">Exchange Bonus Poster</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block space-y-1">
+              <span class="font-bold text-[#334155]">Shop Name</span>
+              <input id="adShopInput" type="text" value="Shree Ganesh Mobile Hub" class="w-full h-10 px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm font-semibold" />
+            </label>
+            <label class="block space-y-1">
+              <span class="font-bold text-[#334155]">Headline Offer</span>
+              <input id="adTitleInput" type="text" value="Flat ₹3,000 Extra Exchange Bonus" class="w-full h-10 px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm font-semibold" />
+            </label>
+          </div>
+          <label class="block space-y-1">
+            <span class="font-bold text-[#334155]">Offer Details / Sub-text</span>
+            <input id="adSubInput" type="text" value="Free tempered glass + cover on iPhone, Samsung &amp; OnePlus • Gunjan, Vapi" class="w-full h-10 px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm" />
+          </label>
+        </div>
+
+        <!-- Live Preview + Rate Summary -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="card p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-extrabold text-[#0F172A]">Live Customer-Side Poster Preview</span>
+              <span id="adPreviewSlotTag" class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold">Top Hero Banner</span>
+            </div>
+            <div id="adPreviewBanner" class="poster-diwali rounded-2xl p-5 sm:p-6 text-white space-y-2.5 shadow-lg">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-white/15 border border-white/25 text-[10px] font-bold uppercase tracking-wider text-[#FCD34D]">Sponsored</span>
+                <span id="adPreviewShop" class="text-xs font-bold text-slate-200">Shree Ganesh Mobile Hub</span>
+              </div>
+              <div id="adPreviewTitle" class="text-xl sm:text-2xl font-extrabold leading-tight">Flat ₹3,000 Extra Exchange Bonus</div>
+              <div id="adPreviewSub" class="text-xs sm:text-sm text-slate-200">Free tempered glass + cover on iPhone, Samsung &amp; OnePlus • Gunjan, Vapi</div>
+              <div class="pt-1 flex flex-wrap items-center gap-2">
+                <span class="px-3.5 py-2 rounded-xl bg-white text-[#0F172A] text-xs font-extrabold">View Shop Offers</span>
+                <span id="adPreviewDurChip" class="text-[11px] text-slate-200 font-semibold">Running 1 Week • Local Audience</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-5 space-y-3">
+            <div class="flex items-end justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">Estimated Ad Budget (Proposed Rate)</div>
+                <div id="adTotalPrice" class="text-3xl font-extrabold text-[#1D4ED8] tabular-nums">₹1,799</div>
+                <div id="adPerDayNote" class="text-xs text-[#475569]">~₹257 / day • 1 Week • Single Belt</div>
+              </div>
+              <button id="saveAdDraftBtn" type="button" class="min-h-[44px] px-5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-extrabold cursor-pointer shrink-0">Save Ad Draft</button>
+            </div>
+            <div id="adRateStrip" class="grid grid-cols-5 gap-1.5 text-center text-[10px]"></div>
+            <div class="text-[11px] text-[#92400E] bg-[#FFFBEB] border border-[#FDE68A] rounded-xl px-3 py-2">
+              <strong>Demo notice:</strong> Proposed pilot rate card — no payment is collected here. Saved drafts appear below.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAVED DRAFTS -->
+    <section class="card p-5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-base font-extrabold text-[#0F172A]">Saved Partner Plan &amp; Ad Drafts (<span id="draftCount">0</span>)</h2>
+        <button id="clearDraftsBtn" type="button" class="text-xs font-bold text-[#DC2626] hover:underline cursor-pointer">Clear all</button>
+      </div>
+      <div id="draftList" class="space-y-2 text-xs text-[#475569]">No drafts saved yet. Select any plan or save an ad poster campaign above.</div>
+    </section>
+
+    <footer class="pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
+      <div><strong class="text-[#0F172A]">Cellio Partner Portal</strong> — Prototype Monetization Blueprint</div>
+      <a href="./index.html" class="font-bold text-[#1D4ED8] hover:underline">← Back to Customer Marketplace</a>
+    </footer>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#0F172A] text-white text-xs font-semibold shadow-2xl"></div>
+
+  <script>
+    const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const fmtINR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+    const DRAFT_KEY = 'vapi_market_partner_drafts_v1';
+    let drafts = [];
+    try { drafts = JSON.parse(localStorage.getItem(DRAFT_KEY) || '[]'); if (!Array.isArray(drafts)) drafts = []; } catch (_) { drafts = []; }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function saveDraft(entry) {
+      drafts.unshift({ ...entry, id: 'D-' + Math.floor(1000 + Math.random() * 9000), time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) });
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch (_) {}
+      renderDrafts();
+      showToast(`Saved draft: ${entry.title}`);
+    }
+
+    function renderDrafts() {
+      document.getElementById('draftCount').textContent = drafts.length;
+      const box = document.getElementById('draftList');
+      if (!drafts.length) {
+        box.innerHTML = 'No drafts saved yet. Select any plan or save an ad poster campaign above.';
+        return;
+      }
+      box.innerHTML = drafts.map(d => `
+        <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-[#0F172A]">${esc(d.title)}</div>
+            <div class="text-[11px] text-[#475569]">${esc(d.detail)} • ${esc(d.id)} • ${esc(d.time)}</div>
+          </div>
+          <span class="font-extrabold text-[#1D4ED8] tabular-nums">${esc(d.price || 'Draft')}</span>
+        </div>`).join('');
+    }
+
+    document.querySelectorAll('[data-plan-select]').forEach(btn => btn.addEventListener('click', () => {
+      saveDraft({ title: btn.dataset.planSelect, detail: 'Partner onboarding draft (no payment)', price: 'Proposed' });
+    }));
+    document.getElementById('clearDraftsBtn').addEventListener('click', () => {
+      drafts = []; try { localStorage.removeItem(DRAFT_KEY); } catch (_) {} renderDrafts();
+    });
+
+    // Margin Calculator
+    const mcPresets = {
+      flagship: { price: 100000, margin: 5000, qty: 12, fee: 199 },
+      midrange: { price: 25000, margin: 2500, qty: 15, fee: 149 },
+      laptop: { price: 45000, margin: 3000, qty: 6, fee: 249 }
+    };
+    function updateMarginCalc() {
+      const price = Number(document.getElementById('mcPrice').value);
+      const margin = Number(document.getElementById('mcMargin').value);
+      const qty = Number(document.getElementById('mcQty').value);
+      const fee = Number(document.getElementById('mcFee').value);
+
+      document.getElementById('mcPriceLbl').textContent = fmtINR(price);
+      document.getElementById('mcMarginLbl').textContent = fmtINR(margin);
+      document.getElementById('mcQtyLbl').textContent = `${qty} unit${qty === 1 ? '' : 's'}`;
+      document.getElementById('mcFeeLbl').textContent = fmtINR(fee);
+
+      const grossMargin = margin * qty;
+      const commCost = fee * qty;
+      const packCount = Math.max(1, Math.ceil(qty / 10));
+      const packCost = packCount * 999;
+
+      const commKept = grossMargin - commCost;
+      const packKept = grossMargin - packCost;
+
+      document.getElementById('mcCommCost').textContent = `${fmtINR(commCost)} / mo`;
+      document.getElementById('mcCommKept').textContent = fmtINR(commKept);
+      document.getElementById('mcCommPct').textContent = `${((commKept / Math.max(1, grossMargin)) * 100).toFixed(1)}%`;
+
+      document.getElementById('mcPackCost').textContent = `${fmtINR(packCost)} / mo`;
+      document.getElementById('mcPackKept').textContent = fmtINR(packKept);
+      document.getElementById('mcPackPct').textContent = `${((packKept / Math.max(1, grossMargin)) * 100).toFixed(1)}%`;
+
+      const diff = commCost - packCost;
+      const note = document.getElementById('mcWinnerNote');
+      if (diff > 0) {
+        note.textContent = `Saves ${fmtINR(diff)} / month vs. per-sale commission (${packCount} pack${packCount > 1 ? 's' : ''}).`;
+        note.className = 'text-[11px] font-bold text-[#047857]';
+      } else if (diff < 0) {
+        note.textContent = `Per-sale commission saves ${fmtINR(Math.abs(diff))} / month at this volume.`;
+        note.className = 'text-[11px] font-bold text-[#C2410C]';
+      } else {
+        note.textContent = 'Both options cost the same at this volume.';
+        note.className = 'text-[11px] font-bold text-[#475569]';
+      }
+    }
+    ['mcPrice', 'mcMargin', 'mcQty', 'mcFee'].forEach(id => document.getElementById(id).addEventListener('input', updateMarginCalc));
+    document.querySelectorAll('[data-calc-preset]').forEach(btn => btn.addEventListener('click', () => {
+      const p = mcPresets[btn.dataset.calcPreset];
+      if (!p) return;
+      document.getElementById('mcPrice').value = p.price;
+      document.getElementById('mcMargin').value = p.margin;
+      document.getElementById('mcQty').value = p.qty;
+      document.getElementById('mcFee').value = p.fee;
+      updateMarginCalc();
+    }));
+
+    // Ad & Poster Builder
+    const adSlots = [
+      { id: 'hero', label: 'Top Hero Banner', desc: 'Highest visibility on Home', dayBase: 399 },
+      { id: 'mid', label: 'Mid-Page Festival Poster', desc: 'Full-width poster strip', dayBase: 299 },
+      { id: 'cat', label: 'Category Header Banner', desc: 'New / Used / Accessories top', dayBase: 249 },
+      { id: 'card', label: 'Featured Shop Card', desc: 'In-feed local offer card', dayBase: 149 }
+    ];
+    const adDurations = [
+      { id: '1d', label: '1 Day', days: 1, mult: 1.0 },
+      { id: '3d', label: '3 Days', days: 3, mult: 0.9 },
+      { id: '1w', label: '1 Week', days: 7, mult: 0.78 },
+      { id: '15d', label: '15 Days', days: 15, mult: 0.65 },
+      { id: '1m', label: '1 Month', days: 30, mult: 0.52 }
+    ];
+    let selectedSlot = 'hero';
+    let selectedDur = '1w';
+
+    function calcAdPrice(slotObj, durObj, zoneMult) {
+      return Math.round((slotObj.dayBase * durObj.days * durObj.mult * zoneMult) / 10) * 10 - 1;
+    }
+
+    function renderAdBuilder() {
+      const slot = adSlots.find(s => s.id === selectedSlot) || adSlots[0];
+      const dur = adDurations.find(d => d.id === selectedDur) || adDurations[2];
+      const zoneSel = document.getElementById('adZone');
+      const zoneMult = Number(zoneSel.value) || 1;
+      const zoneLabel = zoneSel.options[zoneSel.selectedIndex].text.split(' (')[0];
+
+      document.getElementById('adSlotBtns').innerHTML = adSlots.map(s => `
+        <button type="button" data-as="${s.id}" class="text-left p-3 rounded-xl border cursor-pointer transition-colors ${s.id === selectedSlot ? 'bg-[#EFF6FF] border-[#1D4ED8]' : 'bg-[#F8FAFC] border-[#CBD5E1] hover:border-[#1D4ED8]'}">
+          <div class="font-extrabold text-[#0F172A]">${esc(s.label)}</div>
+          <div class="text-[11px] text-[#475569]">${esc(s.desc)} • ₹${s.dayBase}/day base</div>
+        </button>`).join('');
+      document.querySelectorAll('[data-as]').forEach(b => b.addEventListener('click', () => { selectedSlot = b.dataset.as; renderAdBuilder(); }));
+
+      document.getElementById('adDurBtns').innerHTML = adDurations.map(d => `
+        <button type="button" data-ad="${d.id}" class="min-h-[36px] px-3 py-1.5 rounded-xl border font-bold cursor-pointer ${d.id === selectedDur ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-[#334155] border-[#CBD5E1] hover:border-[#0F172A]'}">${esc(d.label)}</button>`).join('');
+      document.querySelectorAll('[data-ad]').forEach(b => b.addEventListener('click', () => { selectedDur = b.dataset.ad; renderAdBuilder(); }));
+
+      const total = calcAdPrice(slot, dur, zoneMult);
+      const perDay = Math.round(total / dur.days);
+      document.getElementById('adTotalPrice').textContent = fmtINR(total);
+      document.getElementById('adPerDayNote').textContent = `~${fmtINR(perDay)} / day • ${dur.label} • ${zoneLabel}`;
+
+      document.getElementById('adRateStrip').innerHTML = adDurations.map(d => `
+        <button type="button" data-ad="${d.id}" class="p-2 rounded-lg border cursor-pointer ${d.id === selectedDur ? 'bg-[#EFF6FF] border-[#1D4ED8] text-[#1D4ED8]' : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#475569]'}">
+          <div class="font-bold">${esc(d.label)}</div>
+          <div class="tabular-nums font-extrabold">${fmtINR(calcAdPrice(slot, d, zoneMult))}</div>
+        </button>`).join('');
+      document.querySelectorAll('#adRateStrip [data-ad]').forEach(b => b.addEventListener('click', () => { selectedDur = b.dataset.ad; renderAdBuilder(); }));
+
+      // Live poster preview
+      const theme = document.getElementById('adTheme').value;
+      document.getElementById('adPreviewBanner').className = `${theme} rounded-2xl p-5 sm:p-6 text-white space-y-2.5 shadow-lg`;
+      document.getElementById('adPreviewSlotTag').textContent = slot.label;
+      document.getElementById('adPreviewShop').textContent = document.getElementById('adShopInput').value.trim() || 'Your Shop Name';
+      document.getElementById('adPreviewTitle').textContent = document.getElementById('adTitleInput').value.trim() || 'Festival Offer Headline';
+      document.getElementById('adPreviewSub').textContent = document.getElementById('adSubInput').value.trim() || 'Add your offer details & address';
+      document.getElementById('adPreviewDurChip').textContent = `Running ${dur.label} • ${zoneLabel}`;
+    }
+
+    ['adZone', 'adTheme', 'adShopInput', 'adTitleInput', 'adSubInput'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', renderAdBuilder);
+    });
+    document.getElementById('saveAdDraftBtn').addEventListener('click', () => {
+      const slot = adSlots.find(s => s.id === selectedSlot);
+      const dur = adDurations.find(d => d.id === selectedDur);
+      const zoneSel = document.getElementById('adZone');
+      const total = calcAdPrice(slot, dur, Number(zoneSel.value) || 1);
+      saveDraft({
+        title: `Ad: ${slot.label} (${dur.label})`,
+        detail: `${document.getElementById('adShopInput').value.trim()} • ${zoneSel.options[zoneSel.selectedIndex].text.split(' (')[0]}`,
+        price: fmtINR(total)
+      });
+    });
+
+    updateMarginCalc();
+    renderAdBuilder();
+    renderDrafts();
+  </script>
+</body>
+</html>
