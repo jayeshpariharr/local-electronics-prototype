@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cellio Partner Portal — Plans, Technicians &amp; Local Ads</title>
   <meta name="description" content="Merchant & technician partner portal for Cellio: margin-safe commission vs ₹999/10 listing packs, ₹499–₹599/mo zero-commission repair plans, and local 1d/3d/1w/15d/1m ad poster slots." />
+  <meta name="theme-color" content="#1458DD" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./assets/cellio-icon.png" />
   <link rel="apple-touch-icon" href="./assets/cellio-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -476,9 +478,20 @@
               </select>
             </label>
             <label class="block space-y-1">
-              <span class="font-bold text-[#334155]">Upload Banner / Poster</span>
+              <span class="font-bold text-[#334155]">Duration &amp; Cap</span>
+              <div id="cmDurationHint" class="h-10 px-3 rounded-xl bg-[#EFF5FF] border border-[#DCE8FF] flex items-center text-[11px] font-bold text-[#103FA3]">20 days • Max 3 views / session</div>
+            </label>
+            <label class="block space-y-1">
+              <span class="font-bold text-[#334155]">Desktop Artwork (2:1)</span>
               <input id="cmFile" type="file" accept="image/*" class="w-full h-10 pt-2 text-[11px]" />
             </label>
+            <label class="block space-y-1">
+              <span class="font-bold text-[#334155]">Mobile Artwork (Optional, 16:9)</span>
+              <input id="cmFileMobile" type="file" accept="image/*" class="w-full h-10 pt-2 text-[11px]" />
+            </label>
+          </div>
+          <div class="rounded-xl bg-[#F8FAFD] border border-[#E2E8F0] p-3 text-[11px] text-[#475569]">
+            <strong>Fairness guardrails:</strong> Max <strong>1 active slot per merchant</strong> per placement and session frequency capping prevent one shop from dominating all ads. Organic shop rotation stays strictly separate.
           </div>
           <button type="submit" class="w-full min-h-[44px] rounded-xl bg-[#1458DD] hover:bg-[#103FA3] text-white text-xs font-extrabold cursor-pointer">Submit Campaign for Admin Approval</button>
           <div class="text-[11px] text-[#475569]">Submitted campaigns start as <strong>Pending</strong>. Switch to <strong>Admin Approvals</strong> to approve and see it live inside the Customer Marketplace.</div>
@@ -506,6 +519,7 @@
           </div>
           <button id="cmResetBtn" type="button" class="min-h-[34px] px-3 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-[11px] font-bold text-[#475569] cursor-pointer">Reset Demo Campaigns</button>
         </div>
+        <div id="cmStatusFilters" class="flex flex-wrap gap-1.5 text-[11px]"></div>
         <div id="cmSummaryStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
         <div id="cmTableWrap" class="overflow-x-auto"></div>
       </div>
@@ -730,11 +744,14 @@
       document.getElementById('cmCategory').innerHTML = window.CELLIO_ADS.CATEGORIES.map(c => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
       document.getElementById('adInventoryGrid').innerHTML = window.CELLIO_ADS.AD_INVENTORY.map(p => `
         <div class="rounded-xl bg-[#F8FAFD] border border-[#E2E8F0] p-3.5 space-y-1.5">
-          <div class="font-extrabold text-[#172033]">${esc(p.label)}</div>
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-extrabold text-[#172033]">${esc(p.label)}</div>
+            <span class="px-2 py-0.5 rounded bg-white border border-[#E2E8F0] text-[10px] font-mono font-bold text-[#475569] shrink-0">${esc(p.placementId || p.id.toUpperCase())}</span>
+          </div>
           <div class="text-[11px] text-[#475569]">${esc(p.slot)}</div>
           <div class="flex flex-wrap gap-1 pt-0.5">${p.models.map(m => `<span class="px-2 py-0.5 rounded-full bg-white border border-[#DCE8FF] text-[10px] font-bold text-[#103FA3]">${esc(m)}</span>`).join('')}</div>
           <div class="text-[11px] text-[#475569]">${esc(p.desc)}</div>
-          <div class="text-[10px] font-bold text-[#1458DD]">${esc(p.estNote)}</div>
+          <div class="text-[10px] font-bold text-[#1458DD]">${esc(p.estNote)} • Max ${Number(p.maxPerShop) || 1}/shop</div>
         </div>`).join('');
     }
 
@@ -771,43 +788,66 @@
           <div class="text-[11px] ${subCls}">${esc(sub)}</div>
           <div class="pt-1 flex items-center justify-between gap-2">
             <span class="inline-flex px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${ctaCls}">View Offer</span>
-            <div class="w-12 h-12 rounded-lg bg-white p-1 shrink-0 flex items-center justify-center"><img src="${esc(cmUploadedImg)}" alt="Mobile preview" class="max-h-full max-w-full object-contain" /></div>
+            <div class="w-12 h-12 rounded-lg bg-white p-1 shrink-0 flex items-center justify-center"><img src="${esc(cmUploadedMobileImg || cmUploadedImg)}" alt="Mobile preview" class="max-h-full max-w-full object-contain" /></div>
           </div>
         </div>`;
     }
 
+    let cmStatusFilter = 'all';
+    let cmUploadedMobileImg = '';
+    function updateCmDuration() {
+      const s = document.getElementById('cmStart')?.value;
+      const e = document.getElementById('cmEnd')?.value;
+      const out = document.getElementById('cmDurationHint');
+      if (!out || !s || !e) return;
+      const days = Math.max(1, Math.round((new Date(e) - new Date(s)) / 86400000) + 1);
+      out.textContent = `${days} day${days === 1 ? '' : 's'} • Max 3 views / session`;
+    }
+
     function renderCmTable() {
       if (!window.CELLIO_ADS) return;
-      const list = window.CELLIO_ADS.loadCampaigns();
-      const totImp = list.reduce((s, c) => s + (Number(c.impressions) || 0), 0);
-      const totClk = list.reduce((s, c) => s + (Number(c.clicks) || 0), 0);
-      const totEnq = list.reduce((s, c) => s + (Number(c.enquiries) || 0), 0);
+      const allList = window.CELLIO_ADS.loadCampaigns();
+      const list = cmStatusFilter === 'all' ? allList : allList.filter(c => c.status === cmStatusFilter);
+      const totImp = allList.reduce((s, c) => s + (Number(c.impressions) || 0), 0);
+      const totClk = allList.reduce((s, c) => s + (Number(c.clicks) || 0), 0);
+      const totEnq = allList.reduce((s, c) => s + (Number(c.enquiries) || 0), 0);
       const ctr = totImp ? ((totClk / totImp) * 100).toFixed(1) : '0.0';
-      const activeCnt = list.filter(c => c.status === 'active').length;
-      const pendCnt = list.filter(c => c.status === 'pending').length;
+      const activeCnt = allList.filter(c => c.status === 'active').length;
+      const pendCnt = allList.filter(c => c.status === 'pending').length;
 
       document.getElementById('cmListHeading').textContent = cmMode === 'admin'
-        ? `Admin Approval Queue (${pendCnt} pending / ${list.length} total)`
-        : `Merchant Campaigns (${activeCnt} active / ${list.length} total)`;
+        ? `Admin Approval Queue (${pendCnt} pending / ${allList.length} total)`
+        : `Merchant Campaigns (${activeCnt} active / ${allList.length} total)`;
+
+      const filterWrap = document.getElementById('cmStatusFilters');
+      if (filterWrap) {
+        const statuses = ['all', 'active', 'pending', 'paused', 'rejected', 'expired'];
+        filterWrap.innerHTML = statuses.map(st => {
+          const cnt = st === 'all' ? allList.length : allList.filter(c => c.status === st).length;
+          return `<button type="button" data-cm-filter="${st}" class="min-h-[30px] px-2.5 rounded-full border font-bold capitalize cursor-pointer ${cmStatusFilter === st ? 'bg-[#1458DD] text-white border-[#1458DD]' : 'bg-white text-[#475569] border-[#CBD5E1] hover:border-[#1458DD]'}">${st} (${cnt})</button>`;
+        }).join('');
+        filterWrap.querySelectorAll('[data-cm-filter]').forEach(b => b.addEventListener('click', () => { cmStatusFilter = b.dataset.cmFilter; renderCmTable(); }));
+      }
 
       document.getElementById('cmSummaryStrip').innerHTML = [
         ['Active Campaigns', activeCnt, 'text-[#16865B]'],
         ['Impressions (Demo)', totImp.toLocaleString('en-IN'), 'text-[#172033]'],
         ['Clicks / CTR (Demo)', `${totClk} (${ctr}%)`, 'text-[#1458DD]'],
-        ['Enquiries (Demo)', totEnq, 'text-[#103FA3]']
-      ].map(([l, v, c]) => `<div class="rounded-xl bg-[#F8FAFD] border border-[#E2E8F0] p-3"><div class="text-[11px] text-[#475569]">${esc(l)}</div><div class="text-lg font-extrabold tabular-nums ${c}">${esc(v)}</div></div>`).join('');
+        ['Enquiries / Spend', `${totEnq} • No live billing`, 'text-[#103FA3]']
+      ].map(([l, v, c]) => `<div class="rounded-xl bg-[#F8FAFD] border border-[#E2E8F0] p-3"><div class="text-[11px] text-[#475569]">${esc(l)}</div><div class="text-base sm:text-lg font-extrabold tabular-nums ${c}">${esc(v)}</div></div>`).join('');
 
       document.getElementById('cmTableWrap').innerHTML = `
-        <table class="w-full text-left border-collapse text-xs min-w-[780px]">
+        <table class="w-full text-left border-collapse text-xs min-w-[920px]">
           <thead>
             <tr class="border-b border-[#E2E8F0] text-[11px] text-[#475569] uppercase">
-              <th class="py-2 pr-3">Campaign</th><th class="py-2 pr-3">Area / Cat</th><th class="py-2 pr-3">Status</th>
-              <th class="py-2 pr-3 text-right">Imp.</th><th class="py-2 pr-3 text-right">Clicks</th><th class="py-2 pr-3 text-right">CTR</th><th class="py-2 pr-3 text-right">Enq.</th><th class="py-2">Actions</th>
+              <th class="py-2 pr-3">Campaign &amp; Slot ID</th><th class="py-2 pr-3">Area / Cat</th><th class="py-2 pr-3">Status &amp; History</th>
+              <th class="py-2 pr-3 text-right">Imp.</th><th class="py-2 pr-3 text-right">Clicks</th><th class="py-2 pr-3 text-right">CTR</th><th class="py-2 pr-3 text-right">Enq.</th><th class="py-2 pr-3 text-right">Conv.</th><th class="py-2">Actions</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#F1F5F9]">
-            ${list.map(c => {
+            ${list.length ? list.map(c => {
               const cCtr = c.impressions ? ((c.clicks / c.impressions) * 100).toFixed(1) + '%' : '0.0%';
+              const lastHist = Array.isArray(c.history) && c.history[0] ? `${c.history[0].at} • ${c.history[0].note}` : 'Initial record';
               const actions = cmMode === 'admin'
                 ? `<button data-cm-st="active" data-cm-id="${esc(c.id)}" class="px-2 py-1 rounded bg-[#ECFDF5] text-[#16865B] font-bold cursor-pointer">Approve</button>
                    <button data-cm-st="rejected" data-cm-id="${esc(c.id)}" class="px-2 py-1 rounded bg-[#FEF2F2] text-[#C93636] font-bold cursor-pointer">Reject</button>
@@ -818,16 +858,17 @@
                       : (c.status === 'paused' ? `<button data-cm-st="active" data-cm-id="${esc(c.id)}" class="px-2 py-1 rounded bg-[#ECFDF5] text-[#16865B] font-bold cursor-pointer">Resume</button>` : '')}
                    <button data-cm-del="${esc(c.id)}" class="px-2 py-1 rounded bg-white border border-[#CBD5E1] text-[#C93636] font-bold cursor-pointer">Delete</button>`;
               return `<tr>
-                <td class="py-2.5 pr-3"><div class="font-bold text-[#172033]">${esc(c.title)}</div><div class="text-[11px] text-[#475569]">${esc(c.shop)} • ${esc(c.pricingModel)} • ${fmtINR(c.budget || 0)}</div></td>
+                <td class="py-2.5 pr-3"><div class="font-bold text-[#172033]">${esc(c.title)}</div><div class="text-[11px] text-[#475569]">${esc(c.shop)} • <span class="font-mono text-[10px] font-bold text-[#103FA3]">${esc(c.placementId || c.placement.toUpperCase())}</span> • ${esc(c.pricingModel)} • Budget ${fmtINR(c.budget || 0)} (No live billing)</div></td>
                 <td class="py-2.5 pr-3 text-[#475569]">${esc(c.area)} / ${esc(c.category)}<div class="text-[10px]">${esc(c.startDate || '')} → ${esc(c.endDate || '')}</div></td>
-                <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded-full border text-[10px] font-bold uppercase ${STATUS_BADGE[c.status] || STATUS_BADGE.pending}">${esc(c.status)}</span></td>
+                <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded-full border text-[10px] font-bold uppercase ${STATUS_BADGE[c.status] || STATUS_BADGE.pending}">${esc(c.status)}</span><div class="text-[10px] text-[#64748B] mt-0.5">${esc(lastHist)}</div></td>
                 <td class="py-2.5 pr-3 text-right tabular-nums">${Number(c.impressions) || 0}</td>
                 <td class="py-2.5 pr-3 text-right tabular-nums font-bold">${Number(c.clicks) || 0}</td>
                 <td class="py-2.5 pr-3 text-right tabular-nums">${cCtr}</td>
                 <td class="py-2.5 pr-3 text-right tabular-nums">${Number(c.enquiries) || 0}</td>
+                <td class="py-2.5 pr-3 text-right tabular-nums text-[#64748B]">TBD</td>
                 <td class="py-2.5"><div class="flex flex-wrap gap-1">${actions}</div></td>
               </tr>`;
-            }).join('')}
+            }).join('') : `<tr><td colspan="9" class="py-6 text-center text-[#475569]">No campaigns match status “${esc(cmStatusFilter)}”.</td></tr>`}
           </tbody>
         </table>`;
 
@@ -864,11 +905,20 @@
       const el = document.getElementById(id);
       if (el) el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', renderCmPreviews);
     });
+    document.getElementById('cmStart')?.addEventListener('change', updateCmDuration);
+    document.getElementById('cmEnd')?.addEventListener('change', updateCmDuration);
     document.getElementById('cmFile').addEventListener('change', e => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
       const reader = new FileReader();
       reader.onload = ev => { cmUploadedImg = ev.target.result; renderCmPreviews(); };
+      reader.readAsDataURL(f);
+    });
+    document.getElementById('cmFileMobile')?.addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = ev => { cmUploadedMobileImg = ev.target.result; renderCmPreviews(); };
       reader.readAsDataURL(f);
     });
     document.getElementById('cmForm').addEventListener('submit', e => {
@@ -889,13 +939,14 @@
         cta: 'View Offers',
         targetTab: document.getElementById('cmCategory').value === 'all' ? 'new' : document.getElementById('cmCategory').value,
         theme: document.getElementById('cmTheme').value,
-        img: cmUploadedImg, img2: ''
+        img: cmUploadedImg, mobileImg: cmUploadedMobileImg, img2: ''
       });
       renderCmTable();
-      showToast(`Submitted ${entry.id} (Pending Admin Approval).`);
+      showToast(`Submitted ${entry.id} (${entry.placementId}) — Pending Admin Approval.`);
     });
 
     populateCmSelects();
+    updateCmDuration();
     renderCmPreviews();
     renderCmTable();
   </script>
