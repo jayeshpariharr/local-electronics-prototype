@@ -796,23 +796,65 @@
     <!-- ===================================================== -->
     <!-- TAB 2: REPICK PHONES (PREVIOUSLY OWNED BY LOCAL SHOPS)-->
     <!-- ===================================================== -->
-    <section id="view-used" class="view-panel hidden space-y-6">
-      <!-- Equal-quality soft blue + subtle amber RePick banner -->
-      <div class="hero-soft-blue p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-        <div class="lg:col-span-8 space-y-2.5">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF3D1] border border-[#F3DCA0] text-[#172033] text-xs font-bold">Previously Owned • Demo Listings</span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#172033]">RePick Phones &amp; Devices</h1>
-          <p class="text-xs sm:text-sm text-[#475569] max-w-2xl leading-relaxed">RePick devices are <strong>previously owned</strong> electronics listed directly by local shops. Watch the actual unit video, review condition separately from battery and repair history, then reserve to inspect in person.</p>
+    <section id="view-used" class="view-panel hidden space-y-4">
+      <!-- Compact single-row RePick header so actual listings appear RIGHT above the fold! -->
+      <div class="hero-soft-blue px-4 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+          <h1 class="text-xl sm:text-2xl font-extrabold text-[#172033]">RePick</h1>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FFF3D1] border border-[#F3DCA0] text-[#172033] text-[11px] font-bold">Previously Owned • Demo</span>
+          <span class="hidden md:inline text-xs text-[#475569]">Inspect live video, battery &amp; condition before paying.</span>
         </div>
-        <div class="lg:col-span-4 flex lg:justify-end">
-          <button data-goto="sell" type="button" class="min-h-[44px] px-5 rounded-xl btn-amber text-xs sm:text-sm font-extrabold cursor-pointer">Check Your Phone's Value</button>
+        <button data-goto="sell" type="button" class="min-h-[38px] px-4 rounded-xl btn-amber text-xs font-extrabold cursor-pointer shrink-0">Check Your Phone's Value</button>
+      </div>
+
+      <!-- FAVOURITE BRANDS STRIP -->
+      <div class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-0.5">
+        <span class="text-xs font-extrabold text-[#172033] shrink-0">Brands:</span>
+        <div id="usedFavBrands" class="flex gap-2 overflow-x-auto no-scrollbar"></div>
+      </div>
+
+      <!-- FILTER TOOLBAR -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[#E2E8F0]">
+        <div id="usedCatPills" class="flex flex-wrap gap-1.5 text-xs"></div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div id="usedPhoneFilters" class="flex flex-wrap items-center gap-2 text-xs">
+            <label for="usedBrandFilter" class="sr-only">Filter RePick devices by brand</label>
+            <select id="usedBrandFilter" aria-label="Filter RePick devices by brand" class="min-h-[38px] px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#172033] cursor-pointer">
+              <option value="all">All brands</option><option value="Apple">Apple</option><option value="Samsung">Samsung</option><option value="Google">Google</option><option value="OnePlus">OnePlus</option><option value="OPPO">OPPO</option><option value="iQOO">iQOO</option><option value="Xiaomi">Xiaomi</option><option value="Lenovo">Lenovo</option><option value="Dell">Dell</option><option value="Sony">Sony</option>
+            </select>
+            <label for="usedPriceFilter" class="sr-only">Filter RePick devices by price</label>
+            <select id="usedPriceFilter" aria-label="Filter RePick devices by price" class="min-h-[38px] px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#172033] cursor-pointer">
+              <option value="all">All prices</option><option value="under-15k">Under ₹15,000</option><option value="15-30k">₹15,000 – ₹30,000</option><option value="30-50k">₹30,000 – ₹50,000</option><option value="50k+">₹50,000+</option>
+            </select>
+          </div>
+          <span id="usedCountLabel" role="status" aria-live="polite" class="text-xs font-bold text-[#475569] whitespace-nowrap"></span>
         </div>
       </div>
 
-      <!-- Dynamic RePick Sponsored Banner -->
-      <div id="adSlotUsed"></div>
+      <!-- Active Filter Chips (RePick) -->
+      <div id="usedActiveFilters" class="hidden flex flex-wrap items-center gap-2 text-xs"></div>
 
-      <!-- Plain-Language Cosmetic Grade Guide -->
+      <!-- 4-PER-ROW REPICK VIDEO CARDS (NOW IMMEDIATELY VISIBLE!) -->
+      <div id="usedReelsSection" class="space-y-3">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#172033]">See the Actual Phone</h2>
+            <p class="text-[11px] sm:text-xs text-[#475569]">Short demo videos play one at a time and slide to the photo when done. <strong>Slide right</strong> to rewatch.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="reelQueueStatus" role="status" aria-live="polite" class="text-[11px] font-bold text-[#103FA3] bg-[#EFF5FF] border border-[#DCE8FF] px-3 py-1 rounded-full">Ready</span>
+            <button id="toggleAutoplayBtn" type="button" aria-pressed="false" class="min-h-[36px] px-3 py-1 rounded-xl bg-[#1458DD] hover:bg-[#103FA3] text-white text-xs font-bold cursor-pointer">Pause Auto</button>
+            <button id="replayAllReelsBtn" type="button" class="min-h-[36px] px-3 py-1 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1458DD] text-xs font-bold text-[#172033] cursor-pointer"><span aria-hidden="true">↻</span> Replay All</button>
+          </div>
+        </div>
+        <div id="usedReelsRow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <button id="reelsScrollNextBtn" type="button" class="hidden" aria-hidden="true" tabindex="-1"></button>
+      </div>
+
+      <!-- OTHER REPICK CATEGORIES (LAPTOPS, TABLETS, ACCESSORIES — 4 PER ROW) -->
+      <div id="usedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Plain-Language Cosmetic Grade Guide (Below Listings) -->
       <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
         <div class="rounded-xl bg-[#F8FAFD] border border-[#E2E8F0] p-3 space-y-0.5">
           <div class="font-extrabold text-[#172033]">Pristine</div>
@@ -828,55 +870,8 @@
         </div>
       </div>
 
-      <!-- FAVOURITE BRANDS STRIP -->
-      <div class="space-y-2.5">
-        <div class="flex items-baseline justify-between gap-2">
-          <h2 class="text-base sm:text-lg font-extrabold text-[#172033]">Browse RePick by Brand</h2>
-          <span class="text-xs text-[#475569]">Tap a brand to filter</span>
-        </div>
-        <div id="usedFavBrands" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
-      </div>
-
-      <!-- FILTER TOOLBAR -->
-      <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[#E2E8F0]">
-        <div id="usedCatPills" class="flex flex-wrap gap-1.5 text-xs"></div>
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <div id="usedPhoneFilters" class="flex flex-wrap items-center gap-2 text-xs">
-            <label for="usedBrandFilter" class="sr-only">Filter RePick devices by brand</label>
-            <select id="usedBrandFilter" aria-label="Filter RePick devices by brand" class="min-h-[40px] px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#172033] cursor-pointer">
-              <option value="all">All brands</option><option value="Apple">Apple</option><option value="Samsung">Samsung</option><option value="Google">Google</option><option value="OnePlus">OnePlus</option><option value="OPPO">OPPO</option><option value="iQOO">iQOO</option><option value="Xiaomi">Xiaomi</option><option value="Lenovo">Lenovo</option><option value="Dell">Dell</option><option value="Sony">Sony</option>
-            </select>
-            <label for="usedPriceFilter" class="sr-only">Filter RePick devices by price</label>
-            <select id="usedPriceFilter" aria-label="Filter RePick devices by price" class="min-h-[40px] px-3 rounded-xl bg-white border border-[#E2E8F0] font-semibold text-[#172033] cursor-pointer">
-              <option value="all">All prices</option><option value="under-15k">Under ₹15,000</option><option value="15-30k">₹15,000 – ₹30,000</option><option value="30-50k">₹30,000 – ₹50,000</option><option value="50k+">₹50,000+</option>
-            </select>
-          </div>
-          <span id="usedCountLabel" role="status" aria-live="polite" class="text-xs font-bold text-[#475569] whitespace-nowrap"></span>
-        </div>
-      </div>
-
-      <!-- Active Filter Chips (RePick) -->
-      <div id="usedActiveFilters" class="hidden flex flex-wrap items-center gap-2 text-xs"></div>
-
-      <!-- 4-PER-ROW REPICK VIDEO CARDS -->
-      <div id="usedReelsSection" class="space-y-3">
-        <div class="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-[#172033]">See the Actual Phone</h2>
-            <p class="text-xs text-[#475569]">Short demo videos play one at a time and slide to the photo when done. <strong>Slide right</strong> to rewatch the video.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="reelQueueStatus" role="status" aria-live="polite" class="text-[11px] font-bold text-[#103FA3] bg-[#EFF5FF] border border-[#DCE8FF] px-3 py-1.5 rounded-full">Ready</span>
-            <button id="toggleAutoplayBtn" type="button" aria-pressed="false" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#1458DD] hover:bg-[#103FA3] text-white text-xs font-bold cursor-pointer">Pause Auto</button>
-            <button id="replayAllReelsBtn" type="button" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1458DD] text-xs font-bold text-[#172033] cursor-pointer"><span aria-hidden="true">↻</span> Replay All</button>
-          </div>
-        </div>
-        <div id="usedReelsRow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-        <button id="reelsScrollNextBtn" type="button" class="hidden" aria-hidden="true" tabindex="-1"></button>
-      </div>
-
-      <!-- OTHER REPICK CATEGORIES (LAPTOPS, TABLETS, ACCESSORIES — 4 PER ROW) -->
-      <div id="usedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      <!-- Dynamic RePick Sponsored Banner (Preserved Below Listings for Better UX & Viewability) -->
+      <div id="adSlotUsed"></div>
     </section>
 
     <!-- ===================================================== -->
@@ -5481,12 +5476,12 @@
           <p class="text-xs sm:text-sm ${subCls} max-w-xl leading-relaxed">${esc(c.sub)}</p>
           <div class="pt-1 flex items-center justify-between gap-3">
             <button type="button" data-ad-cta="${esc(c.id)}" data-ad-target="${esc(c.targetTab || 'new')}" class="min-h-[42px] px-5 rounded-xl ${ctaCls} text-xs sm:text-sm font-extrabold cursor-pointer">${esc(c.cta || 'View Offers')}</button>
-            ${mobileImg ? `<div class="md:hidden w-14 h-16 rounded-xl bg-white p-1 shadow shrink-0 flex items-center justify-center"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(safeUrl(mobileImg))}" alt="" class="max-h-full max-w-full object-contain" /></div>` : ''}
+            ${mobileImg ? `<div class="md:hidden w-14 h-16 rounded-xl bg-white p-1 shadow shrink-0 flex items-center justify-center"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(safeUrl(mobileImg))}" alt="" onerror="this.parentElement.remove()" class="max-h-full max-w-full object-contain" /></div>` : ''}
           </div>
         </div>
         <div class="hidden md:flex md:col-span-5 items-center justify-center gap-3 relative z-10">
-          ${desktopImg ? `<div class="bg-white rounded-2xl p-2.5 shadow-md ${c.img2 ? 'w-32 h-36 -rotate-3' : 'w-40 h-44'} flex items-center justify-center"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(safeUrl(desktopImg))}" alt="${esc(c.title)}" class="max-h-full max-w-full object-contain" /></div>` : ''}
-          ${c.img2 ? `<div class="bg-white rounded-2xl p-2.5 shadow-md w-32 h-36 rotate-3 translate-y-2 flex items-center justify-center"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(safeUrl(c.img2))}" alt="" class="max-h-full max-w-full object-contain" /></div>` : ''}
+          ${desktopImg ? `<div class="bg-white rounded-2xl p-2.5 shadow-md ${c.img2 ? 'w-32 h-36 -rotate-3' : 'w-40 h-44'} flex items-center justify-center"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(safeUrl(desktopImg))}" alt="${esc(c.title)}" onerror="this.parentElement.remove()" class="max-h-full max-w-full object-contain" /></div>` : ''}
+          ${c.img2 ? `<div class="bg-white rounded-2xl p-2.5 shadow-md w-32 h-36 rotate-3 translate-y-2 flex items-center justify-center"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(safeUrl(c.img2))}" alt="" onerror="this.parentElement.remove()" class="max-h-full max-w-full object-contain" /></div>` : ''}
         </div>
       </div>`;
     }
@@ -5535,9 +5530,10 @@
       track.innerHTML = activeSlides.map(c => `<div class="w-full shrink-0">${renderAdBannerCard(c, false).replace('rounded-[18px]', 'rounded-none')}</div>`).join('');
       if (dots) {
         dots.innerHTML = activeSlides.map((c, i) => `<button type="button" data-hero-dot="${i}" aria-label="Show promotion ${i + 1}" class="${i === 0 ? 'w-5 h-2 rounded-full bg-[#FFB800]' : 'w-2 h-2 rounded-full bg-white/60'} cursor-pointer"></button>`).join('');
-        dots.querySelectorAll('[data-hero-dot]').forEach(b => b.addEventListener('click', () => setHeroSlide(Number(b.dataset.heroDot))));
+        dots.querySelectorAll('[data-hero-dot]').forEach(b => b.addEventListener('click', () => { setHeroSlide(Number(b.dataset.heroDot)); startHeroAuto(); }));
       }
       setHeroSlide(0);
+      if (typeof startHeroAuto === 'function') startHeroAuto();
       wireAdClicks(track);
       activeSlides.forEach(c => window.CELLIO_ADS.recordMetric(c.id, 'impressions'));
 
@@ -5592,21 +5588,67 @@
       });
     }
 
+    // Auto-swipe + smooth mouse drag / touch swipe for Hero Carousel
+    let heroAutoTimer = null;
+    let heroPaused = false;
+    function stopHeroAuto() {
+      if (heroAutoTimer) { clearInterval(heroAutoTimer); heroAutoTimer = null; }
+    }
+    function startHeroAuto() {
+      stopHeroAuto();
+      if (heroSlidesCount <= 1 || heroPaused || document.hidden || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+      heroAutoTimer = setInterval(() => {
+        if (state.nav === 'all' && !heroPaused && !document.hidden) setHeroSlide(heroIdx + 1);
+      }, 4500);
+    }
+
     const heroPrev = document.getElementById('heroPrevBtn');
     const heroNext = document.getElementById('heroNextBtn');
-    if (heroPrev) heroPrev.addEventListener('click', () => setHeroSlide(heroIdx - 1));
-    if (heroNext) heroNext.addEventListener('click', () => setHeroSlide(heroIdx + 1));
+    if (heroPrev) heroPrev.addEventListener('click', () => { setHeroSlide(heroIdx - 1); startHeroAuto(); });
+    if (heroNext) heroNext.addEventListener('click', () => { setHeroSlide(heroIdx + 1); startHeroAuto(); });
     const heroTrackEl = document.getElementById('heroCarouselTrack');
     if (heroTrackEl) {
+      heroTrackEl.classList.add('cursor-grab', 'select-none');
       let hx = null;
-      heroTrackEl.addEventListener('pointerdown', e => { hx = e.clientX; });
-      heroTrackEl.addEventListener('pointerup', e => {
-        if (hx === null) return;
-        const dx = e.clientX - hx;
-        hx = null;
-        if (Math.abs(dx) > 40) setHeroSlide(dx < 0 ? heroIdx + 1 : heroIdx - 1);
+      let dragged = false;
+      heroTrackEl.addEventListener('mouseenter', () => { heroPaused = true; stopHeroAuto(); });
+      heroTrackEl.addEventListener('mouseleave', () => { heroPaused = false; hx = null; startHeroAuto(); });
+      heroTrackEl.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        hx = e.clientX;
+        dragged = false;
+        heroPaused = true;
+        stopHeroAuto();
+        heroTrackEl.classList.add('cursor-grabbing');
       });
-      heroTrackEl.addEventListener('pointercancel', () => { hx = null; });
+      heroTrackEl.addEventListener('pointermove', e => {
+        if (hx === null) return;
+        if (Math.abs(e.clientX - hx) > 12) dragged = true;
+      });
+      const finishHeroSwipe = (clientX) => {
+        heroTrackEl.classList.remove('cursor-grabbing');
+        if (hx !== null && clientX !== null) {
+          const dx = clientX - hx;
+          if (Math.abs(dx) > 40) setHeroSlide(dx < 0 ? heroIdx + 1 : heroIdx - 1);
+        }
+        hx = null;
+        heroPaused = false;
+        startHeroAuto();
+      };
+      heroTrackEl.addEventListener('pointerup', e => finishHeroSwipe(e.clientX));
+      heroTrackEl.addEventListener('pointercancel', () => finishHeroSwipe(null));
+      heroTrackEl.addEventListener('touchstart', e => {
+        if (e.touches && e.touches[0]) { hx = e.touches[0].clientX; dragged = false; stopHeroAuto(); }
+      }, { passive: true });
+      heroTrackEl.addEventListener('touchend', e => {
+        const endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : null;
+        finishHeroSwipe(endX);
+      }, { passive: true });
+      heroTrackEl.addEventListener('click', e => {
+        if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+      }, true);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stopHeroAuto(); else startHeroAuto(); });
+      setTimeout(startHeroAuto, 800);
     }
     const zoneEl = document.getElementById('zoneSelect');
     if (zoneEl) zoneEl.addEventListener('change', () => renderAllAds());

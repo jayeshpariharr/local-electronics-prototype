@@ -60,7 +60,7 @@
       sub: 'Compare estimated prices, inspect RePick devices with video previews, and reserve to check in person before paying.',
       cta: 'Explore New Phones', targetTab: 'new', theme: 'soft-blue',
       img: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16.jpg',
-      img2: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-sm-s931.jpg'
+      img2: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-5g-sm-s928.jpg'
     },
     used: {
       id: 'CELLIO-ORG-USED', placementId: 'CAT-REPICK-01', shop: 'Cellio Guide', isOrganic: true,
@@ -101,7 +101,7 @@
       title: 'Weekend & Festive Upgrade Days',
       sub: 'Ask nearby stores about seasonal exchange bonus, card offers & GST billing on Samsung & OnePlus.',
       cta: 'Browse Phones', targetTab: 'new', theme: 'festive',
-      img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-sm-s931.jpg',
+      img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-5g-sm-s928.jpg',
       img2: 'https://fdn2.gsmarena.com/vv/bigpic/oneplus-13.jpg',
       mobileImg: '',
       pricingModel: 'Fixed Duration', budget: 6000, spend: null, startDate: '2026-12-18', endDate: '2027-01-15',
@@ -229,7 +229,7 @@
       title: 'RePick Flagships — Ask About Easy EMI',
       sub: 'Compare actual unit videos & battery health on Galaxy S-series and iPhone models.',
       cta: 'Explore RePick', targetTab: 'used', theme: 'amber',
-      img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-sm-s931.jpg',
+      img: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-5g-sm-s928.jpg',
       img2: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13.jpg',
       mobileImg: '',
       pricingModel: 'Fixed Duration', budget: 2400, spend: null, startDate: '2026-12-19', endDate: '2027-01-15',
