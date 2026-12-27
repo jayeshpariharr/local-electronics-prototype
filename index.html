@@ -7,9 +7,8 @@
   <meta name="description" content="Cellio connects people with nearby local electronics shops for new phones, RePick previously owned devices, laptops, tablets, accessories, selling & upgrades, and repairs with private calling." />
   <meta name="theme-color" content="#1458DD" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./assets/cellio-icon.svg" />
-  <link rel="icon" type="image/png" href="./assets/cellio-icon.png" />
-  <link rel="apple-touch-icon" href="./assets/cellio-icon.png" />
+  <link rel="icon" type="image/png" href="./assets/Cellio_Symbol_Transparent.png" />
+  <link rel="apple-touch-icon" href="./assets/Cellio_Symbol_Transparent.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -232,7 +231,7 @@
       <div class="h-14 sm:h-16 flex items-center justify-between gap-1 sm:gap-2 min-w-0">
         <!-- Official Cellio Wordmark (Royal Blue #1458DD + Golden Amber #FFB800) -->
         <button id="brandHomeBtn" type="button" class="flex items-center shrink-0 cursor-pointer rounded-xl py-1 pr-0.5 sm:pr-1" aria-label="Cellio Home">
-          <img src="./assets/cellio-wordmark.png" alt="cellio" width="417" height="112" class="h-6 sm:h-9 w-auto object-contain block shrink-0" />
+          <img src="./assets/Cellio_Logo_Transparent.png" alt="Cellio" width="1090" height="299" class="h-7 sm:h-9 w-auto object-contain block shrink-0" />
         </button>
 
         <div class="flex items-center gap-1 sm:gap-2 shrink-0 min-w-0">
@@ -634,9 +633,52 @@
               <h2 class="text-lg sm:text-xl font-extrabold text-[#172033]">Vapi Shops Holding This Phone</h2>
               <p class="text-xs text-[#64748B]">Fair rotation active — matched by area, stock accuracy &amp; value perks (no price war).</p>
             </div>
-            <button id="rotateBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#EFF5FF] border border-[#5487ED] text-xs font-bold text-[#1458DD] hover:bg-[#DCE8FF] cursor-pointer">
-              ↻ Simulate Next Customer (Fair Rotation)
-            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="toggleBundleBuilderBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#FFF3D1] border border-[#F3DCA0] text-xs font-bold text-[#8A5A00] hover:bg-[#FDE68A] cursor-pointer">
+                + Offer Shop Bundle (Demo)
+              </button>
+              <button id="rotateBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#EFF5FF] border border-[#5487ED] text-xs font-bold text-[#1458DD] hover:bg-[#DCE8FF] cursor-pointer">
+                ↻ Simulate Next Customer (Fair Rotation)
+              </button>
+            </div>
+          </div>
+          <!-- Shop Owner Custom Bundle Builder (Demo) -->
+          <div id="bundleBuilderBox" class="hidden rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-4 space-y-3 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-[#92400E]">Shop Owner Bundle Builder (Demo)</div>
+                <p class="text-[11px] text-[#78350F]">Add your own combo (Phone Cover, Toughened Glass, Charger, Earbuds, etc.) to any shop offer below.</p>
+              </div>
+              <button id="closeBundleBuilderBtn" type="button" class="text-xs font-bold text-[#92400E] hover:underline cursor-pointer">Close</button>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <label class="space-y-1">
+                <span class="font-bold text-[#78350F]">Shop</span>
+                <select id="bbShopSel" class="w-full h-9 px-2.5 rounded-xl bg-white border border-[#FCD34D] font-semibold text-[#172033]"></select>
+              </label>
+              <label class="space-y-1">
+                <span class="font-bold text-[#78350F]">Bundle Name</span>
+                <input id="bbTitle" type="text" placeholder="e.g. Complete Starter Kit" class="w-full h-9 px-2.5 rounded-xl bg-white border border-[#FCD34D] font-semibold text-[#172033]" />
+              </label>
+              <label class="space-y-1">
+                <span class="font-bold text-[#78350F]">Items Included (comma-separated)</span>
+                <input id="bbItems" type="text" placeholder="Back Cover, Toughened Glass, 25W Charger" class="w-full h-9 px-2.5 rounded-xl bg-white border border-[#FCD34D] font-semibold text-[#172033]" />
+              </label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="space-y-1">
+                  <span class="font-bold text-[#78350F]">Individual (₹)</span>
+                  <input id="bbMrp" type="number" min="1" placeholder="1499" class="w-full h-9 px-2.5 rounded-xl bg-white border border-[#FCD34D] font-bold tabular-nums text-[#172033]" />
+                </label>
+                <label class="space-y-1">
+                  <span class="font-bold text-[#78350F]">Bundle (₹)</span>
+                  <input id="bbPrice" type="number" min="1" placeholder="899" class="w-full h-9 px-2.5 rounded-xl bg-white border border-[#FCD34D] font-bold tabular-nums text-[#172033]" />
+                </label>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="bbErr" class="text-[11px] font-bold text-[#C93636] hidden"></span>
+              <button id="bbSaveBtn" type="button" class="ml-auto min-h-[36px] px-4 rounded-xl bg-[#1458DD] hover:bg-[#103FA3] text-white font-bold cursor-pointer">Save Bundle to Shop Offer</button>
+            </div>
           </div>
           <div id="rotationNote" class="hidden rounded-2xl bg-[#ECFDF5] border border-[#6EE7B7] px-4 py-2.5 text-xs font-semibold text-[#16865B]"></div>
           <div id="detailShopsList" class="space-y-3.5"></div>
@@ -1139,7 +1181,7 @@
     <footer class="pt-8 pb-6 border-t border-[#E2E8F0] cellio-motif-wrap space-y-6 text-xs text-[#475569]">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
         <div class="space-y-2.5">
-          <img src="./assets/cellio-wordmark.png" alt="cellio" width="417" height="112" class="h-7 w-auto object-contain block" />
+          <img src="./assets/Cellio_Logo_Transparent.png" alt="Cellio" width="1090" height="299" class="h-7 sm:h-8 w-auto object-contain block" />
           <p class="leading-relaxed" data-i18n="footer_about">Local Electronics Marketplace connecting shoppers and nearby shops in Vapi, Daman, Silvassa &amp; Valsad.</p>
           <span class="inline-flex px-2.5 py-1 rounded-full bg-[#FFF3D1] border border-[#F3DCA0] text-[10px] font-bold text-[#172033]">Interactive Prototype • Demo Data</span>
         </div>
@@ -1229,7 +1271,8 @@
   <div id="passModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
-        <div>
+        <div class="space-y-1.5">
+          <img src="./assets/Cellio_Logo_Transparent.png" alt="Cellio" width="1090" height="299" class="h-6 w-auto object-contain block" />
           <div id="modalBadge" class="text-xs font-bold text-[#B45309]">Demo Reservation — Awaiting Shop Reply</div>
           <h3 id="modalTitle" class="text-lg font-extrabold text-[#172033]"></h3>
         </div>
@@ -1508,6 +1551,7 @@
           likes: state.likes,
           priceWatch: state.priceWatch,
           recentViews: state.recentViews,
+          customShopBundles: state.customShopBundles || [],
           recentSearches: state.recentSearches
         }));
       } catch (_) {}
@@ -1710,6 +1754,8 @@
       likes: Array.isArray(saved && saved.likes) ? saved.likes : [],
       priceWatch: Array.isArray(saved && saved.priceWatch) ? saved.priceWatch : [],
       recentViews: Array.isArray(saved && saved.recentViews) ? saved.recentViews : [],
+      customShopBundles: Array.isArray(saved && saved.customShopBundles) ? saved.customShopBundles : [],
+      selectedShopBundle: {},
       recentSearches: Array.isArray(saved && saved.recentSearches) ? saved.recentSearches : [],
       lastScrollY: 0,
       bagTab: 'cart',
@@ -2428,6 +2474,7 @@
       state.detailKind = kind;
       state.selectedId = id;
       state.expandedWhy = {};
+      state.selectedShopBundle = {};
       state.nav = kind === 'used' ? 'used' : 'new';
       closeMega();
       syncMegaActive(state.nav);
@@ -2758,9 +2805,67 @@
       }
 
       const ranked = getRankedShops(itemShops);
+      // Shop Owner Bundle Offers helper (honest optional combos — never pre-selected!)
+      const defaultShopBundles = [
+        { id: 'bnd-protect', title: 'Protection Combo', items: ['Matte Shockproof Back Cover', '9H Toughened Glass'], mrp: 898, price: 499, note: 'Free fitting at counter' },
+        { id: 'bnd-power', title: 'Fast-Charge Starter Pack', items: ['20W USB-C PD Adapter', 'Braided Cable (1m)', 'Toughened Glass'], mrp: 1597, price: 999, note: '6-month charger warranty (verify)' },
+        { id: 'bnd-all', title: 'Complete Ready-to-Use Bundle', items: ['Back Cover', 'UV / 9H Toughened Glass', 'Fast Charger', 'Wired Earphones'], mrp: 2296, price: 1499, note: 'Popular combo — confirm brand at shop' },
+      ];
+      const getBundlesForShop = (shopId) => {
+        const custom = (state.customShopBundles || []).filter(b => b.shopId === shopId && (!b.itemId || b.itemId === item.id));
+        const rotateStart = Math.abs((shopId || '').charCodeAt((shopId || 's').length - 1) || 0) % 2;
+        const base = rotateStart === 0 ? defaultShopBundles.slice(0, 2) : [defaultShopBundles[0], defaultShopBundles[2]];
+        return [...custom, ...base];
+      };
+
+      // Wire Shop Owner Bundle Builder controls
+      const bbToggle = document.getElementById('toggleBundleBuilderBtn');
+      const bbBox = document.getElementById('bundleBuilderBox');
+      const bbClose = document.getElementById('closeBundleBuilderBtn');
+      const bbShopSel = document.getElementById('bbShopSel');
+      const bbSave = document.getElementById('bbSaveBtn');
+      const bbErr = document.getElementById('bbErr');
+      if (bbShopSel) {
+        bbShopSel.innerHTML = ranked.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+      }
+      if (bbToggle && bbBox) bbToggle.onclick = () => bbBox.classList.toggle('hidden');
+      if (bbClose && bbBox) bbClose.onclick = () => bbBox.classList.add('hidden');
+      if (bbSave) {
+        bbSave.onclick = () => {
+          const shopId = bbShopSel.value;
+          const title = (document.getElementById('bbTitle').value || '').trim();
+          const itemsArr = (document.getElementById('bbItems').value || '').split(',').map(x => x.trim()).filter(Boolean);
+          const mrp = Number(document.getElementById('bbMrp').value) || 0;
+          const price = Number(document.getElementById('bbPrice').value) || 0;
+          if (!title || !itemsArr.length || price <= 0) {
+            bbErr.textContent = 'Enter bundle name, at least 1 item (e.g. Back Cover, Toughened Glass), and bundle price.';
+            bbErr.classList.remove('hidden');
+            return;
+          }
+          bbErr.classList.add('hidden');
+          state.customShopBundles = [
+            { id: 'bnd-c-' + Date.now().toString(36), shopId, itemId: item.id, title, items: itemsArr, mrp: mrp > price ? mrp : price, price, note: 'Custom shop offer (demo)', isCustom: true },
+            ...(state.customShopBundles || [])
+          ];
+          saveState();
+          document.getElementById('bbTitle').value = '';
+          document.getElementById('bbItems').value = '';
+          document.getElementById('bbMrp').value = '';
+          document.getElementById('bbPrice').value = '';
+          bbBox.classList.add('hidden');
+          showToast(`Added "${title}" bundle to shop offer!`);
+          renderDetail(false);
+        };
+      }
+
       listEl.innerHTML = ranked.map((s, idx) => {
         const isLocal = s.zone === state.zone;
         const why = !!state.expandedWhy[s.id];
+        const shopBundles = getBundlesForShop(s.id);
+        const selBndId = state.selectedShopBundle[s.id] || '';
+        const selBnd = shopBundles.find(b => b.id === selBndId) || null;
+        const combinedPrice = (item.price || 0) + (selBnd ? selBnd.price : 0);
+        const combinedLabel = selBnd && item.price > 0 ? fmtINR(combinedPrice) : priceLabel;
         return `<div class="bg-white rounded-3xl p-4 sm:p-5 space-y-3 ${idx === 0 ? 'border-2 border-[#1458DD] shadow-md' : 'border border-[#E2E8F0]'}">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
             <div class="space-y-1.5">
@@ -2773,23 +2878,68 @@
               <div class="flex flex-wrap gap-1.5 pt-0.5">${s.perks.map(pk => `<span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#334155]">${esc(pk)}</span>`).join('')}</div>
             </div>
             <div class="sm:text-right shrink-0">
-              <div class="text-[11px] text-[#475569]">Est. Price</div>
-              <div class="${item.priceHigh > item.price ? 'text-base sm:text-lg' : 'text-xl'} font-extrabold tabular-nums text-[#172033]">${esc(priceLabel)}</div>
-              <div class="text-[11px] font-semibold text-[#1458DD]">Demo hold • ₹0 charged now</div>
+              <div class="text-[11px] text-[#475569]">${selBnd ? 'Phone + Selected Bundle' : 'Est. Price'}</div>
+              <div class="${item.priceHigh > item.price && !selBnd ? 'text-base sm:text-lg' : 'text-xl'} font-extrabold tabular-nums text-[#172033]">${esc(combinedLabel)}</div>
+              ${selBnd ? `<div class="text-[11px] font-semibold text-[#16865B]">Includes ${esc(selBnd.title)} (+${fmtINR(selBnd.price)})</div>` : `<div class="text-[11px] font-semibold text-[#1458DD]">Demo hold • ₹0 charged now</div>`}
             </div>
           </div>
+
+          <!-- Optional Shop Owner Bundles (Cover, Toughened Glass, Charger, etc.) -->
+          <div class="rounded-2xl bg-[#F8FAFD] border border-[#E2E8F0] p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="text-[11px] font-extrabold text-[#172033]">Optional Bundles Offered by This Shop</span>
+              <span class="text-[10px] text-[#64748B]">Tap to include with reservation (confirm brands at shop)</span>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              ${shopBundles.map(b => {
+                const active = selBndId === b.id;
+                const savings = Math.max(0, (b.mrp || b.price) - b.price);
+                return `<button type="button" data-pick-bundle="${esc(s.id)}::${esc(b.id)}" aria-pressed="${active}" class="text-left rounded-xl p-2.5 border transition cursor-pointer ${active ? 'bg-[#EFF5FF] border-2 border-[#1458DD] shadow-sm' : 'bg-white border-[#E2E8F0] hover:border-[#1458DD]'}">
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="text-xs font-extrabold text-[#172033] leading-snug">${esc(b.title)}${b.isCustom ? ' <span class="text-[9px] px-1.5 py-0.5 rounded bg-[#FFF3D1] text-[#8A5A00]">Shop</span>' : ''}</span>
+                    <span class="text-[11px] font-extrabold shrink-0 ${active ? 'text-[#1458DD]' : 'text-[#16865B]'}">${active ? 'Added ✓' : '+ Add'}</span>
+                  </div>
+                  <div class="text-[10px] text-[#475569] mt-1">${b.items.map(it => esc(it)).join(' • ')}</div>
+                  <div class="mt-1.5 flex items-center gap-1.5 text-[11px] tabular-nums">
+                    <strong class="text-[#103FA3]">+${fmtINR(b.price)}</strong>
+                    ${savings > 0 ? `<span class="line-through text-[#94A3B8] text-[10px]">${fmtINR(b.mrp)}</span><span class="text-[10px] font-bold text-[#16865B]">Save ${fmtINR(savings)}</span>` : ''}
+                  </div>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+
           ${why ? `<div class="rounded-2xl bg-[#EFF5FF] border border-[#DCE8FF] p-3 text-xs text-[#103FA3]"><strong>Why rotated here:</strong> ${isLocal ? 'Inside ' + esc(zoneLabels[state.zone]) : 'Nearby sample shop'}. Fair rotation shares demo spotlight turns across active shops so orders aren’t concentrated solely on price undercutting.</div>` : ''}
           <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#F1F5F9]">
             <button data-why="${esc(s.id)}" type="button" class="min-h-[36px] text-xs font-bold text-[#1458DD] hover:underline cursor-pointer">${why ? 'Hide reason' : 'Why this shop?'}</button>
-            <button data-book="${esc(s.id)}" type="button" class="min-h-[40px] px-5 py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">${isUsed ? 'Reserve to Inspect' : 'Reserve to Inspect'}</button>
+            <button data-book="${esc(s.id)}" type="button" class="min-h-[40px] px-5 py-2 rounded-xl btn-blue text-xs font-bold cursor-pointer">${selBnd ? `Reserve Phone + Bundle (${fmtINR(combinedPrice)})` : 'Reserve to Inspect'}</button>
           </div>
         </div>`;
       }).join('');
 
       listEl.querySelectorAll('[data-why]').forEach(b => b.addEventListener('click', () => { state.expandedWhy[b.dataset.why] = !state.expandedWhy[b.dataset.why]; renderDetail(false); }));
+      listEl.querySelectorAll('[data-pick-bundle]').forEach(b => b.addEventListener('click', () => {
+        const [sid, bid] = b.dataset.pickBundle.split('::');
+        state.selectedShopBundle[sid] = state.selectedShopBundle[sid] === bid ? '' : bid;
+        renderDetail(false);
+      }));
       listEl.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => {
         const s = shops.find(x => x.id === b.dataset.book);
-        createPass({ type: isUsed ? 'Demo Used Hold Request' : 'Demo Shop Hold Request', item: `${item.name} (${item.spec || item.brand})`, shop: s.name, area: zoneLabels[s.zone], price: item.price || 0, priceLabel, fee: 0, kind: 'hold' }, b);
+        const shopBundles = getBundlesForShop(s.id);
+        const selBnd = shopBundles.find(x => x.id === state.selectedShopBundle[s.id]) || null;
+        const finalPrice = (item.price || 0) + (selBnd ? selBnd.price : 0);
+        const finalLabel = selBnd && item.price > 0 ? `${fmtINR(finalPrice)} (incl. ${fmtINR(selBnd.price)} bundle)` : priceLabel;
+        createPass({
+          type: isUsed ? 'Demo Used Hold Request' : 'Demo Shop Hold Request',
+          item: `${item.name} (${item.spec || item.brand})`,
+          bundle: selBnd ? `${selBnd.title}: ${selBnd.items.join(', ')} (+${fmtINR(selBnd.price)})` : '',
+          shop: s.name,
+          area: zoneLabels[s.zone],
+          price: finalPrice,
+          priceLabel: finalLabel,
+          fee: 0,
+          kind: 'hold'
+        }, b);
       }));
     }
 
@@ -4346,6 +4496,7 @@
       document.getElementById('modalCode').textContent = code;
       document.getElementById('modalDetails').innerHTML = `
         <div class="flex justify-between gap-3 py-1.5 border-b border-[#F1F5F9]"><span class="text-[#475569]">Device</span><span class="font-bold text-right">${esc(h.item)}</span></div>
+        ${h.bundle ? `<div class="flex justify-between gap-3 py-1.5 border-b border-[#F1F5F9]"><span class="text-[#475569]">Shop Bundle</span><span class="font-bold text-[#16865B] text-right">${esc(h.bundle)}</span></div>` : ''}
         <div class="flex justify-between gap-3 py-1.5 border-b border-[#F1F5F9]"><span class="text-[#475569]">Area</span><span class="font-semibold">${esc(h.area)}</span></div>
         <div class="flex justify-between gap-3 py-1.5 border-b border-[#F1F5F9]"><span class="text-[#475569]">${h.isSell ? 'Est. Sample Offer' : 'Est. Price'}</span><span class="font-extrabold tabular-nums">${esc(priceLabel)}</span></div>
         <div class="flex justify-between gap-3 py-1.5"><span class="text-[#475569]">Charged Now</span><span class="font-bold text-[#16865B]">₹0 (Demo Preview)</span></div>`;

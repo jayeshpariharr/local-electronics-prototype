@@ -8,14 +8,9 @@
   "theme_color": "#1458DD",
   "icons": [
     {
-      "src": "./assets/cellio-icon.png",
-      "sizes": "192x192",
+      "src": "./assets/Cellio_Symbol_Transparent.png",
+      "sizes": "297x259",
       "type": "image/png"
-    },
-    {
-      "src": "./assets/cellio-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
     }
   ]
 }
