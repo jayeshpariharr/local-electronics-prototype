@@ -231,20 +231,12 @@
   <!-- ===================================================== -->
   <header class="sticky top-0 z-40 bg-white border-b border-[#E2E8F0] shadow-[0_1px_3px_rgba(21,36,59,0.04)]">
     <div class="max-w-7xl mx-auto px-3 sm:px-6">
-      <!-- Row 1: Ecosystem Pills (Cellio / Business) + Location + Language -->
-      <div class="h-12 sm:h-[52px] flex items-center justify-between gap-2 min-w-0 border-b border-[#F1F5F9]">
-        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-          <!-- Official Cellio Wordmark (Active Marketplace Pill) -->
-          <button id="brandHomeBtn" type="button" class="inline-flex items-center shrink-0 cursor-pointer rounded-xl bg-[#FFF3D1] border border-[#F6DF98] px-2.5 sm:px-3 py-1 hover:bg-[#FDE68A] transition" aria-label="Cellio Marketplace Home">
-            <img src="./assets/Cellio_Logo_Transparent.png" alt="Cellio" width="1090" height="299" class="h-6 sm:h-7 w-auto object-contain block shrink-0" />
-          </button>
-          <!-- Cellio Business Switcher Pill -->
-          <a href="https://jayeshpariharr.github.io/cellio-business/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 shrink-0 rounded-xl bg-[#F1F5F9] hover:bg-[#EFF5FF] border border-[#E2E8F0] hover:border-[#5487ED] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-extrabold text-[#172033] transition whitespace-nowrap" aria-label="Open Cellio Business portal">
-            <svg class="w-3.5 h-3.5 text-[#1458DD] shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>
-            <span class="hidden sm:inline">Cellio Business</span>
-            <span class="sm:hidden">Business</span>
-          </a>
-        </div>
+      <!-- Row 1: Clean Approved Cellio Logo + Location + Language -->
+      <div class="h-12 sm:h-[56px] flex items-center justify-between gap-2 min-w-0 border-b border-[#F1F5F9]">
+        <!-- Official Cellio Wordmark (Clean Transparent Background — No Pill Box) -->
+        <button id="brandHomeBtn" type="button" class="flex items-center shrink-0 cursor-pointer rounded-xl py-1 pr-1" aria-label="Cellio Marketplace Home">
+          <img src="./assets/Cellio_Logo_Transparent.png" alt="Cellio" width="1090" height="299" class="h-7 sm:h-9 w-auto object-contain block shrink-0" />
+        </button>
 
         <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 min-w-0">
           <!-- Location Selector -->
@@ -388,19 +380,7 @@
     <!-- ===================================================== -->
     <section id="view-all" class="view-panel space-y-8">
 
-      <!-- First-screen orientation strip (search now lives sticky in header!) -->
-      <div class="space-y-1.5 -mt-1">
-        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] sm:text-xs font-semibold text-[#475569]">
-          <span data-i18n="hero_pill_1">New &amp; RePick devices</span>
-          <span aria-hidden="true" class="text-[#CBD5E1]">•</span>
-          <span data-i18n="hero_pill_2">Compare by budget</span>
-          <span aria-hidden="true" class="text-[#CBD5E1]">•</span>
-          <span data-i18n="hero_pill_3">Inspect at nearby shops</span>
-          <span aria-hidden="true" class="text-[#CBD5E1]">•</span>
-          <span data-i18n="hero_pill_4">No login needed to browse</span>
-        </div>
-        <div id="voiceSearchStatus" role="status" aria-live="polite" class="hidden max-w-3xl mx-auto text-center text-xs font-semibold text-[#103FA3]"></div>
-      </div>
+      <div id="voiceSearchStatus" role="status" aria-live="polite" class="hidden max-w-3xl mx-auto text-center text-xs font-semibold text-[#103FA3]"></div>
 
       <!-- Unified Cross-Category Search Results -->
       <div id="allSearchResults" role="region" aria-label="Search results" aria-live="polite" class="hidden bg-white border border-[#E2E8F0] rounded-2xl p-5 space-y-4"></div>
