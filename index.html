@@ -419,100 +419,55 @@
     <!-- ===================================================== -->
     <!-- TAB 1: NEW PHONES (100% NEW + FULL SPECS PAGE)        -->
     <!-- ===================================================== -->
-    <section id="view-new" class="view-panel hidden space-y-6">
-      <div id="newCatalogSection" class="space-y-6">
+    <section id="view-new" class="view-panel hidden space-y-4">
+      <div id="newCatalogSection" class="space-y-4">
 
-        <!-- Navy Hero Search Banner -->
-        <div class="hero-navy rounded-3xl p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-white overflow-hidden">
-          <div class="lg:col-span-7 space-y-4">
-            <div class="text-[11px] font-bold uppercase tracking-widest text-[#5487ED]">Vapi / Live New Phone Finder</div>
-            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">Which shop has your new phone?</h1>
-            <p class="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
-              Check real official phone photos, complete technical specifications, and live sealed-box stock at physical Vapi mobile shops.
-            </p>
-            <div class="max-w-xl relative">
+        <!-- Compact Accessories-Style Heading Row (Listings Immediately Visible Above Fold!) -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[#172033]">New Phones Near You</h1>
+            <p class="text-xs text-[#475569]">Compare specs, reference photos &amp; sealed-box availability at local shops.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="relative w-56 sm:w-64">
               <label for="newSearch" class="sr-only">Search new phones</label>
-              <svg class="w-4 h-4 text-[#475569] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input id="newSearch" type="search" placeholder="Try iQOO 15, iPhone 16, Redmi Note 14 Pro, or 256GB..."
-                class="w-full h-12 pl-11 pr-4 rounded-xl bg-white text-[#172033] text-sm font-medium placeholder:text-[#475569] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-400/50 shadow-lg" />
+              <svg class="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="newSearch" type="search" placeholder="Filter iPhone 16, iQOO, 256GB..."
+                class="w-full h-9 pl-8 pr-3 rounded-xl bg-white border border-[#CBD5E1] text-xs font-medium text-[#172033] placeholder:text-[#64748B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1458DD]" />
             </div>
-          </div>
-
-          <!-- Real Flagship Photos Floating Showcase -->
-          <div class="hidden lg:flex lg:col-span-5 items-center justify-center gap-3">
-            <div class="bg-white rounded-2xl p-2 shadow-2xl -rotate-6 translate-y-2 w-28 h-36 flex items-center justify-center">
-              <img loading="lazy" referrerpolicy="no-referrer" src="https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-sm-s931.jpg" alt="Samsung Galaxy S25" class="max-h-full max-w-full object-contain" />
-            </div>
-            <div class="bg-white rounded-2xl p-2.5 shadow-2xl z-10 w-32 h-44 flex items-center justify-center">
-              <img loading="lazy" referrerpolicy="no-referrer" src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16.jpg" alt="Apple iPhone 16" class="max-h-full max-w-full object-contain" />
-            </div>
-            <div class="bg-white rounded-2xl p-2 shadow-2xl rotate-6 translate-y-2 w-28 h-36 flex items-center justify-center">
-              <img loading="lazy" referrerpolicy="no-referrer" src="https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo-15.jpg" alt="iQOO 15" class="max-h-full max-w-full object-contain" />
-            </div>
+            <button id="openReqBtn" type="button" class="min-h-[36px] px-3 rounded-xl bg-[#EFF5FF] text-[#1458DD] font-bold hover:bg-[#DCE8FF] cursor-pointer">Request model</button>
+            <button data-goto="directory" type="button" class="min-h-[36px] px-3 rounded-xl bg-white border border-[#CBD5E1] font-semibold hover:border-[#1458DD] cursor-pointer">Coverage</button>
           </div>
         </div>
 
-        <!-- CALM SPONSORED BRAND SPOTLIGHT (clearly labeled Sponsored) -->
-        <div class="brand-ad-grad p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <div class="w-16 h-20 rounded-xl bg-white border border-[#E2E8F0] p-1.5 shrink-0 flex items-center justify-center">
-              <img loading="lazy" referrerpolicy="no-referrer" src="https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo-15.jpg" alt="iQOO 15 Spotlight" class="max-h-full max-w-full object-contain" />
-            </div>
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2 py-0.5 rounded-full bg-[#FFF3D1] border border-[#F3DCA0] text-[11px] font-bold text-[#172033]">Sponsored</span>
-                <span class="text-xs text-[#475569]">Example local store promotion</span>
-              </div>
-              <div class="text-base sm:text-lg font-extrabold text-[#172033]">iQOO 15 — Check local availability in Gunjan &amp; Chala</div>
-              <div class="text-xs text-[#475569]">View estimated price, specifications, and reserve to inspect at the shop.</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button data-open-ad-model="m128" type="button" class="min-h-[44px] px-5 rounded-xl btn-blue text-xs font-bold cursor-pointer">View Phone &amp; Reserve</button>
-          </div>
-        </div>
-
-        <!-- CLEAN UNIFIED FILTER TOOLBAR (Zero duplicate dropdown clutter, zero scrollbars) -->
-        <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
-          <!-- Row 1: Type Segmented Control + Sort + Actions -->
-          <div class="flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <div id="typePills" class="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[#F1F5F9]"></div>
+        <!-- COMPACT UNIFIED FILTER BAR (Single-line scrollable chips — zero tall box!) -->
+        <div class="bg-white border border-[#E2E8F0] rounded-2xl p-3 space-y-2.5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <div id="typePills" class="inline-flex flex-wrap gap-1 p-0.5 rounded-xl bg-[#F1F5F9]"></div>
               <label for="ddSort" class="sr-only">Sort phones</label>
-              <select id="ddSort" aria-label="Sort phones" class="min-h-[38px] px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] font-semibold text-[#172033] cursor-pointer hover:border-[#1458DD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1458DD]">
+              <select id="ddSort" aria-label="Sort phones" class="min-h-[34px] px-2.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-xs font-semibold text-[#172033] cursor-pointer hover:border-[#1458DD]">
                 <option value="fair">Featured (Photos First)</option>
                 <option value="nearest">Nearest shop first</option>
                 <option value="delivery">Same-day delivery</option>
                 <option value="emi">0% EMI available</option>
               </select>
-              <button id="resetNewBtn" type="button" class="min-h-[38px] px-3 rounded-xl bg-white border border-[#CBD5E1] hover:border-[#C93636] hover:text-[#C93636] font-semibold cursor-pointer">Reset</button>
+              <button id="resetNewBtn" type="button" class="min-h-[34px] px-2.5 rounded-xl bg-white border border-[#CBD5E1] hover:border-[#C93636] hover:text-[#C93636] font-semibold cursor-pointer">Reset</button>
             </div>
-            <div class="flex items-center gap-2 text-xs">
-              <button id="openReqBtn" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-[#EFF5FF] text-[#1458DD] font-bold hover:bg-[#DCE8FF] cursor-pointer">Request model</button>
-              <button data-goto="directory" type="button" class="min-h-[38px] px-3.5 rounded-xl bg-white border border-[#CBD5E1] font-semibold hover:border-[#1458DD] cursor-pointer">Coverage</button>
-            </div>
+            <span id="newPhotoStat" class="text-[11px] text-[#64748B]">Sorted with photos first</span>
           </div>
 
-          <!-- Row 2: Price & Need Chips -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-3 border-t border-[#F1F5F9]">
-            <div class="lg:col-span-6 space-y-1.5">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">Price Range</div>
-              <div id="segmentPills" class="flex flex-wrap gap-1.5 text-xs"></div>
-            </div>
-            <div class="lg:col-span-6 space-y-1.5">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">Best For</div>
-              <div id="needPills" class="flex flex-wrap gap-1.5 text-xs"></div>
-            </div>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-[#F1F5F9] text-xs">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#64748B] shrink-0">Price:</span>
+            <div id="segmentPills" class="flex items-center gap-1.5 shrink-0"></div>
+            <span class="text-[#CBD5E1] shrink-0">|</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#64748B] shrink-0">Need:</span>
+            <div id="needPills" class="flex items-center gap-1.5 shrink-0"></div>
           </div>
 
-          <!-- Row 3: All 19 Brands -->
-          <!-- Row 3: All 19 Brands -->
-          <div class="space-y-1.5 pt-3 border-t border-[#F1F5F9]">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">Brand</div>
-              <span id="newPhotoStat" class="text-[11px] text-[#475569]">Catalog reference photos • Sorted with photos first</span>
-            </div>
-            <div id="brandPills" class="flex flex-wrap gap-1.5 text-xs"></div>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-[#F1F5F9] text-xs">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#64748B] shrink-0">Brand:</span>
+            <div id="brandPills" class="flex items-center gap-1.5 shrink-0"></div>
           </div>
         </div>
 
@@ -532,6 +487,26 @@
         <div id="newLoadMoreWrap" class="hidden flex flex-wrap items-center justify-center gap-2.5 pt-1">
           <button id="newLoadMoreBtn" type="button" class="px-5 py-2.5 rounded-xl btn-blue text-xs font-bold cursor-pointer">Load more phones</button>
           <button id="newShowAllBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#172033] text-xs font-bold text-[#172033] cursor-pointer">Show all matching</button>
+        </div>
+
+        <!-- SPONSORED BRAND SPOTLIGHT (Preserved below listings for instant catalog access) -->
+        <div class="brand-ad-grad p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-20 rounded-xl bg-white border border-[#E2E8F0] p-1.5 shrink-0 flex items-center justify-center">
+              <img loading="lazy" referrerpolicy="no-referrer" src="https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo-15.jpg" alt="iQOO 15 Spotlight" onerror="this.parentElement.remove()" class="max-h-full max-w-full object-contain" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-[#FFF3D1] border border-[#F3DCA0] text-[11px] font-bold text-[#172033]">Sponsored</span>
+                <span class="text-xs text-[#475569]">Example local store promotion</span>
+              </div>
+              <div class="text-base sm:text-lg font-extrabold text-[#172033]">iQOO 15 — Check local availability in Gunjan &amp; Chala</div>
+              <div class="text-xs text-[#475569]">View estimated price, specifications, and reserve to inspect at the shop.</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button data-open-ad-model="m128" type="button" class="min-h-[42px] px-5 rounded-xl btn-blue text-xs font-bold cursor-pointer">View Phone &amp; Reserve</button>
+          </div>
         </div>
 
         <!-- LOCAL DEMO PROMO BANNER -->
@@ -877,21 +852,27 @@
     <!-- ===================================================== -->
     <!-- TAB 3: SELL DEVICE (PHONES, LAPTOPS, TABLETS, ACC.)   -->
     <!-- ===================================================== -->
-    <section id="view-sell" class="view-panel hidden space-y-6">
-      <!-- Progress Header (Soft Amber + Deep Blue Typography) -->
-      <div class="banner-amber-soft p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="space-y-1.5">
-          <span class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-[#F3DCA0] text-[11px] font-bold text-[#103FA3]">Phones • Laptops • Tablets • Accessories</span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#103FA3]">Check Your Phone's Value</h1>
-          <p class="text-xs sm:text-sm text-[#172033] max-w-2xl">Select your device → optional IMEI/Serial check → photos &amp; condition → estimated value and Shop Offers. Your number stays private.</p>
+    <section id="view-sell" class="view-panel hidden space-y-4">
+      <!-- Combined Single Compact Banner (Merges Check Value + Sponsored Exchange Offer!) -->
+      <div class="banner-amber-soft px-4 sm:px-6 py-4 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white border border-[#F3DCA0] text-[10px] font-bold text-[#103FA3]">Phones • Laptops • Tablets • Accessories</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#15243B] text-[#FFB800] text-[10px] font-bold">Sponsored • Exchange Bonus</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-[#103FA3]">Check Your Phone's Value</h1>
+          <p class="text-xs text-[#172033] max-w-2xl">Select device → optional IMEI check → photos &amp; condition → compare Shop Offers privately. Ask participating shops about seasonal exchange top-ups.</p>
         </div>
-        <div class="shrink-0 flex items-center gap-2 text-xs">
-          <span id="sellStepCounter" class="px-3.5 py-2 rounded-xl bg-white border border-[#F3DCA0] text-[#103FA3] font-extrabold">Step 1 of 4</span>
+        <div class="shrink-0 flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-2 bg-white/80 border border-[#F3DCA0] rounded-xl p-1.5">
+            <img loading="lazy" referrerpolicy="no-referrer" src="https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14.jpg" alt="Exchange phone" onerror="this.parentElement.remove()" class="h-12 w-10 object-contain" />
+            <img loading="lazy" referrerpolicy="no-referrer" src="https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s23-ultra-5g.jpg" alt="" onerror="this.remove()" class="h-12 w-10 object-contain" />
+          </div>
+          <span id="sellStepCounter" class="px-3.5 py-2 rounded-xl bg-white border border-[#F3DCA0] text-[#103FA3] text-xs font-extrabold whitespace-nowrap">Step 1 of 4</span>
         </div>
       </div>
-
-      <!-- Dynamic Sell & Upgrade Sponsored Banner -->
-      <div id="adSlotSell"></div>
+      <!-- Hidden compatibility container so renderAllAds doesn't stack a 2nd yellow banner -->
+      <div id="adSlotSell" class="hidden" aria-hidden="true"></div>
 
       <!-- Step Indicator Strip -->
       <nav aria-label="Sell and upgrade steps" class="grid grid-cols-4 gap-2 text-[11px] sm:text-xs font-bold">
@@ -1107,19 +1088,18 @@
     <!-- ===================================================== -->
     <!-- TAB 5: LAPTOPS (FULL MARKETPLACE CATALOG)             -->
     <!-- ===================================================== -->
-    <section id="view-laptops" class="view-panel hidden space-y-5">
-      <div class="hero-navy rounded-3xl p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="space-y-1.5">
-          <div class="text-[11px] font-bold uppercase tracking-widest text-[#5487ED]">Verified Local Partners • Zero Warehouse</div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold">Laptops Near You (New &amp; Used)</h1>
-          <p class="text-xs sm:text-sm text-slate-200 max-w-xl">Compare full specs, condition &amp; warranty. Exact seller identity &amp; pickup address unlock only after hold confirmation.</p>
+    <section id="view-laptops" class="view-panel hidden space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-extrabold text-[#172033]">Laptops Near You (New &amp; Used)</h1>
+          <p class="text-xs sm:text-sm text-[#475569]">Compare specs, condition &amp; warranty — seller details unlock after hold confirmation.</p>
         </div>
-        <button data-req-prefill="Laptop: " type="button" class="min-h-[42px] px-4 py-2.5 rounded-xl bg-white text-[#172033] text-xs font-extrabold cursor-pointer shrink-0">Request Laptop Model →</button>
+        <button data-req-prefill="Laptop: " type="button" class="min-h-[38px] px-4 rounded-xl bg-[#EFF5FF] border border-[#DCE8FF] text-[#103FA3] text-xs font-extrabold hover:bg-[#DCE8FF] cursor-pointer shrink-0">Request Laptop Model →</button>
       </div>
-      <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 space-y-3">
+      <div class="bg-white border border-[#E2E8F0] rounded-2xl p-3 space-y-2.5">
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <label for="laptopSearch" class="sr-only">Search laptops</label>
-          <input id="laptopSearch" type="search" placeholder="Search MacBook, HP, Dell, Lenovo, i5, 16GB..." class="flex-1 min-w-[200px] h-10 px-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1458DD]" />
+          <input id="laptopSearch" type="search" placeholder="Search MacBook, HP, Dell, Lenovo, i5, 16GB..." class="flex-1 min-w-[200px] h-9 px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1458DD]" />
           <div id="laptopTypePills" class="flex flex-wrap gap-1.5"></div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F1F5F9]">
@@ -1127,26 +1107,25 @@
           <span id="laptopCountLabel" role="status" aria-live="polite" class="text-xs font-bold text-[#475569]"></span>
         </div>
       </div>
-      <div id="adSlotLaptops"></div>
       <div id="laptopGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      <div id="adSlotLaptops"></div>
     </section>
 
     <!-- ===================================================== -->
     <!-- TAB 6: TABLETS (FULL MARKETPLACE CATALOG)             -->
     <!-- ===================================================== -->
-    <section id="view-tablets" class="view-panel hidden space-y-5">
-      <div class="hero-navy rounded-3xl p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="space-y-1.5">
-          <div class="text-[11px] font-bold uppercase tracking-widest text-[#5487ED]">Verified Local Partners • Zero Warehouse</div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold">Tablets &amp; iPads Near You</h1>
-          <p class="text-xs sm:text-sm text-slate-200 max-w-xl">Compare RAM, display, stylus support &amp; condition. Exact seller identity &amp; pickup address unlock after hold confirmation.</p>
+    <section id="view-tablets" class="view-panel hidden space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-extrabold text-[#172033]">Tablets &amp; iPads Near You</h1>
+          <p class="text-xs sm:text-sm text-[#475569]">Compare RAM, display, stylus support &amp; condition — seller details unlock after hold confirmation.</p>
         </div>
-        <button data-req-prefill="Tablet: " type="button" class="min-h-[42px] px-4 py-2.5 rounded-xl bg-white text-[#172033] text-xs font-extrabold cursor-pointer shrink-0">Request Tablet Model →</button>
+        <button data-req-prefill="Tablet: " type="button" class="min-h-[38px] px-4 rounded-xl bg-[#EFF5FF] border border-[#DCE8FF] text-[#103FA3] text-xs font-extrabold hover:bg-[#DCE8FF] cursor-pointer shrink-0">Request Tablet Model →</button>
       </div>
-      <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 space-y-3">
+      <div class="bg-white border border-[#E2E8F0] rounded-2xl p-3 space-y-2.5">
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <label for="tabletSearch" class="sr-only">Search tablets</label>
-          <input id="tabletSearch" type="search" placeholder="Search iPad, Galaxy Tab, OnePlus Pad, S-Pen..." class="flex-1 min-w-[200px] h-10 px-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1458DD]" />
+          <input id="tabletSearch" type="search" placeholder="Search iPad, Galaxy Tab, OnePlus Pad, S-Pen..." class="flex-1 min-w-[200px] h-9 px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-xs sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1458DD]" />
           <div id="tabletTypePills" class="flex flex-wrap gap-1.5"></div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F1F5F9]">
@@ -1154,8 +1133,8 @@
           <span id="tabletCountLabel" role="status" aria-live="polite" class="text-xs font-bold text-[#475569]"></span>
         </div>
       </div>
-      <div id="adSlotTablets"></div>
       <div id="tabletGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      <div id="adSlotTablets"></div>
     </section>
 
     <!-- ===================================================== -->
