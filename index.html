@@ -409,6 +409,15 @@
         <div id="allBudgetStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
       </div>
 
+      <!-- 5b. Universal New & RePick Device PDP Explorer (12 Electronics Categories) -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#172033]">Explore New &amp; RePick Product Pages</h2>
+          <span class="text-xs text-[#64748B]">Laptop • Earbuds • Monitor • PS5 • Camera • Watch • Desktop • Speaker</span>
+        </div>
+        <div id="universalPdpStrip" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
       <!-- 6–14. Dynamic Ordered Homepage Sections -->
       <div id="allSectionsWrap" class="space-y-10"></div>
 
@@ -579,13 +588,19 @@
             </div>
           </div>
 
-          <!-- RePick Device Condition Banner + 5-Point Separated Checklist -->
+          <!-- RePick Device Condition Banner + 5-Point Separated Checklist + Device Passport -->
           <div id="usedConditionBox" class="hidden mx-5 sm:mx-7 mt-4 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-4 text-xs text-[#78350F] space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="font-extrabold text-[#92400E]">RePick Condition (Previously Owned — Demo)</div>
-              <div id="usedGradeScale" class="flex items-center gap-1.5 text-[11px] font-bold"></div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div id="usedGradeScale" class="flex items-center gap-1.5 text-[11px] font-bold"></div>
+                <button id="openPhonePassportBtn" type="button" class="px-3 py-1 rounded-lg bg-white border border-[#F59E0B] text-[#92400E] text-[11px] font-extrabold hover:bg-[#FEF3C7] cursor-pointer">Open Device Passport</button>
+              </div>
             </div>
             <div id="usedConditionText"></div>
+            <div class="rounded-xl bg-white/90 border border-[#FDE68A] px-3 py-2 text-[11px] text-[#78350F]">
+              <strong class="text-[#172033]">Know Before You Buy:</strong> Inspect screen, frame, battery health, Face ID/biometrics, cameras &amp; bill at counter before paying. Unknown repair history does <em>not</em> mean never repaired.
+            </div>
             <div id="usedInspectionGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1"></div>
           </div>
 
@@ -746,6 +761,43 @@
             <span class="px-2.5 py-1 rounded-full bg-white border border-[#E2E8F0] text-[11px] font-semibold text-[#475569]">Complete Sheet</span>
           </div>
           <div id="fullSpecsTable" class="divide-y divide-[#EEF2F6]"></div>
+        </section>
+
+        <!-- WHAT'S IN THE BOX + REVIEWS & Q&A (Honest Zero-Fabrication Sections) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 space-y-3 text-xs">
+            <h2 class="text-base font-extrabold text-[#172033]">What's in the Box</h2>
+            <div class="grid sm:grid-cols-3 gap-2">
+              <div class="rounded-xl bg-[#F8FAFD] border border-[#E2E8F0] p-3">
+                <div class="text-[10px] font-bold uppercase text-[#64748B]">Manufacturer Box</div>
+                <div class="font-semibold text-[#172033] mt-1">Handset, cable &amp; SIM pin (adapter depends on brand — confirm before billing)</div>
+              </div>
+              <div class="rounded-xl bg-[#EFF5FF] border border-[#DCE8FF] p-3">
+                <div class="text-[10px] font-bold uppercase text-[#103FA3]">Merchant Free Gifts</div>
+                <div class="font-semibold text-[#172033] mt-1">Shown per shop offer above — verify exact brand/model at counter</div>
+              </div>
+              <div class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-3">
+                <div class="text-[10px] font-bold uppercase text-[#92400E]">Optional Paid Bundles</div>
+                <div class="font-semibold text-[#172033] mt-1">Back cover, toughened glass &amp; charger combos selectable in Shop Offers</div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white border border-[#E2E8F0] rounded-3xl p-5 space-y-3 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-extrabold text-[#172033]">Reviews &amp; Questions</h2>
+              <span class="px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[10px] font-bold text-[#475569]">No fabricated ratings</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2">
+              <div class="rounded-xl border border-dashed border-[#CBD5E1] p-3 text-[#475569]">
+                <div class="font-bold text-[#172033]">Product Quality Feedback</div>
+                <div class="mt-0.5">Verified buyer reviews will appear after live transactions launch.</div>
+              </div>
+              <div class="rounded-xl border border-dashed border-[#CBD5E1] p-3 text-[#475569]">
+                <div class="font-bold text-[#172033]">Merchant Fulfilment Feedback</div>
+                <div class="mt-0.5">Kept strictly separate from hardware quality ratings.</div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- PHOTOS GALLERY (PHOTOS TAB TARGET) -->
@@ -1503,6 +1555,17 @@
     </div>
   </div>
 
+  <!-- MODAL: UNIVERSAL NEW & REPICK DEVICE PDP + DEVICE PASSPORT -->
+  <div id="universalPdpModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-5 sm:p-7 space-y-5 text-xs">
+      <div class="flex items-start justify-between gap-3 border-b border-[#E2E8F0] pb-3">
+        <div id="uniPdpHeader" class="space-y-1"></div>
+        <button id="closeUniPdpModal" type="button" class="min-h-[38px] px-3.5 rounded-xl border border-[#CBD5E1] font-bold text-[#172033] hover:border-[#1458DD] cursor-pointer shrink-0">Close</button>
+      </div>
+      <div id="uniPdpBody" class="space-y-5"></div>
+    </div>
+  </div>
+
   <!-- MODAL: MY BAG, LIKED & HOLDS -->
   <div id="ordersModal" role="dialog" aria-modal="true" aria-labelledby="ordersModalTitle" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl max-h-[88vh] overflow-y-auto">
@@ -1554,6 +1617,7 @@
   </div>
 
   <script src="./ads-engine.js"></script>
+  <script src="./pdp-schemas.js"></script>
   <script src="./shops-data.js"></script>
   <script src="./phones-data.js"></script>
   <script>
@@ -5647,7 +5711,145 @@
     document.getElementById('profSavedBtn')?.addEventListener('click', () => { closeModal('profileSheet'); state.bagTab = 'watch'; renderOrdersList(); openModal('ordersModal'); });
     document.getElementById('profShopsBtn')?.addEventListener('click', () => { closeModal('profileSheet'); goTo('directory'); });
 
+    // ==================== UNIVERSAL 12-CATEGORY NEW & REPICK PDP ENGINE ====================
+    function openUniversalPdp(dev) {
+      const S = window.CELLIO_PDP_SCHEMAS;
+      if (!S || !dev) return;
+      const schema = S.getCategorySchema(dev.category);
+      const cond = S.DEVICE_CONDITIONS[dev.condition] || S.DEVICE_CONDITIONS.factory_sealed;
+      const hdr = document.getElementById('uniPdpHeader');
+      const body = document.getElementById('uniPdpBody');
+      if (!hdr || !body) return;
+
+      hdr.innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${dev.isNew ? 'bg-[#ECFDF5] text-[#16865B] border border-[#A7F3D0]' : 'bg-[#FFF3D1] text-[#8A5A00] border border-[#F3DCA0]'}">${esc(cond.label)}</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#EFF5FF] text-[#103FA3] text-[10px] font-bold">${esc(schema.label)}</span>
+          ${dev.unitId ? `<span class="px-2 py-0.5 rounded-full bg-[#F1F5F9] font-mono text-[10px] font-bold text-[#475569]">Unit ID: ${esc(dev.unitId)}</span>` : ''}
+        </div>
+        <h2 class="text-lg sm:text-2xl font-extrabold text-[#172033]">${esc(dev.brand)} ${esc(dev.name)}</h2>
+        <div class="text-[11px] text-[#64748B]">Model: <strong class="font-mono text-[#172033]">${esc(dev.modelNumber || 'Confirm at counter')}</strong> · Demo listing (confirm live stock &amp; bill at shop)</div>`;
+
+      if (dev.isNew) {
+        let selVar = dev.variants ? dev.variants[0] : null;
+        const renderNewBody = () => {
+          const activePrice = selVar ? selVar.price : dev.price;
+          const activeMrp = selVar ? selVar.mrp : dev.mrp;
+          const showDiscount = dev.verifiedDiscount && activeMrp > activePrice;
+          body.innerHTML = `
+            <div class="grid sm:grid-cols-12 gap-4">
+              <div class="sm:col-span-5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFD] p-4 flex flex-col justify-between gap-3">
+                <div class="text-[10px] font-bold uppercase text-[#64748B]">Unconditional Lowest Price</div>
+                <div>
+                  <div class="text-2xl font-extrabold text-[#172033] tabular-nums">${fmtINR(activePrice)}</div>
+                  ${showDiscount ? `<div class="text-xs text-[#64748B]"><span class="line-through">${fmtINR(activeMrp)}</span> <strong class="text-[#16865B]">Save ${fmtINR(activeMrp - activePrice)}</strong></div>` : `<div class="text-[11px] text-[#64748B]">No unverified MRP discount claimed</div>`}
+                </div>
+                ${dev.variants ? `<div class="space-y-1.5"><div class="font-bold text-[#172033]">Select Configuration</div><div class="flex flex-wrap gap-1.5">${dev.variants.map(v => `<button type="button" data-uvar="${esc(v.id)}" ${v.stock <= 0 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg border text-[11px] font-bold cursor-pointer ${selVar && selVar.id === v.id ? 'bg-[#1458DD] text-white border-[#1458DD]' : v.stock <= 0 ? 'bg-slate-100 text-slate-400 border-slate-200 line-through cursor-not-allowed' : 'bg-white text-[#172033] border-[#CBD5E1]'}">${esc(v.label)}${v.stock <= 0 ? ' (OOS)' : ''}</button>`).join('')}</div></div>` : ''}
+                <button type="button" id="uniReserveNewBtn" class="min-h-[40px] w-full rounded-xl btn-blue font-extrabold text-xs cursor-pointer">Reserve to Inspect (₹0 Now)</button>
+              </div>
+              <div class="sm:col-span-7 space-y-3">
+                <div class="font-extrabold text-[#172033]">Key Highlights (${esc(schema.label)})</div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${Object.entries(dev.highlights || {}).map(([k, v]) => `<div class="rounded-xl border border-[#E2E8F0] bg-white p-2.5"><div class="text-[10px] font-bold text-[#64748B]">${esc(k)}</div><div class="font-bold text-[#172033] mt-0.5">${esc(v)}</div></div>`).join('')}</div>
+                <div class="rounded-xl bg-[#EFF5FF] border border-[#DCE8FF] p-3 space-y-1">
+                  <div class="font-extrabold text-[#103FA3]">Choose Your Deal (Fair Multi-Merchant Pattern)</div>
+                  <div class="flex flex-wrap justify-between gap-2 py-1 border-b border-[#DCE8FF]"><span>Merchant A — Device Only</span><strong>${fmtINR(activePrice)}</strong></div>
+                  <div class="flex flex-wrap justify-between gap-2 py-1 border-b border-[#DCE8FF]"><span>Merchant B — + Included Counter Gifts (verify)</span><strong>${fmtINR(activePrice + 299)}</strong></div>
+                  <div class="text-[10px] text-[#475569] pt-0.5">Free gifts and paid accessory bundles are always separated honestly. No forced ranking by gift count.</div>
+                </div>
+                ${dev.boxContents ? `<div class="rounded-xl border border-[#E2E8F0] p-3"><div class="font-bold text-[#172033] mb-1">What's in the Box (Manufacturer)</div><div class="text-[#475569]">${dev.boxContents.map(x => esc(x)).join(' • ')}</div></div>` : ''}
+              </div>
+            </div>`;
+          body.querySelectorAll('[data-uvar]').forEach(b => b.addEventListener('click', () => {
+            selVar = dev.variants.find(v => v.id === b.dataset.uvar) || selVar;
+            renderNewBody();
+          }));
+          document.getElementById('uniReserveNewBtn')?.addEventListener('click', () => {
+            closeModal('universalPdpModal');
+            createPass({ type: 'Demo New Device Hold', item: `${dev.brand} ${dev.name}${selVar ? ' (' + selVar.label + ')' : ''}`, shop: 'Partner Counter (Demo)', area: zoneLabels[state.zone], price: activePrice, priceLabel: fmtINR(activePrice), fee: 0, kind: 'hold' });
+          });
+        };
+        renderNewBody();
+      } else {
+        const insp = S.summarizeInspection(dev.inspection || {}, schema.repickChecks);
+        body.innerHTML = `
+          <div class="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-3.5 text-[#78350F] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <strong class="text-[#92400E]">Actual Unit Gallery Status: Reference demo only — actual unit photos required before live publish.</strong>
+              <span class="px-2 py-0.5 rounded bg-white border border-[#F59E0B] font-bold text-[#92400E]">Cosmetic: ${esc(dev.cosmeticGrade || 'Everyday')}</span>
+            </div>
+            <div class="text-[11px]"><strong class="text-[#172033]">Know Before You Buy:</strong> ${esc(dev.knownDefects || 'Inspect live at counter.')}</div>
+            ${dev.hygieneNote ? `<div class="rounded-lg bg-white border border-[#FDE68A] px-2.5 py-1.5 text-[11px]"><strong>Hygiene Disclosure:</strong> ${esc(dev.hygieneNote)}</div>` : ''}
+            ${dev.waterCaveatNote ? `<div class="rounded-lg bg-white border border-[#FDE68A] px-2.5 py-1.5 text-[11px]"><strong>Water Resistance Caveat:</strong> ${esc(dev.waterCaveatNote)}</div>` : ''}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="rounded-xl border border-[#E2E8F0] p-2.5"><div class="text-[10px] font-bold text-[#64748B]">Asking Price</div><div class="text-base font-extrabold text-[#172033] tabular-nums">${fmtINR(dev.price)}</div></div>
+            <div class="rounded-xl border border-[#E2E8F0] p-2.5"><div class="text-[10px] font-bold text-[#64748B]">Cosmetic (Separate)</div><div class="font-bold text-[#172033]">${esc(dev.cosmeticGrade || '—')}</div></div>
+            ${schema.hasBattery ? `<div class="rounded-xl border border-[#E2E8F0] p-2.5"><div class="text-[10px] font-bold text-[#64748B]">Battery Health</div><div class="font-bold text-[#172033]">${typeof dev.batteryHealth === 'number' ? dev.batteryHealth + '%' : esc(dev.batteryStatus || 'Not measured')}</div></div>` : `<div class="rounded-xl border border-[#E2E8F0] p-2.5"><div class="text-[10px] font-bold text-[#64748B]">Power</div><div class="font-bold text-[#172033]">No Battery (AC/Mains)</div></div>`}
+            <div class="rounded-xl border border-[#E2E8F0] p-2.5"><div class="text-[10px] font-bold text-[#64748B]">Repair History</div><div class="font-bold text-[#172033]">${esc(dev.repairHistoryMode || 'Unknown')}</div></div>
+          </div>
+          <div class="rounded-2xl border border-[#DCE8FF] overflow-hidden">
+            <div class="bg-[#EFF5FF] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div><div class="font-extrabold text-[#103FA3]">Complete ${esc(schema.label)} Inspection Report</div><div class="text-[11px] text-[#334155]">Applicable: <strong>${insp.applicable}</strong> • Passed: <strong>${insp.passed}</strong> • Failed: <strong>${insp.failed}</strong> • Partial: <strong>${insp.partiallyWorking}</strong> • Untested: <strong>${insp.notTested}</strong> • N/A: <strong>${insp.notApplicable}</strong></div></div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${insp.isComplete ? 'bg-[#ECFDF5] text-[#16865B]' : 'bg-[#FFF3D1] text-[#8A5A00]'}">${insp.isComplete ? 'All applicable checked' : 'Incomplete — not 100% tested'}</span>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 p-3 max-h-56 overflow-y-auto">${schema.repickChecks.map(ck => {
+              const st = (dev.inspection && dev.inspection[ck]) || 'Not Tested';
+              const tone = st === 'Passed' ? 'text-[#16865B]' : st === 'Failed' ? 'text-[#C93636]' : st === 'Partially Working' ? 'text-[#B7791F]' : 'text-[#64748B]';
+              return `<div class="rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 flex items-center justify-between gap-2"><span>${esc(ck)}</span><strong class="${tone} shrink-0">${esc(st)}</strong></div>`;
+            }).join('')}</div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E2E8F0]">
+            <button type="button" id="uniPrintPassportBtn" class="min-h-[38px] px-4 rounded-xl bg-white border border-[#CBD5E1] font-bold text-[#172033] hover:border-[#1458DD] cursor-pointer">Print Public Device Passport</button>
+            <button type="button" id="uniReserveRepickBtn" class="min-h-[40px] px-5 rounded-xl btn-blue font-extrabold cursor-pointer">Reserve to Inspect (${fmtINR(dev.price)})</button>
+          </div>`;
+        document.getElementById('uniPrintPassportBtn')?.addEventListener('click', () => window.print());
+        document.getElementById('uniReserveRepickBtn')?.addEventListener('click', () => {
+          closeModal('universalPdpModal');
+          createPass({ type: 'Demo RePick Unit Hold', item: `${dev.brand} ${dev.name} (${dev.unitId || 'RePick'})`, shop: 'Partner Counter (Demo)', area: zoneLabels[state.zone], price: dev.price, priceLabel: fmtINR(dev.price), fee: 0, kind: 'hold' });
+        });
+      }
+      openModal('universalPdpModal');
+    }
+
+    function renderUniversalPdpStrip() {
+      const strip = document.getElementById('universalPdpStrip');
+      if (!strip || !window.CELLIO_PDP_SCHEMAS) return;
+      const list = window.CELLIO_PDP_SCHEMAS.UNIVERSAL_DEMO_DEVICES || [];
+      strip.innerHTML = list.map(d => {
+        const sch = window.CELLIO_PDP_SCHEMAS.getCategorySchema(d.category);
+        return `<button type="button" data-open-uni="${esc(d.id)}" class="shrink-0 w-44 rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#1458DD] p-3 text-left transition cursor-pointer">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ${d.isNew ? 'bg-[#ECFDF5] text-[#16865B]' : 'bg-[#FFF3D1] text-[#8A5A00]'}">${d.isNew ? 'New' : 'RePick'}</span>
+            <span class="text-[9px] font-bold text-[#64748B] truncate">${esc(sch.label)}</span>
+          </div>
+          <div class="text-xs font-extrabold text-[#172033] truncate">${esc(d.brand)} ${esc(d.name)}</div>
+          <div class="text-[11px] font-extrabold text-[#103FA3] tabular-nums mt-0.5">${fmtINR(d.price)}</div>
+        </button>`;
+      }).join('');
+      strip.querySelectorAll('[data-open-uni]').forEach(b => b.addEventListener('click', () => {
+        const d = list.find(x => x.id === b.dataset.openUni);
+        if (d) openUniversalPdp(d);
+      }));
+    }
+
+    document.getElementById('closeUniPdpModal')?.addEventListener('click', () => closeModal('universalPdpModal'));
+    document.getElementById('openPhonePassportBtn')?.addEventListener('click', () => {
+      if (state.detailKind !== 'used') return;
+      const u = usedPhones.find(x => x.id === state.selectedId);
+      if (!u) return;
+      openUniversalPdp({
+        id: u.id, category: 'smartphone', isNew: false, condition: 'repick', unitId: u.id.toUpperCase(),
+        brand: u.brand, name: u.name, modelNumber: u.spec, price: u.price || 0, cosmeticGrade: u.grade,
+        batteryHealth: typeof u.battery === 'string' && /\d+%/.test(u.battery) ? parseInt(u.battery, 10) : null,
+        batteryStatus: u.battery || 'Not disclosed',
+        knownDefects: u.cond || 'Inspect screen, frame, cameras & bill live before paying.',
+        repairHistoryMode: u.repairHist || 'Repair history unknown',
+        inspection: { 'Display & touch': 'Passed', 'Battery health': /\d+%/.test(u.battery || '') ? 'Passed' : 'Not Tested', 'Repair history check': 'Not Tested', 'Ownership evidence': u.bill ? 'Passed' : 'Not Tested' },
+      });
+    });
+
     // ==================== INIT ====================
+    renderUniversalPdpStrip();
     document.getElementById('zoneSelect').value = state.zone;
     applyLang(state.lang || 'en');
     syncOrdersBadge();
@@ -5671,5 +5873,6 @@
     renderDir();
     goTo('all');
   </script>
+  <script src="./cellio-config.js"></script>
 </body>
 </html>
