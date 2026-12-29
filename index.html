@@ -693,63 +693,8 @@
           </div>
         </div>
 
-        <!-- MATCHED LOCAL VAPI SHOPS (SHOP OFFERS TAB TARGET) -->
-        <section id="detailShopsAnchor" class="space-y-4 scroll-mt-24">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-lg sm:text-xl font-extrabold text-[#172033]">Vapi Shops Holding This Phone</h2>
-              <p class="text-xs text-[#64748B]">Fair rotation active — matched by area, stock accuracy &amp; value perks (no price war).</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="toggleBundleBuilderBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#FFF3D1] border border-[#F3DCA0] text-xs font-bold text-[#8A5A00] hover:bg-[#FDE68A] cursor-pointer">
-                + Offer Shop Bundle (Demo)
-              </button>
-              <button id="rotateBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#EFF5FF] border border-[#5487ED] text-xs font-bold text-[#1458DD] hover:bg-[#DCE8FF] cursor-pointer">
-                ↻ Simulate Next Customer (Fair Rotation)
-              </button>
-            </div>
-          </div>
-          <!-- Shop Owner Custom Bundle Builder (Demo) -->
-          <div id="bundleBuilderBox" class="hidden rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-4 space-y-3 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <div class="font-extrabold text-[#92400E]">Shop Owner Bundle Builder (Demo)</div>
-                <p class="text-[11px] text-[#78350F]">Add your own combo (Phone Cover, Toughened Glass, Charger, Earbuds, etc.) to any shop offer below.</p>
-              </div>
-              <button id="closeBundleBuilderBtn" type="button" class="text-xs font-bold text-[#92400E] hover:underline cursor-pointer">Close</button>
-            </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-              <label class="space-y-1">
-                <span class="font-bold text-[#78350F]">Shop</span>
-                <select id="bbShopSel" class="w-full h-9 px-2.5 rounded-xl bg-white border border-[#FCD34D] font-semibold text-[#172033]"></select>
-              </label>
-              <label class="space-y-1">
-                <span class="font-bold text-[#78350F]">Bundle Name</span>
-                <input id="bbTitle" type="text" placeholder="e.g. Complete Starter Kit" class="w-full h-9 px-2.5 rounded-xl bg-white border border-[#FCD34D] font-semibold text-[#172033]" />
-              </label>
-              <label class="space-y-1">
-                <span class="font-bold text-[#78350F]">Items Included (comma-separated)</span>
-                <input id="bbItems" type="text" placeholder="Back Cover, Toughened Glass, 25W Charger" class="w-full h-9 px-2.5 rounded-xl bg-white border border-[#FCD34D] font-semibold text-[#172033]" />
-              </label>
-              <div class="grid grid-cols-2 gap-2">
-                <label class="space-y-1">
-                  <span class="font-bold text-[#78350F]">Individual (₹)</span>
-                  <input id="bbMrp" type="number" min="1" placeholder="1499" class="w-full h-9 px-2.5 rounded-xl bg-white border border-[#FCD34D] font-bold tabular-nums text-[#172033]" />
-                </label>
-                <label class="space-y-1">
-                  <span class="font-bold text-[#78350F]">Bundle (₹)</span>
-                  <input id="bbPrice" type="number" min="1" placeholder="899" class="w-full h-9 px-2.5 rounded-xl bg-white border border-[#FCD34D] font-bold tabular-nums text-[#172033]" />
-                </label>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="bbErr" class="text-[11px] font-bold text-[#C93636] hidden"></span>
-              <button id="bbSaveBtn" type="button" class="ml-auto min-h-[36px] px-4 rounded-xl bg-[#1458DD] hover:bg-[#103FA3] text-white font-bold cursor-pointer">Save Bundle to Shop Offer</button>
-            </div>
-          </div>
-          <div id="rotationNote" class="hidden rounded-2xl bg-[#ECFDF5] border border-[#6EE7B7] px-4 py-2.5 text-xs font-semibold text-[#16865B]"></div>
-          <div id="detailShopsList" class="space-y-3.5"></div>
-        </section>
+        <!-- MULTI-MERCHANT SHOPPING EXPERIENCE (REPLACES LEGACY VERTICAL SHOP LIST) -->
+        <section id="detailShopsAnchor" class="space-y-4 scroll-mt-24"></section>
 
         <!-- FULL SPECIFICATIONS TABLE (SPECS TAB TARGET) -->
         <section id="dsec-specs" class="bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden scroll-mt-24">
@@ -2905,8 +2850,14 @@
         </article>`).join('');
       document.querySelectorAll('[data-rival]').forEach(b => b.addEventListener('click', () => openDetail(isUsed ? 'used' : 'new', b.dataset.rival)));
 
-      // Shop offers list (honest sample shops + no Reserve on price === 0!)
+      // Render new Multi-Merchant Shopping Experience (replaces old vertical shop list completely!)
+      if (window.CellioMultiMerchant && typeof window.CellioMultiMerchant.render === 'function') {
+        window.CellioMultiMerchant.render(item, isUsed);
+        return;
+      }
+      // Shop offers list (fallback if script missing)
       const listEl = document.getElementById('detailShopsList');
+      if (!listEl) return;
       if (!itemShops.length || isQuoteOnly) {
         listEl.innerHTML = `<div class="rounded-3xl bg-[#FFFBEB] border border-[#FDE68A] p-6 space-y-3"><div class="text-base font-extrabold text-[#172033]">${isQuoteOnly ? `${esc(item.name)} needs a live price quote.` : `${esc(item.name)} isn’t listed in sample shop stock yet.`}</div><p class="text-xs text-[#78350F]">Save a model request so nearby Vapi shops can confirm availability, variant price &amp; GST bill directly.</p><button id="detailReqQuoteBtn" type="button" class="min-h-[42px] px-5 py-2.5 rounded-xl btn-navy text-xs font-bold cursor-pointer">Request exact quote</button></div>`;
         const qb = document.getElementById('detailReqQuoteBtn');
@@ -5873,6 +5824,7 @@
     renderDir();
     goTo('all');
   </script>
+  <script src="./multi-merchant-pdp.js"></script>
   <script src="./cellio-config.js"></script>
 </body>
 </html>

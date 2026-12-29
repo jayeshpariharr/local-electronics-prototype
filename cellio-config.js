@@ -99,6 +99,8 @@
 
   // 1. INTEGRATE CONSOLIDATED MULTI-SELLER OFFERS INSIDE ACTUAL PDP (#detailShopsAnchor)
   async function enhanceProductDetailOffers(title) {
+    // New Multi-Merchant Shopping Experience (multi-merchant-pdp.js) owns #detailShopsAnchor cleanly.
+    if (window.CellioMultiMerchant) return;
     const hostId = 'cellioLiveOffersBlock';
     const anchor = document.getElementById('detailShopsAnchor');
     if (!anchor || !isLiveMode) return;
