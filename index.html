@@ -2541,7 +2541,7 @@
       document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'view-new'));
       document.getElementById('newCatalogSection').classList.add('hidden');
       document.getElementById('detailSection').classList.remove('hidden');
-      document.getElementById('rotationNote').classList.add('hidden');
+      document.getElementById('rotationNote')?.classList.add('hidden');
       syncUsedAutoplay();
       renderDetail(true);
       window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
@@ -4873,12 +4873,14 @@
     document.getElementById('seeFullSpecsBtn').addEventListener('click', () => setDetailTab('specs'));
     document.getElementById('viewAllPhotosBtn').addEventListener('click', () => setDetailTab('photos'));
     document.querySelectorAll('.dtab-btn').forEach(b => b.addEventListener('click', () => setDetailTab(b.dataset.dtab)));
-    document.getElementById('rotateBtn').addEventListener('click', () => {
+    document.getElementById('rotateBtn')?.addEventListener('click', () => {
       state.rotationOffset += 1;
       renderDetail(false);
       const n = document.getElementById('rotationNote');
-      n.textContent = `Fair rotation simulated (Customer #${state.rotationOffset + 1}) — spotlight moved to the next eligible sample shop in ${zoneLabels[state.zone]}.`;
-      n.classList.remove('hidden');
+      if (n) {
+        n.textContent = `Fair rotation simulated (Customer #${state.rotationOffset + 1}) — spotlight moved to the next eligible sample shop in ${zoneLabels[state.zone]}.`;
+        n.classList.remove('hidden');
+      }
     });
     document.getElementById('usedBrandFilter').addEventListener('change', e => { state.usedBrand = e.target.value; renderUsed(); });
     document.getElementById('usedPriceFilter').addEventListener('change', e => { state.usedPrice = e.target.value; renderUsed(); });
